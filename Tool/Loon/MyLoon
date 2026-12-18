@@ -204,7 +204,7 @@ https://ruleset.skk.moe/List/ip/stream.conf, policy=国外网站, tag=Streaming 
 https://ruleset.skk.moe/List/non_ip/ai.conf, policy=AI, tag=AI, enabled=true
 
 # > Telegram 电报
-https://raw.githubusercontent.com/LucaLin233/Proxy/main/surge/rules/telegram.list, policy=Telegram, tag=Telegram 电报, enabled=true
+https://raw.githubusercontent.com/LucaLin233/Proxy/refs/heads/main/surge/rules/telegram.list, policy=Telegram, tag=Telegram 电报, enabled=true
 
 # > Apple 服务
 https://ruleset.skk.moe/List/non_ip/apple_services.conf, policy=Apple Service, tag=🍎 苹果服务, enabled=true
