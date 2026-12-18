@@ -7,7 +7,6 @@ function main (params) {
     overwriteDns (params);
     overwriteFakeIpFilter (params);
     overwriteNameserverPolicy (params);
-    overwriteHosts (params);
     overwriteTunnel (params);
     overwriteProxyGroups (params);
     overwriteRules (params);
@@ -157,365 +156,42 @@ function overwriteFakeIpFilter (params) {
 
 // 覆写DNS.Nameserver Policy
 function overwriteNameserverPolicy (params) {
+    // 仅保留必须使用系统 DNS 的本地域名（路由器管理页 / STUN）；
+    // 原 GetSomeFries 域名 DNS 分流映射已移除。
     const nameserverPolicy = {
-        // > Modify Contents
-        "blog.google": "119.29.29.29",
-        "googletraveladservices.com": "119.29.29.29",
-        "dl.google.com": "119.29.29.29",
-        "dl.l.google.com": "119.29.29.29",
-        "clientservices.googleapis.com": "119.29.29.29",
-        "update.googleapis.com": "119.29.29.29",
-        "translate.googleapis.com": "119.29.29.29",
-        "fonts.googleapis.com": "119.29.29.29",
-        "fonts.gstatic.com": "119.29.29.29",
         "stun.l.google.com": ['system://', 'system', 'dhcp://system'],
         "stun?.l.google.com": ['system://', 'system', 'dhcp://system'],
-
-        // > Router Admin Panel
-        // "+.id.ui.direct": ['system://', 'system', 'dhcp://system'], 
-        // "unifi.ui.com": ['system://', 'system', 'dhcp://system'], 
-        "unifi.local": ['system://', 'system', 'dhcp://system'], 
-        // "network.unifi.ui.com": ['system://', 'system', 'dhcp://system'], 
-        "amplifi.lan": ['system://', 'system', 'dhcp://system'], 
-        "router.synology.com": ['system://', 'system', 'dhcp://system'], 
-        "sila.razer.com": ['system://', 'system', 'dhcp://system'], 
-        "router.asus.com": ['system://', 'system', 'dhcp://system'], 
-        "routerlogin.net": ['system://', 'system', 'dhcp://system'], 
-        "orbilogin.com": ['system://', 'system', 'dhcp://system'], 
-        "www.LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'], 
-        "LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'], 
-        "myrouter.local": ['system://', 'system', 'dhcp://system'], 
-        "instant.arubanetworks.com": ['system://', 'system', 'dhcp://system'], 
-        "setmeup.arubanetworks.com": ['system://', 'system', 'dhcp://system'], 
-        "www.miwifi.com": ['system://', 'system', 'dhcp://system'], 
-        "miwifi.com": ['system://', 'system', 'dhcp://system'], 
-        "mediarouter.home": ['system://', 'system', 'dhcp://system'], 
-        "tplogin.cn": ['system://', 'system', 'dhcp://system'], 
-        "tplinklogin.net": ['system://', 'system', 'dhcp://system'], 
-        "tplinkwifi.net": ['system://', 'system', 'dhcp://system'], 
-        "melogin.cn": ['system://', 'system', 'dhcp://system'], 
-        "falogin.cn": ['system://', 'system', 'dhcp://system'], 
-        "tendawifi.com": ['system://', 'system', 'dhcp://system'], 
-        "leike.cc": ['system://', 'system', 'dhcp://system'], 
-        "zte.home": ['system://', 'system', 'dhcp://system'], 
-        "p.to": ['system://', 'system', 'dhcp://system'], 
-        "phicomm.me": ['system://', 'system', 'dhcp://system'], 
-        "hiwifi.com": ['system://', 'system', 'dhcp://system'], 
-        "peiluyou.com": ['system://', 'system', 'dhcp://system'], 
-        "_hotspot_.m2m": ['system://', 'system', 'dhcp://system'], 
-        "hotspot.cslwifi.com": ['system://', 'system', 'dhcp://system'], 
-
-        // > Apple
-        // refer: https://support.apple.com/zh-cn/HT210060
-        "networking.apple": "https://doh.dns.apple.com/dns-query",
-        "+.apple.com": "https://doh.dns.apple.com/dns-query",
-        "+.icloud.com": "https://doh.dns.apple.com/dns-query",
-
-        // > Alphabet
-        // refer: https://developers.google.com/speed/public-dns/docs/doh?hl=zh-cn
-        // "+.google": "https://dns.google/dns-query",
-        // "+.google.com": "https://dns.google/dns-query",
-        // "+.google.com.??": "https://dns.google/dns-query",
-        // "+.goog": "https://dns.google/dns-query",
-        // "+.gstatic.com": "https://dns.google/dns-query",
-        // "+.ggpht.com": "https://dns.google/dns-query",
-        // "+.googleusercontent.com": "https://dns.google/dns-query",
-        // "+.googleapis.com": "https://dns.google/dns-query",
-        // "+.1e100.net": "https://dns.google/dns-query",
-        // "+.youtube": "https://dns.google/dns-query",
-        // "+.youtube.com": "https://dns.google/dns-query",
-        // "+.ytimg.com": "https://dns.google/dns-query",
-        // "+.googlevideo.com": "https://dns.google/dns-query",
-        // "+.gvt?.com": "https://dns.google/dns-query",
-        // "+.recaptcha.net": "https://dns.google/dns-query",
-        // "+.gmail.com": "https://dns.google/dns-query",
-        // "+.googlesource.com": "https://dns.google/dns-query",
-        // "+.googleadservices.com": "https://dns.google/dns-query",
-        // "+.doubleclick.net": "https://dns.google/dns-query",
-        // "+.adsense.com": "https://dns.google/dns-query",
-        // "+.adsensecustomsearchads.com": "https://dns.google/dns-query",
-        // "+.adsenseformobileapps.com": "https://dns.google/dns-query",
-        // "+.gle": "https://dns.google/dns-query",
-        // "goo.gl": "https://dns.google/dns-query",
-
-        // > Cloudflare
-        // refer: https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/
-        // "+.cloudflare.com": "https://cloudflare-dns.com/dns-query",
-        // "+.cloudflarestream.com": "https://cloudflare-dns.com/dns-query",
-        // "+.cloudflareclient.com": "https://cloudflare-dns.com/dns-query",
-        // "+.cloudflareinsights.com": "https://cloudflare-dns.com/dns-query",
-        // "+.every1dns.net": "https://cloudflare-dns.com/dns-query",
-        // "+.cloudflaressl.com": "https://cloudflare-dns.com/dns-query",
-        // "+.cloudflare-dns.com": "https://cloudflare-dns.com/dns-query",
-        // "+.workers.dev": "https://cloudflare-dns.com/dns-query",
-
-        // > 阿里巴巴
-        // refer: https://www.alidns.com
-        "+.alibaba.cn": "https://dns.alidns.com/dns-query",
-        "+.alibaba.com.cn": "https://dns.alidns.com/dns-query",
-        "+.china.alibaba.com": "https://dns.alidns.com/dns-query",
-        "+.1688.com": "https://dns.alidns.com/dns-query",
-        "+.taobao.com": "https://dns.alidns.com/dns-query",
-        "+.tbcache.com": "https://dns.alidns.com/dns-query",
-        "+.tmall.com": "https://dns.alidns.com/dns-query",
-        "+.alicdn.com": "https://dns.alidns.com/dns-query",
-        "+.alikunlun.com": "https://dns.alidns.com/dns-query",
-        "+.aliapp.com": "https://dns.alidns.com/dns-query",
-        "+.aliapp.org": "https://dns.alidns.com/dns-query",
-        "+.alibabausercontent.com": "https://dns.alidns.com/dns-query",
-        "+.mmstat.com": "https://dns.alidns.com/dns-query",
-        "tb.cn": "https://dns.alidns.com/dns-query",
-
-        // > 阿里云
-        "+.aliyun.+": "https://dns.alidns.com/dns-query",
-        "+.aliyuncdn.+": "https://dns.alidns.com/dns-query",
-        "+.aliyuncs.com": "https://dns.alidns.com/dns-query",
-        "+.aliyunddos????.com": "https://dns.alidns.com/dns-query",
-        "+.aliyundrive.com": "https://dns.alidns.com/dns-query",
-        "+.aliyundun.com": "https://dns.alidns.com/dns-query",
-        "+.aliyundunwaf.com": "https://dns.alidns.com/dns-query",
-        "+.aliyun-inc.com": "https://dns.alidns.com/dns-query",
-
-        // > 蚂蚁集团
-        // refer: https://www.alidns.com
-        "+.antgroup.com": "https://dns.alidns.com/dns-query",
-        "+.antfin.com": "https://dns.alidns.com/dns-query",
-        "+.antfinancial.com": "https://dns.alidns.com/dns-query",
-        "+.alipay.com": "https://dns.alidns.com/dns-query",
-        "+.alipay.com.cn": "https://dns.alidns.com/dns-query",
-        "+.alipaydns.com": "https://dns.alidns.com/dns-query",
-        "+.alipayeshop.com": "https://dns.alidns.com/dns-query",
-        "+.alipaylog.com": "https://dns.alidns.com/dns-query",
-        "+.alipayobjects.com": "https://dns.alidns.com/dns-query",
-        "+.alipay-eco.com": "https://dns.alidns.com/dns-query",
-
-        // > 腾讯
-        // refer: https://www.dnspod.cn/products/publicdns
-        "+.tencent.com": "https://doh.pub/dns-query",
-        "+.qcloud.com": "https://doh.pub/dns-query",
-        "+.qcloudcdn.cn": "https://doh.pub/dns-query",
-        "+.qcloudcdn.com": "https://doh.pub/dns-query",
-        "+.qcloudcos.com": "https://doh.pub/dns-query",
-        "+.qcloudimg.com": "https://doh.pub/dns-query",
-        "+.qcloudcjgj.com": "https://doh.pub/dns-query",
-        "+.qcloudwzgj.com": "https://doh.pub/dns-query",
-        "+.qcloudzygj.com": "https://doh.pub/dns-query",
-        "+.myqcloud.com": "https://doh.pub/dns-query",
-        "+.tencent-cloud.net": "https://doh.pub/dns-query",
-        "+.tencentcloud-aiot.com": "https://doh.pub/dns-query",
-        "+.tencentcloudapi.com": "https://doh.pub/dns-query",
-        "+.tencentcloudcr.com": "https://doh.pub/dns-query",
-        "+.tencentcloudmarket.com": "https://doh.pub/dns-query",
-        "+.qq.com": "https://doh.pub/dns-query",
-        "+.qlogo.cn": "https://doh.pub/dns-query",
-        "+.qpic.cn": "https://doh.pub/dns-query",
-        "+.weixin.qq.com": "https://doh.pub/dns-query",
-        "+.wx.qq.com": "https://doh.pub/dns-query",
-        "+.weixin.com": "https://doh.pub/dns-query",
-        "+.weixinbridge.com": "https://doh.pub/dns-query",
-        "+.wechat.com": "https://doh.pub/dns-query",
-        "+.servicewechat.com": "https://doh.pub/dns-query",
-        "+.weiyun.com": "https://doh.pub/dns-query",
-        "+.gtimg.cn": "https://doh.pub/dns-query",
-        "+.idqqimg.com": "https://doh.pub/dns-query",
-        "+.cdn-go.cn": "https://doh.pub/dns-query",
-        "+.smtcdns.com": "https://doh.pub/dns-query",
-        "+.smtcdns.net": "https://doh.pub/dns-query",
-        "url.cn": "https://doh.pub/dns-query",
-
-        // > 百度
-        // refer: https://dudns.baidu.com/support/localdns/Address/index.html
-        "+.baidu": ['180.76.76.76', '2400:da00::6666'],
-        "+.baidu.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdimg.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdstatic.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.baidupcs.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.baiduyuncdn.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.baiduyundns.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdydns.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdycdn.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdysite.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bdysites.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.baidubce.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.bcedns.*": ['180.76.76.76', '2400:da00::6666'],
-        "+.bcebos.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bcevod.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bceimg.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bcehost.com": ['180.76.76.76', '2400:da00::6666'],
-        "+.bcehosts.com": ['180.76.76.76', '2400:da00::6666'],
-        "dwz.cn": ['180.76.76.76', '2400:da00::6666'],
-
-        // >360
-        // refer: https://sdns.360.net/dnsPublic.html
-        "+.360.cn": "https://doh.360.cn/dns-query",
-        "+.360safe.com": "https://doh.360.cn/dns-query",
-        "+.360kuai.com": "https://doh.360.cn/dns-query",
-        "+.so.com": "https://doh.360.cn/dns-query",
-        "+.360webcache.com": "https://doh.360.cn/dns-query",
-        "+.qihuapi.com": "https://doh.360.cn/dns-query",
-        "+.qhimg.com": "https://doh.360.cn/dns-query",
-        "+.qhimgs.com": "https://doh.360.cn/dns-query",
-        "+.qhimgs?.com": "https://doh.360.cn/dns-query",
-        "+.qhmsg.com": "https://doh.360.cn/dns-query",
-        "+.qhres.com": "https://doh.360.cn/dns-query",
-        "+.qhres?.com": "https://doh.360.cn/dns-query",
-        "+.dhrest.com": "https://doh.360.cn/dns-query",
-        "+.qhupdate.com": "https://doh.360.cn/dns-query",
-        "+.yunpan.cn": "https://doh.360.cn/dns-query",
-        "+.yunpan.com.cn": "https://doh.360.cn/dns-query",
-        "+.yunpan.com": "https://doh.360.cn/dns-query",
-        "urlqh.cn": "https://doh.360.cn/dns-query",
-
-        // > Bytedance
-        // refer: https://www.volcengine.com/docs/6758/179060
-        "+.amemv.com": "180.184.1.1",
-        "+.bdxiguaimg.com": "180.184.1.1",
-        "+.bdxiguastatic.com": "180.184.1.1",
-        "+.byted-static.com": "180.184.1.1",
-        "+.bytedance.*": "180.184.1.1",
-        "+.bytedns.net": "180.184.1.1",
-        "+.bytednsdoc.com": "180.184.1.1",
-        "+.bytegoofy.com": "180.184.1.1",
-        "+.byteimg.com": "180.184.1.1",
-        "+.bytescm.com": "180.184.1.1",
-        "+.bytetos.com": "180.184.1.1",
-        "+.bytexservice.com": "180.184.1.1",
-        "+.douyin.com": "180.184.1.1",
-        "+.douyinpic.com": "180.184.1.1",
-        "+.douyinstatic.com": "180.184.1.1",
-        "+.douyinvod.com": "180.184.1.1",
-        "+.feelgood.cn": "180.184.1.1",
-        "+.feiliao.com": "180.184.1.1",
-        "+.gifshow.com": "180.184.1.1",
-        "+.huoshan.com": "180.184.1.1",
-        "+.huoshanzhibo.com": "180.184.1.1",
-        "+.ibytedapm.com": "180.184.1.1",
-        "+.iesdouyin.com": "180.184.1.1",
-        "+.ixigua.com": "180.184.1.1",
-        "+.kspkg.com": "180.184.1.1",
-        "+.pstatp.com": "180.184.1.1",
-        "+.snssdk.com": "180.184.1.1",
-        "+.toutiao.com": "180.184.1.1",
-        "+.toutiao13.com": "180.184.1.1",
-        "+.toutiao???.???": "180.184.1.1",
-        "+.toutiaocloud.cn": "180.184.1.1",
-        "+.toutiaocloud.com": "180.184.1.1",
-        "+.toutiaopage.com": "180.184.1.1",
-        "+.wukong.com": "180.184.1.1",
-        "+.zijieapi.com": "180.184.1.1",
-        "+.zijieimg.com": "180.184.1.1",
-        "+.zjbyte.com": "180.184.1.1",
-        "+.zjcdn.com": "180.184.1.1",
-
-        // > BiliBili
-        "upos-sz-mirrorali.bilivideo.com": "https://dns.alidns.com/dns-query",
-        "upos-sz-mirrorali?.bilivideo.com": "https://dns.alidns.com/dns-query",
-        "upos-sz-mirrorali??.bilivideo.com": "https://dns.alidns.com/dns-query",
-        "upos-sz-mirrorbos.bilivideo.com": ['180.76.76.76', '2400:da00::6666'],
-        "upos-sz-mirrorcos.bilivideo.com": "https://doh.pub/dns-query",
-        "upos-sz-mirrorcos?.bilivideo.com": "https://doh.pub/dns-query",
-        "upos-sz-mirrorcos??.bilivideo.com": "https://doh.pub/dns-query",
-        "upos-sz-upcdnbd??.bilivideo.com": ['180.76.76.76', '2400:da00::6666'],
-        "upos-sz-upcdntx.bilivideo.com": "https://doh.pub/dns-query",
-
-        // > 🇨🇳 CHN
-        // CNNIC SDNS
-        // "+.gov.cn": "1.2.4.8",
-        // "+.政务": "1.2.4.8",
-
-        // > 🇭🇰 HKG
-        // PCCW Enterprises Limited
-        // "+.pccw.com": "dns1.pccw.com",
-        // "+.1010.com.hk": "dns1.pccw.com",
-        // "+.hkcsl.com": "dns1.pccw.com",
-        // "+.theclub.com.hk": "dns1.pccw.com",
-        // "+.now.com": "dns2.pccw.com",
-        // "+.nowe.com": "dns2.pccw.com",
-        // "+.now-tv.com": "dns2.pccw.com",
-        // "+.moov.hk": "dns3.pccw.com",
-        // "+.viu.com": "dns3.pccw.com",
-        // "+.viu.tv": "dns3.pccw.com",
-        // Hong Kong Cable Television Limited
-        // "+.hkcable.com.hk": "dns1.hkcable.com.hk",
-        // "+.i-cable.com": "dns2.hkcable.com.hk",
-        // "+.cabletv.com.hk": "dns2.hkcable.com.hk",
-        // KDDI Hong Kong Limited
-        // "+.hk.kddi.com": "apple.kdd.net.hk",
-
-        // > 🇹🇼 TWN
-        // 中华电信
-        "+.cht.com.tw ": "https://dns.hinet.net/dns-query",
-        "+.hinet.net": "https://dns.hinet.net/dns-query",
-        "+.emome.net": "https://dns.hinet.net/dns-query",
-        // So-net
-        // "so-net.net.tw": "ns1.so-net.net.tw",
-        // "so-net.tw": "ns1.so-net.net.tw",
-        // Taiwan Network Information Center
-        "+.tw": "https://dns.twnic.tw/dns-query",
-        "+.taipei": "https://dns.twnic.tw/dns-query",
-
-        // > 🇺🇸 USA
-        // Hurricane Electric
-        "+.he.net": "https://ordns.he.net/dns-query"
+        "unifi.local": ['system://', 'system', 'dhcp://system'],
+        "amplifi.lan": ['system://', 'system', 'dhcp://system'],
+        "router.synology.com": ['system://', 'system', 'dhcp://system'],
+        "sila.razer.com": ['system://', 'system', 'dhcp://system'],
+        "router.asus.com": ['system://', 'system', 'dhcp://system'],
+        "routerlogin.net": ['system://', 'system', 'dhcp://system'],
+        "orbilogin.com": ['system://', 'system', 'dhcp://system'],
+        "www.LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'],
+        "LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'],
+        "myrouter.local": ['system://', 'system', 'dhcp://system'],
+        "instant.arubanetworks.com": ['system://', 'system', 'dhcp://system'],
+        "setmeup.arubanetworks.com": ['system://', 'system', 'dhcp://system'],
+        "www.miwifi.com": ['system://', 'system', 'dhcp://system'],
+        "miwifi.com": ['system://', 'system', 'dhcp://system'],
+        "mediarouter.home": ['system://', 'system', 'dhcp://system'],
+        "tplogin.cn": ['system://', 'system', 'dhcp://system'],
+        "tplinklogin.net": ['system://', 'system', 'dhcp://system'],
+        "tplinkwifi.net": ['system://', 'system', 'dhcp://system'],
+        "melogin.cn": ['system://', 'system', 'dhcp://system'],
+        "falogin.cn": ['system://', 'system', 'dhcp://system'],
+        "tendawifi.com": ['system://', 'system', 'dhcp://system'],
+        "leike.cc": ['system://', 'system', 'dhcp://system'],
+        "zte.home": ['system://', 'system', 'dhcp://system'],
+        "p.to": ['system://', 'system', 'dhcp://system'],
+        "phicomm.me": ['system://', 'system', 'dhcp://system'],
+        "hiwifi.com": ['system://', 'system', 'dhcp://system'],
+        "peiluyou.com": ['system://', 'system', 'dhcp://system'],
+        "_hotspot_.m2m": ['system://', 'system', 'dhcp://system'],
+        "hotspot.cslwifi.com": ['system://', 'system', 'dhcp://system'],
     };
     params.dns["nameserver-policy"] = nameserverPolicy;
-}
-
-// 覆写hosts
-function overwriteHosts (params) {
-    const hosts = {
-        // > IPv6
-        "ip6-localhost": "::1",
-        "ip6-loopback": "::1",
-        "ip6-localnet": "fe00::0",
-        "ip6-mcastprefix": "ff00::0",
-        "ip6-allnodes": "ff02::1",
-        "ip6-allrouters": "ff02::2",
-        "ip6-allhosts": "ff02::3",
-
-        // > Encrypted DNS
-        "dns.google": "8.8.8.8",
-        "dns64.dns.google": "2001:4860:4860::6464",
-        "cloudflare-dns.com": "104.16.249.249",
-        "1dot1dot1dot1.cloudflare-dns.com": "1.1.1.1",
-        "one.one.one.one": "1.1.1.1",
-        "dns.alidns.com": "223.5.5.5",
-        "doh.pub": "1.12.12.12",
-        "dot.pub": "1.12.12.12",
-        "doh.360.cn": "23.6.48.18",
-        "dot.360.cn": "101.198.198.198",
-        "dns.twnic.tw": "101.101.101.101",
-        "ordns.he.net": "74.82.42.42",
-
-        // > Modify Contents
-        // "services.googleapis.cn": "74.125.193.94",
-        "talk.google.com": "108.177.125.188",
-        "mtalk.google.com": "108.177.125.188",
-        "alt1-mtalk.google.com": "3.3.3.3",
-        "alt2-mtalk.google.com": "3.3.3.3",
-        "alt3-mtalk.google.com": "74.125.200.188",
-        "alt4-mtalk.google.com": "74.125.200.188",
-        "alt5-mtalk.google.com": "3.3.3.3",
-        "alt6-mtalk.google.com": "3.3.3.3",
-        "alt7-mtalk.google.com": "74.125.200.188",
-        "alt8-mtalk.google.com": "3.3.3.3",
-        // "dl.google.com": "180.163.151.161",
-        // "dl.l.google.com": "180.163.151.161",
-
-        // > Modify Contents
-        "blog.google": "119.29.29.29",
-        "googletraveladservices.com": "119.29.29.29",
-        "dl.google.com": "119.29.29.29",
-        "dl.l.google.com": "119.29.29.29",
-        "clientservices.googleapis.com": "119.29.29.29",
-        "update.googleapis.com": "119.29.29.29",
-        "translate.googleapis.com": "119.29.29.29",
-        "fonts.googleapis.com": "119.29.29.29",
-        "fonts.gstatic.com": "119.29.29.29",
-        "stun.l.google.com": ['system://', 'system', 'dhcp://system'],
-        "stun?.l.google.com": ['system://', 'system', 'dhcp://system']
-    };
-    params.hosts = hosts;
 }
 
 // 覆写Tunnel
