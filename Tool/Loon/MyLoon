@@ -172,7 +172,6 @@ DOMAIN,boxjs.net,DIRECT
 # > Sub-Store
 DOMAIN-SUFFIX,vercel.app,国外网站
 
-GEOIP,CN,DIRECT
 FINAL,漏网之鱼
 # ------
 
@@ -242,6 +241,7 @@ https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/
 https://ruleset.skk.moe/List/non_ip/domestic.conf, policy=DIRECT, tag=国内直连, enabled=true
 https://ruleset.skk.moe/List/non_ip/direct.conf, policy=DIRECT, tag=国内直连 (域名), enabled=true
 https://ruleset.skk.moe/List/ip/china_ip.conf, policy=DIRECT, tag=China 中国直连 (IP), enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
 
 # > CDN 静态资源
 https://ruleset.skk.moe/List/non_ip/cdn.conf, policy=国外网站, tag=SukkaW 静态 CDN 规则, enabled=true
