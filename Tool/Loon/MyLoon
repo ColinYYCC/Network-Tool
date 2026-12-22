@@ -304,8 +304,6 @@ https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=漏网之鱼, enabled=tru
 
 [Mitm]
 hostname = -gateway.icloud.com,-weather-data.apple.com,-buy.itunes.apple.com,-pan.baidu.com,www.google.cn,google.cn,*.google.cn,g.cn
-ca-p12 = 
-ca-passphrase = 
 skip-server-cert-verify = false
 # ------
 
