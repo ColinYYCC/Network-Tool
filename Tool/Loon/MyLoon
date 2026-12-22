@@ -16,7 +16,7 @@ real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.m
 # ---(DNS 服务器)---
 # 传统 DNS 列表：system 为系统 DNS，https:// 形式按 DoH 处理
 # 传统 DNS 服务器设置
-dns-server = system, https://223.6.6.6/dns-query, https://101.226.4.6/dns-query
+dns-server = system, https://223.6.6.6/dns-query, 101.226.4.6
 # 加密 DNS 服务器设置（Loon 会并发查询并取最快；失败时回落上面的 dns-server）
 doh-server = https://dns.alidns.com/dns-query, https://doh.360.cn/dns-query
 doq-server = quic://223.5.5.5:853, quic://101.226.4.6:853
