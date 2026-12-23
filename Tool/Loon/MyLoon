@@ -1,7 +1,7 @@
 # Loon 配置
 # 配置作者：Colin(@ColinYYCC)
 # 以 '#' 或 '//' 开头的配置行是注释（Loon 语法）
-# 最近修订：2026-11-16
+# 最近修订：2026-12-24
 
 [General]
 # skip-proxy则和HTTP Proxy有关, 如果配置了该参数, 那么所配置的这些IP段、域名将不会转发到Loon, 而是由系统处理
@@ -16,10 +16,11 @@ real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.m
 # ---(DNS 服务器)---
 # 传统 DNS 列表：system 为系统 DNS，https:// 形式按 DoH 处理
 # 传统 DNS 服务器设置
-dns-server = system, https://223.6.6.6/dns-query, 101.226.4.6
+dns-server = system, 223.6.6.6, 119.29.29.29
 # 加密 DNS 服务器设置（Loon 会并发查询并取最快；失败时回落上面的 dns-server）
 doh-server = https://dns.alidns.com/dns-query, https://doh.360.cn/dns-query
-doq-server = quic://223.5.5.5:853, quic://101.226.4.6:853
+doh3-server = h3://223.6.6.6/dns-query
+doq-server = quic://223.6.6.6:853, quic://dns.alidns.com:853
 # ip-mode 支持（默认dual: IPv4&IPv6）
 ip-mode = dual
 ipv6-vif = auto
@@ -33,7 +34,7 @@ udp-fallback-mode = REJECT
 
 # ---(Wi-Fi 访问)---
 # 是否允许wifi下共享网络
-allow-wifi-access = true
+allow-wifi-access = false
 # wifi共享开启时http服务的端口
 wifi-access-http-port = 7222
 # wifi共享开启时socks5服务的端口
@@ -104,7 +105,7 @@ Game = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za
 # > 分流策略组
 国外网站 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png
 # Telegram
-Telegram = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png
+Telegram = select,🔯 故障转移,🎲 自动选择,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png
 # Apple
 Apple Service = select,DIRECT,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png
 # Ai
@@ -123,7 +124,7 @@ Emby = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,�
 # ------
 
 # > 白名单模式 PROXY, 黑名单模式 DIRECT
-漏网之鱼 = select,🔯 故障转移,🎲 自动选择,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
+漏网之鱼 = select,🔯 故障转移,🎲 自动选择,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
 # ------
 
 # > 节点分流
@@ -559,62 +560,62 @@ tb.cn = server:https://dns.alidns.com/dns-query
 
 # > 腾讯
 # refer: https://www.dnspod.cn/products/publicdns
-*.tencent.com = server:https://doh.pub/dns-query
+*.tencent.com = server:119.29.29.29
 # 腾讯云
-*.qcloud.com = server:https://doh.pub/dns-query
+*.qcloud.com = server:119.29.29.29
 # 腾讯云CDN
-*.qcloudcdn.cn = server:https://doh.pub/dns-query
-*.qcloudcdn.com = server:https://doh.pub/dns-query
+*.qcloudcdn.cn = server:119.29.29.29
+*.qcloudcdn.com = server:119.29.29.29
 # 腾讯云对象储存
-*.qcloudcos.com = server:https://doh.pub/dns-query
+*.qcloudcos.com = server:119.29.29.29
 # 腾讯云静态资源
-*.qcloudimg.com = server:https://doh.pub/dns-query
+*.qcloudimg.com = server:119.29.29.29
 # 腾讯云超级管家
-*.qcloudcjgj.com = server:https://doh.pub/dns-query
+*.qcloudcjgj.com = server:119.29.29.29
 # 腾讯云网站管家
-*.qcloudwzgj.com = server:https://doh.pub/dns-query
+*.qcloudwzgj.com = server:119.29.29.29
 # 腾讯云主页管家
-*.qcloudzygj.com = server:https://doh.pub/dns-query
+*.qcloudzygj.com = server:119.29.29.29
 # 腾讯开放云
-*.myqcloud.com = server:https://doh.pub/dns-query
+*.myqcloud.com = server:119.29.29.29
 # 腾讯云
-*.tencent-cloud.net = server:https://doh.pub/dns-query
+*.tencent-cloud.net = server:119.29.29.29
 # 腾讯云aiot解决方案
-*.tencentcloud-aiot.com = server:https://doh.pub/dns-query
+*.tencentcloud-aiot.com = server:119.29.29.29
 # 腾讯云API
-*.tencentcloudapi.com = server:https://doh.pub/dns-query
+*.tencentcloudapi.com = server:119.29.29.29
 # 腾讯云容器镜像服务TCR
-*.tencentcloudcr.com = server:https://doh.pub/dns-query
+*.tencentcloudcr.com = server:119.29.29.29
 # 腾讯云云市场
-*.tencentcloudmarket.com = server:https://doh.pub/dns-query
+*.tencentcloudmarket.com = server:119.29.29.29
 # QQ
-*.qq.com = server:https://doh.pub/dns-query
+*.qq.com = server:119.29.29.29
 # 腾讯头像
-*.qlogo.cn = server:https://doh.pub/dns-query
+*.qlogo.cn = server:119.29.29.29
 # 腾讯图片
-*.qpic.cn = server:https://doh.pub/dns-query
+*.qpic.cn = server:119.29.29.29
 # 微信
-*.weixin.qq.com = server:https://doh.pub/dns-query
-*.wx.qq.com = server:https://doh.pub/dns-query
-*.weixin.com = server:https://doh.pub/dns-query
+*.weixin.qq.com = server:119.29.29.29
+*.wx.qq.com = server:119.29.29.29
+*.weixin.com = server:119.29.29.29
 # 微信公众平台
-*.weixinbridge.com = server:https://doh.pub/dns-query
+*.weixinbridge.com = server:119.29.29.29
 # WeChat
-*.wechat.com = server:https://doh.pub/dns-query
+*.wechat.com = server:119.29.29.29
 # 微信小程序
-*.servicewechat.com = server:https://doh.pub/dns-query
+*.servicewechat.com = server:119.29.29.29
 # 微云
-*.weiyun.com = server:https://doh.pub/dns-query
+*.weiyun.com = server:119.29.29.29
 # 腾讯 图片 静态资源
-*.gtimg.cn = server:https://doh.pub/dns-query
-*.idqqimg.com = server:https://doh.pub/dns-query
+*.gtimg.cn = server:119.29.29.29
+*.idqqimg.com = server:119.29.29.29
 # 腾讯 静态资源 CDN
-*.cdn-go.cn = server:https://doh.pub/dns-query
+*.cdn-go.cn = server:119.29.29.29
 # 腾讯云 智能云解析DNS
-*.smtcdns.com = server:https://doh.pub/dns-query
-*.smtcdns.net = server:https://doh.pub/dns-query
+*.smtcdns.com = server:119.29.29.29
+*.smtcdns.net = server:119.29.29.29
 # 腾讯短网址
-url.cn = server:https://doh.pub/dns-query
+url.cn = server:119.29.29.29
 
 # > 百度
 # refer: https://dudns.baidu.com/support/localdns/Address/index.html
@@ -771,7 +772,7 @@ upos-sz-mirrorali.bilivideo.com = server:https://dns.alidns.com/dns-query
 # BiliBili upos视频服务器（百度云）
 upos-sz-mirrorbos.bilivideo.com = server:180.76.76.76
 # BiliBili upos视频服务器（腾讯云）
-upos-sz-mirrorcos.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-mirrorcos.bilivideo.com = server:119.29.29.29
 
 # > 🇨🇳 CHN
 # CNNIC SDNS
