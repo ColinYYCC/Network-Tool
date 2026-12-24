@@ -1,7 +1,7 @@
 # Loon 配置
 # 配置作者：Colin(@ColinYYCC)
 # 以 '#' 或 '//' 开头的配置行是注释（Loon 语法）
-# 最近修订：2026-12-24
+# 最近修订：2026-12-25
 
 [General]
 # skip-proxy则和HTTP Proxy有关, 如果配置了该参数, 那么所配置的这些IP段、域名将不会转发到Loon, 而是由系统处理
@@ -19,8 +19,7 @@ real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.m
 dns-server = 101.226.4.6, 223.6.6.6, system
 # 加密 DNS 服务器设置（Loon 会并发查询并取最快；失败时回落上面的 dns-server）
 doh-server = https://doh.360.cn/dns-query, https://dns.alidns.com/dns-query
-doh3-server = h3://223.6.6.6/dns-query
-doq-server = quic://223.6.6.6:853, quic://dns.alidns.com:853
+doq-server = quic://223.6.6.6:853
 # ip-mode 支持（默认dual: IPv4&IPv6）
 ip-mode = dual
 ipv6-vif = auto
@@ -44,7 +43,7 @@ mitm-on-wifi-access = false
 
 # ---(延迟测试)---
 # 节点延迟测试
-proxy-test-url = http://networkcheck.kde.org
+proxy-test-url = http://www.gstatic.com/generate_204
 # 互联网联通性测试
 internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
 # 节点测速时的超时秒数
@@ -124,30 +123,29 @@ Emby = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,�
 # ------
 
 # > 白名单模式 PROXY, 黑名单模式 DIRECT
-漏网之鱼 = select,🔯 故障转移,🎲 自动选择,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
+漏网之鱼 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
 # ------
 
 # > 节点分流
-🎲 自动选择 = url-test,All,url = http://networkcheck.kde.org,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
-🔯 故障转移 = fallback,All,url = http://networkcheck.kde.org,interval = 600,max-timeout = 3000,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
-🔮 负载均衡 = load-balance,All,url = http://networkcheck.kde.org,interval = 600,max-timeout = 3000,algorithm = PCC,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png
+🎲 自动选择 = url-test,All,url = http://www.gstatic.com/generate_204,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
+🔯 故障转移 = fallback,All,url = http://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
+🔮 负载均衡 = load-balance,All,url = http://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,algorithm = PCC,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png
 # ------
 
 # 地区策略组
-香港节点 = url-test,HK,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png
-美国节点 = url-test,US,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png
-狮城节点 = url-test,SG,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png
-日本节点 = url-test,JP,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png
-韩国节点 = url-test,KR,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png
-台湾节点 = url-test,TW,url = http://networkcheck.kde.org,interval = 600,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png
+香港节点 = url-test,HK,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png
+美国节点 = url-test,US,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png
+狮城节点 = url-test,SG,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png
+日本节点 = url-test,JP,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png
+韩国节点 = url-test,KR,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png
+台湾节点 = url-test,TW,url = http://www.gstatic.com/generate_204,interval = 300,img-url = https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png
 # ------
 
 [Rule]
 # --- CUSTOM RULES ---
 # 自定义规则
 ## 您可以在此处插入自定义规则
-# 阻止海外 QUIC
-AND,((PROTOCOL,QUIC),(NOT,((GEOIP,CN)))),REJECT
+# 海外 QUIC 由节点参数 block-quic=true 处理（2026-12-25 移除规则拦截，避免误伤 Apple/Hotmail 等 QUIC 连接）
 # DEST-PORT 端口规则
 # 邮件服务默认端口
 OR,((DEST-PORT,25),(DEST-PORT,110),(DEST-PORT,143),(DEST-PORT,465),(DEST-PORT,587)),DIRECT
