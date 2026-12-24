@@ -182,6 +182,9 @@ https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf, policy=REJECT, tag=防�
 https://ruleset.skk.moe/List/non_ip/reject-drop.conf, policy=REJECT-DROP, tag=Adobe 系列软件内部的跟踪, enabled=true
 https://ruleset.skk.moe/List/non_ip/reject-url-regex.conf, policy=REJECT, tag=Sukka 广告 URL 规则, enabled=true
 
+# > CDN 静态资源
+https://ruleset.skk.moe/List/non_ip/cdn.conf, policy=国外网站, tag=SukkaW 静态 CDN 规则, enabled=true
+
 # > Apple CN 域名
 https://ruleset.skk.moe/List/non_ip/apple_cn.conf, policy=DIRECT, tag=Apple CN 域名, enabled=true
 
@@ -196,7 +199,6 @@ https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/
 
 # > Streaming 国际流媒体服务
 https://ruleset.skk.moe/List/non_ip/stream.conf, policy=国外网站, tag=Streaming 国际流媒体, enabled=true
-https://ruleset.skk.moe/List/ip/stream.conf, policy=国外网站, tag=Streaming 国际流媒体(IP), enabled=true
 
 # > AI
 https://ruleset.skk.moe/List/non_ip/ai.conf, policy=AI, tag=AI, enabled=true
@@ -236,19 +238,22 @@ https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/
 # > 社交媒体
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/LinkedIn/LinkedIn.list, policy=国外网站, tag=LinkedIn, enabled=true
 
+
+# > 内网 / 局域网
+https://ruleset.skk.moe/List/non_ip/lan.conf, policy=DIRECT, tag=Lan, enabled=true
+
 # > 中国直连
 https://ruleset.skk.moe/List/non_ip/domestic.conf, policy=DIRECT, tag=国内直连, enabled=true
 https://ruleset.skk.moe/List/non_ip/direct.conf, policy=DIRECT, tag=国内直连 (域名), enabled=true
-https://ruleset.skk.moe/List/ip/china_ip.conf, policy=DIRECT, tag=China 中国直连 (IP), enabled=true
-https://ruleset.skk.moe/List/non_ip/lan.conf, policy=DIRECT, tag=Lan, enabled=true
-https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
-
-# > CDN 静态资源
-https://ruleset.skk.moe/List/non_ip/cdn.conf, policy=国外网站, tag=SukkaW 静态 CDN 规则, enabled=true
 
 # > 国外网站
 https://ruleset.skk.moe/List/non_ip/global.conf, policy=🥡 节点选择, tag=国外网站, enabled=true
 
+
+# > IP 规则（Sukka 要求：所有 IP/GEOIP 规则组放在所有域名规则之后）
+https://ruleset.skk.moe/List/ip/stream.conf, policy=国外网站, tag=Streaming 国际流媒体(IP), enabled=true
+https://ruleset.skk.moe/List/ip/china_ip.conf, policy=DIRECT, tag=China 中国直连 (IP), enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
 [Rewrite]
 # > Redirect Google Search Service
 ^https?://(.*?[.])?(?:g|google)\.cn 302 https://$1google.com
