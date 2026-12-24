@@ -16,12 +16,12 @@ real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.m
 # ---(DNS 服务器)---
 # 传统 DNS 列表：system 为系统 DNS，https:// 形式按 DoH 处理
 # 传统 DNS 服务器设置
-dns-server = 101.226.4.6, 223.6.6.6, system
+dns-server = 101.226.4.6, 223.6.6.6
 # 加密 DNS 服务器设置（Loon 会并发查询并取最快；失败时回落上面的 dns-server）
 doh-server = https://doh.360.cn/dns-query, https://dns.alidns.com/dns-query
 doq-server = quic://223.6.6.6:853
 # ip-mode 支持（默认dual: IPv4&IPv6）
-ip-mode = dual
+ip-mode = ipv4-preferred
 ipv6-vif = auto
 # 在DNS阶段拒绝域名时采用的方式
 dns-reject-mode = LOOPBACKIP
@@ -47,12 +47,12 @@ proxy-test-url = http://www.gstatic.com/generate_204
 # 互联网联通性测试
 internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
 # 节点测速时的超时秒数
-test-timeout = 2
+test-timeout = 5
 # ------
 
 # ---(高级)---
 # 策略切换时关闭连接
-disconnect-on-policy-change = true
+disconnect-on-policy-change = false
 # SNI辅助规则匹配
 sni-sniffing = true
 
@@ -86,7 +86,7 @@ ipasn-url = https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-ASN.mm
 # ------
 
 [Remote Filter]
-All = NameRegex, FilterKey = "^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$"
+All = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
 HK = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$"
 TW = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$"
 JP = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$"
