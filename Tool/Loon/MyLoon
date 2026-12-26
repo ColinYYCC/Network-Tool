@@ -8,7 +8,7 @@
 skip-proxy = localhost, *.local, captive.apple.com, e.crashlytics.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
 
 # bypass-tun则和TUN有关, 如果配置了该参数, 那么所配置的这些IP段、域名就会不交给Loon来处理, 系统直接处理
-bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255/32
+bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
 
 # 以下配置的域名不会使用fakeip进行映射 
 real-ip = *.lan, *.local, localhost, cable.auth.com, captive.apple.com, e.crashlytics.com, *.msftconnecttest.com, *.msftncsi.com, network-test.debian.org, detectportal.firefox.com, resolver1.opendns.com, stun.*, stun.syncthing.net, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.stun.twilio.com, *.turn.twilio.com, pool.ntp.org, *.pool.ntp.org, *.ntp.org.cn, ntp.*.com, ntp?.*.com, ntp.*.cn, ntp.*.org, ntp.*.gov, time.*.com, time?.*.com, time.*.apple.com, time.*.cn, time.*.gov, localhost.*.qq.com, localhost.*.weixin.qq.com, *.cmpassport.com, id6.me, open.e.189.cn, opencloud.wostore.cn, mdn.open.wo.cn, *.wosms.cn, *.jegotrip.com.cn, *.icitymobile.mobi, PDC._msDCS.*.*, DC._msDCS.*.*, GC._msDCS.*.*, apple.com, *.apple.com, icloud.com, *.icloud.com, 127.*.*.*.sslip.io, 127-*-*-*.sslip.io, *.127.*.*.*.sslip.io, *-127-*-*-*.sslip.io, 127.*.*.*.nip.io, 127-*-*-*.nip.io, *.127.*.*.*.nip.io, *-127-*-*-*.nip.io
