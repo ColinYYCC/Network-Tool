@@ -5,13 +5,13 @@
 
 [General]
 # skip-proxy则和HTTP Proxy有关, 如果配置了该参数, 那么所配置的这些IP段、域名将不会转发到Loon, 而是由系统处理
-skip-proxy = localhost, *.local, e.crashlytics.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
+skip-proxy = localhost, *.local, captive.apple.com, e.crashlytics.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
 
 # bypass-tun则和TUN有关, 如果配置了该参数, 那么所配置的这些IP段、域名就会不交给Loon来处理, 系统直接处理
 bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255/32
 
 # 以下配置的域名不会使用fakeip进行映射 
-real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.twilio.com, *.stun.twilio.com, stun.syncthing.net, stun.*, 127.*.*.*.sslip.io, 127-*-*-*.sslip.io, *.127.*.*.*.sslip.io, *-127-*-*-*.sslip.io, 127.*.*.*.nip.io, 127-*-*-*.nip.io, *.127.*.*.*.nip.io, *-127-*-*-*.nip.io, icbc.com.cn, *.icbc.com.cn, abchina.com, *.abchina.com, boc.cn, *.boc.cn, ccb.com, *.ccb.com, bankcomm.com, *.bankcomm.com, psbc.com, *.psbc.com, cmbchina.com, *.cmbchina.com, citicbank.com, *.citicbank.com, cebbank.com, *.cebbank.com, cmbc.com.cn, *.cmbc.com.cn, hxb.com.cn, *.hxb.com.cn, cgbchina.com.cn, *.cgbchina.com.cn, cib.com.cn, *.cib.com.cn, spdb.com.cn, *.spdb.com.cn, pingan.com, *.pingan.com, unionpay.com, *.unionpay.com
+real-ip = *.lan, *.local, localhost, cable.auth.com, captive.apple.com, e.crashlytics.com, *.msftconnecttest.com, *.msftncsi.com, network-test.debian.org, detectportal.firefox.com, resolver1.opendns.com, stun.*, stun.syncthing.net, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.stun.twilio.com, *.turn.twilio.com, pool.ntp.org, *.pool.ntp.org, *.ntp.org.cn, ntp.*.com, ntp?.*.com, time.*.com, time?.*.com, time.*.apple.com, time.*.gov, time.*.edu.cn, localhost.*.qq.com, localhost.*.weixin.qq.com, *.cmpassport.com, id6.me, open.e.189.cn, opencloud.wostore.cn, mdn.open.wo.cn, *.wosms.cn, *.jegotrip.com.cn, *.icitymobile.mobi, PDC._msDCS.*.*, DC._msDCS.*.*, GC._msDCS.*.*, *.apple.com, *.icloud.com, 127.*.*.*.sslip.io, 127-*-*-*.sslip.io, *.127.*.*.*.sslip.io, *-127-*-*-*.sslip.io, 127.*.*.*.nip.io, 127-*-*-*.nip.io, *.127.*.*.*.nip.io, *-127-*-*-*.nip.io
 
 # ---(DNS 服务器)---
 # 传统 DNS 列表：system 为系统 DNS，https:// 形式按 DoH 处理
