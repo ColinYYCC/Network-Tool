@@ -171,11 +171,8 @@ DOMAIN,boxjs.net,DIRECT
 # > Sub-Store
 DOMAIN-SUFFIX,vercel.app,国外网站
 
-# 组播 / 保留 / 本机地址：直连，不送代理（SSDP 239.255.255.250、NetBIOS 198.19.0.255、100::1、240.0.0.1）
-IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+# 保留地址兜底：LAN/组播/本机段（127/8、100.64/10、224/4、::1、fc00::/7、fe80::/10 等）已由远程规则 ip/lan.conf → DIRECT 覆盖；以下 3 条 skk.moe 未收录
 IP-CIDR,198.19.0.0/24,DIRECT,no-resolve
-IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
 IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
 IP-CIDR6,100::/64,DIRECT,no-resolve
 # TestFlight：插件「自动加入TestFlight」的 PROXY 未指定会回落全局首节点（实测香港 01 超时高），本地规则优先接管
@@ -261,6 +258,7 @@ https://ruleset.skk.moe/List/non_ip/global.conf, policy=🥡 节点选择, tag=�
 
 
 # > IP 规则（Sukka 要求：所有 IP/GEOIP 规则组放在所有域名规则之后）
+https://ruleset.skk.moe/List/ip/lan.conf, policy=DIRECT, tag=LAN IP (SukkaW), enabled=true
 https://ruleset.skk.moe/List/ip/stream.conf, policy=国外网站, tag=Streaming 国际流媒体(IP), enabled=true
 https://ruleset.skk.moe/List/ip/china_ip.conf, policy=DIRECT, tag=China 中国直连 (IP), enabled=true
 https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
