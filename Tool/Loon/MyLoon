@@ -1,7 +1,7 @@
 # Loon 配置
 # 配置作者：Colin(@ColinYYCC)
 # 以 '#' 或 '//' 开头的配置行是注释（Loon 语法）
-# 最近修订：2026-12-25
+# 最近修订：2026-12-26
 
 [General]
 # skip-proxy则和HTTP Proxy有关, 如果配置了该参数, 那么所配置的这些IP段、域名将不会转发到Loon, 而是由系统处理
@@ -94,6 +94,7 @@ KR = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z]
 SG = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$"
 US = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$"
 Game = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$"
+NoHK01 = NameRegex, FilterKey = "^(?!.*香港 01).*$"
 # ------
 
 [Proxy Group]
@@ -127,8 +128,8 @@ Emby = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,�
 # ------
 
 # > 节点分流
-🎲 自动选择 = url-test,All,url = http://www.gstatic.com/generate_204,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
-🔯 故障转移 = fallback,All,url = http://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
+🎲 自动选择 = url-test,All,url = http://www.gstatic.com/generate_204,interval = 300,tolerance = 100,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
+🔯 故障转移 = fallback,NoHK01,url = http://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
 🔮 负载均衡 = load-balance,All,url = http://www.gstatic.com/generate_204,interval = 300,max-timeout = 3000,algorithm = PCC,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png
 # ------
 
@@ -170,6 +171,16 @@ DOMAIN,boxjs.com,DIRECT
 DOMAIN,boxjs.net,DIRECT
 # > Sub-Store
 DOMAIN-SUFFIX,vercel.app,国外网站
+
+# 组播 / 保留 / 本机地址：直连，不送代理（SSDP 239.255.255.250、NetBIOS 198.19.0.255、100::1、240.0.0.1）
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+IP-CIDR,198.19.0.0/24,DIRECT,no-resolve
+IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
+IP-CIDR6,100::/64,DIRECT,no-resolve
+# TestFlight：插件「自动加入TestFlight」的 PROXY 未指定会回落全局首节点（实测香港 01 超时高），本地规则优先接管
+DOMAIN,testflight.apple.com,🎲 自动选择
 
 FINAL,漏网之鱼
 # ------
