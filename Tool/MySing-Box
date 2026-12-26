@@ -1,4 +1,7 @@
 {
+    "http_clients": [
+        {"tag": "direct-http"}
+    ],
     "dns": {
         "servers": [
             {"tag": "cloudflare","type": "https","server": "1.1.1.1","detour": "Proxy"},
@@ -43,28 +46,28 @@
     "route": {
         "default_domain_resolver": {"server": "ali"},
         "rule_set": [
-            {"tag": "Ads","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Ads_SukkaW.srs","download_detour": "direct"},
+            {"tag": "Ads","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Ads_SukkaW.srs","http_client": "direct-http"},
             {"tag": "Telegram","type": "inline","rules": [{"domain": ["api.swiftgram.app"],"domain_suffix": ["comments.app","contest.com","graph.org","legra.ph","mbrx.app","quiz.directory","stel.com","t.me","tdesktop.com","telega.one","telegra.ph","telesco.pe","tg.dev","tx.me","usercontent.dev"],"domain_keyword": ["telegram","nicegram"]},{"ip_cidr": ["91.108.16.0/22","149.154.168.0/22","91.108.4.0/22","91.108.8.0/22","91.108.56.0/22","95.161.64.0/20","149.154.160.0/22","149.154.164.0/22","91.108.12.0/22","149.154.172.0/22","91.108.20.0/22","91.105.192.0/23","185.76.151.0/24","2001:b28:f23f::/48","2001:67c:4e8::/48","2001:b28:f23d::/48","2001:b28:f23c::/48","2a0a:f280:203::/48"]},{"process_name": ["nekox.messenger","org.telegram.messenger","telegram-desktop"]}]},
-            {"tag": "YouTube","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/YouTube.srs","download_detour": "direct"},
-            {"tag": "Google","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Google.srs","download_detour": "direct"},
-            {"tag": "Microsoft","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Microsoft.srs","download_detour": "direct"},
-            {"tag": "OneDrive","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/OneDrive.srs","download_detour": "direct"},
-            {"tag": "Github","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Github.srs","download_detour": "direct"},
-            {"tag": "Twitter","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Twitter.srs","download_detour": "direct"},
-            {"tag": "AppleProxy","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/AppleProxy.srs","download_detour": "direct"},
-            {"tag": "AI","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/AI.srs","download_detour": "direct"},
-            {"tag": "Emby","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Emby.srs","download_detour": "direct"},
-            {"tag": "Epic","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Epic.srs","download_detour": "direct"},
-            {"tag": "Steam","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Steam.srs","download_detour": "direct"},
-            {"tag": "Spotify","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Spotify.srs","download_detour": "direct"},
-            {"tag": "Bahamut","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Bahamut.srs","download_detour": "direct"},
-            {"tag": "Netflix","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Netflix.srs","download_detour": "direct"},
-            {"tag": "Disney","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Disney.srs","download_detour": "direct"},
-            {"tag": "PrimeVideo","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/PrimeVideo.srs","download_detour": "direct"},
-            {"tag": "HBO","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/HBO.srs","download_detour": "direct"},
-            {"tag": "TikTok","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/TikTok.srs","download_detour": "direct"},
-            {"tag": "ChinaDomain","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/ChinaDomain.srs","download_detour": "direct"},
-            {"tag": "ChinaIP","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Loyalsoldier/geoip/raw/release/srs/cn.srs","download_detour": "direct"},
+            {"tag": "YouTube","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/YouTube.srs","http_client": "direct-http"},
+            {"tag": "Google","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Google.srs","http_client": "direct-http"},
+            {"tag": "Microsoft","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Microsoft.srs","http_client": "direct-http"},
+            {"tag": "OneDrive","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/OneDrive.srs","http_client": "direct-http"},
+            {"tag": "Github","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Github.srs","http_client": "direct-http"},
+            {"tag": "Twitter","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Twitter.srs","http_client": "direct-http"},
+            {"tag": "AppleProxy","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/AppleProxy.srs","http_client": "direct-http"},
+            {"tag": "AI","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/AI.srs","http_client": "direct-http"},
+            {"tag": "Emby","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Emby.srs","http_client": "direct-http"},
+            {"tag": "Epic","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Epic.srs","http_client": "direct-http"},
+            {"tag": "Steam","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Steam.srs","http_client": "direct-http"},
+            {"tag": "Spotify","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Spotify.srs","http_client": "direct-http"},
+            {"tag": "Bahamut","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Bahamut.srs","http_client": "direct-http"},
+            {"tag": "Netflix","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Netflix.srs","http_client": "direct-http"},
+            {"tag": "Disney","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/Disney.srs","http_client": "direct-http"},
+            {"tag": "PrimeVideo","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/PrimeVideo.srs","http_client": "direct-http"},
+            {"tag": "HBO","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/HBO.srs","http_client": "direct-http"},
+            {"tag": "TikTok","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/TikTok.srs","http_client": "direct-http"},
+            {"tag": "ChinaDomain","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Repcz/Tool/raw/X/sing-box/Rules/ChinaDomain.srs","http_client": "direct-http"},
+            {"tag": "ChinaIP","type": "remote","format": "binary","url": "https://git.repcz.link/github.com/Loyalsoldier/geoip/raw/release/srs/cn.srs","http_client": "direct-http"},
             {"tag": "Lan","type": "inline","rules": [{"domain": ["unifi","pi.hole","aterm.me","ntt.setup","homerouter.cpe","mobile.hotspot","router.asus.com","repeater.asus.com","console.gl-inet.com","instant.arubanetworks.com","setmeup.arubanetworks.com"],"domain_suffix": ["lan","home","local","router","internal","home.arpa","ui.direct","tplogin.cn","localdomain","plex.direct","tplinkap.net","asusrouter.com","tplinkwifi.net","10.in-addr.arpa","routerlogin.com","routerlogin.net","tplinkmodem.net","tplinkplclogin.net","tplinkrepeater.net","16.172.in-addr.arpa","17.172.in-addr.arpa","18.172.in-addr.arpa","19.172.in-addr.arpa","20.172.in-addr.arpa","21.172.in-addr.arpa","22.172.in-addr.arpa","23.172.in-addr.arpa","24.172.in-addr.arpa","25.172.in-addr.arpa","26.172.in-addr.arpa","27.172.in-addr.arpa","28.172.in-addr.arpa","29.172.in-addr.arpa","30.172.in-addr.arpa","31.172.in-addr.arpa","168.192.in-addr.arpa","254.169.in-addr.arpa","huaweimobilewifi.com"]}]}
         ],
         "rules": [

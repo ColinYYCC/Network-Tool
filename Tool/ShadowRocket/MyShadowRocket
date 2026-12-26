@@ -73,8 +73,9 @@ Game = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=1
 # DST-PORT 端口规则
 # 邮件服务默认端口
 OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT
-# NTP 服务默认端口
-AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com))),(DST-PORT,123)),DIRECT
+# NTP 服务默认端口（拆为两条手册示例形式的 AND，避免依赖未见于手册的 AND 内嵌 OR）
+AND,((DOMAIN,time-ios.apple.com),(DST-PORT,123)),DIRECT
+AND,((DOMAIN,time.apple.com),(DST-PORT,123)),DIRECT
 # Zoom
 DOMAIN-SUFFIX,zoom.us,国外网站
 # Todesk
@@ -95,10 +96,10 @@ DOMAIN,boxjs.net,DIRECT
 # > Sub-Store
 DOMAIN-SUFFIX,vercel.app,国外网站
 
-# 保留地址兜底：LAN/组播/本机段（127/8、100.64/10、224/4、::1、fc00::/7、fe80::/10 等）由远程规则 ip/lan.conf → DIRECT 覆盖；以下 3 条 skk.moe 未收录
+# 保留地址兜底：LAN/组播/本机段（127/8、100.64/10、224/4、::1、fc00::/7、fe80::/10 等）由远程规则 ip/lan.conf → DIRECT 覆盖；以下 3 条 skk.moe 未收录（Shadowrocket 无 IP-CIDR6，IPv6 也用 IP-CIDR）
 IP-CIDR,198.19.0.0/24,DIRECT,no-resolve
 IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
-IP-CIDR6,100::/64,DIRECT,no-resolve
+IP-CIDR,100::/64,DIRECT,no-resolve
 # TestFlight：本地规则优先接管, 优先走 🎲 自动选择（对齐 Loon, 避免为未指定的 PROXY 回落全局首节点）
 DOMAIN,testflight.apple.com,🎲 自动选择
 

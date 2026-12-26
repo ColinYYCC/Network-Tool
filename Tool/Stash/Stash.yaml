@@ -352,7 +352,7 @@ hosts:
 
 ### HTTP 引擎
 http:
-  # MitM 主机名：- 前缀表示排除；仅含排除项时表示其余域名全部开启 MitM
+  # MitM 主机名（官方 MitM 文档）：- 前缀表示排除且优先于包含规则；当前为 4 条排除 + 4 条包含（www.google.cn / google.cn / *.google.cn / g.cn）
   mitm:
     - '-gateway.icloud.com'
     - '-weather-data.apple.com'
@@ -384,7 +384,8 @@ http:
 ### 策略组
 # 名称 / 候选顺序 / 图标对齐 MyLoon；分组顺序：主要节点 → 分流组 → 媒体组 → 游戏 → 漏网之鱼 → 自动组 → 地区组 → Game
 # filter 正则逐字取自 MyLoon [Remote Filter]（含 ?< 边界断言）；All 用于自动选择 / 故障转移 / 负载均衡，各地区用 HK/TW/JP/KR/SG/US 过滤器，Game 供「游戏」组调用
-# 测速：benchmark-url / benchmark-timeout 在 LoonNodes（gstatic generate_204、5s）；url-test interval=300 tolerance=100；fallback/load-balance interval=300 且 timeout=3000（毫秒，等价 Loon max-timeout=3000）；load-balance 用 consistent-hashing 等价 Loon PCC
+# 测速：Stash 官方仅支持在代理 / proxy-providers 上设置 benchmark-url / benchmark-timeout（秒），策略组无 url / timeout 字段；统一由 LoonNodes 的 benchmark-url（gstatic generate_204）/ benchmark-timeout=5 生效，所有组共享节点测速结果
+# url-test interval=300 tolerance=100（毫秒）；fallback/load-balance interval=300；load-balance 用 strategy: consistent-hashing（等价 Loon PCC）；Loon 组级 max-timeout=3000 在 Stash 无对应组字段，统一用 provider benchmark-timeout=5（对齐 Loon test-timeout=5）
 proxy-groups:
 # > 主要节点
   - {name: 🥡 节点选择, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png}
@@ -404,18 +405,18 @@ proxy-groups:
 # > 白名单模式 PROXY, 黑名单模式 DIRECT（兜底）
   - {name: 漏网之鱼, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png}
 # > 自动策略组
-  - {name: 🎲 自动选择, type: url-test, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png}
-  - {name: 🔯 故障转移, type: fallback, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, timeout: 3000, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png}
-  - {name: 🔮 负载均衡, type: load-balance, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, timeout: 3000, strategy: consistent-hashing, url: 'http://www.gstatic.com/generate_204', icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png}
+  - {name: 🎲 自动选择, type: url-test, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png}
+  - {name: 🔯 故障转移, type: fallback, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png}
+  - {name: 🔮 负载均衡, type: load-balance, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, strategy: consistent-hashing, icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png}
 # > 地区节点
-  - {name: 香港节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png}
-  - {name: 美国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png}
-  - {name: 狮城节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png}
-  - {name: 日本节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png}
-  - {name: 韩国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png}
-  - {name: 台湾节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png}
+  - {name: 香港节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png}
+  - {name: 美国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png}
+  - {name: 狮城节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png}
+  - {name: 日本节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png}
+  - {name: 韩国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png}
+  - {name: 台湾节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png}
 # > 游戏节点（Loon 的 Remote Filter「Game」在 Stash 无独立过滤器，这里建成隐藏 url-test 组供「游戏」组引用；MyLoon 的 Game 过滤器无图标）
-  - {name: Game, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$', interval: 300, tolerance: 100, url: 'http://www.gstatic.com/generate_204', hidden: true}
+  - {name: Game, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$', interval: 300, tolerance: 100, hidden: true}
 
 # 分流规则
 rules:

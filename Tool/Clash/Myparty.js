@@ -63,7 +63,7 @@ function overwriteDns (params) {
     const dnsOptions = {
         enable: true,
         ipv6: true,
-        "prefer-h3": true,
+        // 官方 respect-rules 文档“强烈不建议和 prefer-h3 一起使用”，故不启用 prefer-h3
         "enhanced-mode": "fake-ip",
         "fake-ip-range": "198.18.0.1/16",
         // DNS 服务器自身的连接遵循分流规则；必须同时配置 proxy-server-nameserver
@@ -499,7 +499,7 @@ function overwriteTunnel (params) {
     const tunnelOptions = {
         enable: true,
         stack: "system",
-        device: "tun0",
+        // 不显式写 device：macOS 使用 utun<N>，让 mihomo 自动选择接口（官方 tun.device 文档）
         "dns-hijack": ["any:53", "tcp://any:53"],
         "auto-route": true,
         "auto-detect-interface": true,
@@ -739,10 +739,10 @@ function overwriteRules (params) {
         // AdGuard
         "DOMAIN,injections.adguard.org,DIRECT",
         "DOMAIN,local.adguard.org,DIRECT",
-        // Client / Proxy
-        "PROCESS-NAME,*Clash*,DIRECT",
-        "PROCESS-NAME,*clash*,DIRECT",
-        "PROCESS-NAME,Surge*,DIRECT",
+        // Client / Proxy（进程名含 * 须用 PROCESS-NAME-WILDCARD：mihomo 的 PROCESS-NAME 只做精确匹配）
+        "PROCESS-NAME-WILDCARD,*Clash*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*clash*,DIRECT",
+        "PROCESS-NAME-WILDCARD,Surge*,DIRECT",
         "PROCESS-NAME,v2ray,DIRECT",
         "PROCESS-NAME,xray,DIRECT",
         "PROCESS-NAME,naive,DIRECT",
@@ -755,11 +755,11 @@ function overwriteRules (params) {
         "PROCESS-NAME,UUBooster,DIRECT",
         // Downloader
         "PROCESS-NAME,BaiduNetdisk,DIRECT",
-        "PROCESS-NAME,*Folx*,DIRECT",
-        "PROCESS-NAME,*Thunder*,DIRECT",
-        "PROCESS-NAME,*DownloadService*,DIRECT",
-        "PROCESS-NAME,*Soda*,DIRECT",
-        "PROCESS-NAME,*p4pclient*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*Folx*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*Thunder*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*DownloadService*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*Soda*,DIRECT",
+        "PROCESS-NAME-WILDCARD,*p4pclient*,DIRECT",
         "PROCESS-NAME,aria2c,DIRECT",
         "PROCESS-NAME,fdm,DIRECT",
         "PROCESS-NAME,Folx,DIRECT",
