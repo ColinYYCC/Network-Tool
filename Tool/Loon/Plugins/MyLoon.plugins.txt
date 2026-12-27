@@ -1,0 +1,47 @@
+# MyLoon [Plugin] 段（URL 指向本仓库 Tool/Loon/Plugins 镜像）
+# 生成 2026-12-27：源 MyLoon [Plugin] 43 条，顺序与 policy 等参数原样保留，仅把 URL 换成本仓库 raw 地址。
+# 用法：备份 MyLoon 后，用本文件整体替换其 [Plugin] 段（从 [Plugin] 到 # ------ 之前）。
+[Plugin]
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Block_HTTPDNS.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BlockAdvertisers.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Daily_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/JD_Price.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Umetrip_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/iReaderDejian_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/PinDuoDuo_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/JD_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Taobao_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/RedPaper_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Bilibili_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/MangoTV_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/iQiYi_Video_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/YouKu_Video_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Tencent_Video_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Amap_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Weibo_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BaiduSearchWebpage_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/12306_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Cainiao_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/DiDi_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/QQMusic_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/NeteaseCloudMusic_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Zhihu_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/DragonRead_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Himalaya_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BiliComic_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Aiinquiry_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Tieba_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/QQKSong_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Spotify_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/AliYunDrive_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BaiduNetDisk_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/smzdm_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/YouTube_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/WexinMiniPrograms_Remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Weixin_external_links_unlock.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Node_detection_tool.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Auto_Join_TF.lpx, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Sub-Store.lpx, policy=漏网之鱼, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Script-Hub.lpx, policy=漏网之鱼, enabled=true
+https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/boxjs.rewrite.loon.tf.plugin, policy=漏网之鱼, enabled=true
