@@ -371,9 +371,9 @@ alt8-mtalk.google.com = 3.3.3.3
 # dl.l.google.com = 180.163.151.161
 
 # --- CUSTOM DNS ---
-# anime1.me 反 DNS 污染：改走 AliDNS DoH 解析（Cloudflare/Google DoH 本网超时）
-anime1.me = server:https://dns.alidns.com/dns-query
-*.anime1.me = server:https://dns.alidns.com/dns-query
+# anime1.me 反 DNS 污染：走 1.1.1.1 / 8.8.8.8（按站点提示）
+anime1.me = server:1.1.1.1
+*.anime1.me = server:8.8.8.8
 # > Modify Contents
 # Google CDN
 blog.google = server:119.29.29.29
