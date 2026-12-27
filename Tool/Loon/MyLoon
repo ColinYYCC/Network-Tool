@@ -369,6 +369,9 @@ alt8-mtalk.google.com = 3.3.3.3
 # dl.l.google.com = 180.163.151.161
 
 # --- CUSTOM DNS ---
+# anime1.me 反 DNS 污染：改走 1.1.1.1 DoH 解析
+anime1.me = server:https://cloudflare-dns.com/dns-query
+*.anime1.me = server:https://cloudflare-dns.com/dns-query
 # > Modify Contents
 # Google CDN
 blog.google = server:119.29.29.29
