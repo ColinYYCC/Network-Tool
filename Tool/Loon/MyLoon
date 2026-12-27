@@ -144,6 +144,8 @@ Emby=select, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节�
 [Rule]
 # 红果短剧广告视频 CDN（正片走 *-reading-video，不受影响）
 DOMAIN-KEYWORD, -reading-ad.qznovelvod.com, REJECT
+# 红果短剧广告视频播放信息（vas.snssdk.com 的 -lf-x 线路）
+DOMAIN, vas-lf-x.snssdk.com, REJECT
 # --- CUSTOM RULES ---
 # 自定义规则
 ## 您可以在此处插入自定义规则
