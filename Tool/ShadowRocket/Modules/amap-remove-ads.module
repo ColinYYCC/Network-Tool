@@ -1,0 +1,21 @@
+#!name=高德地图去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 高德地图去广告（Loon .lpx，Mac Loon 缓存 12475cc0d293b1ccc236508ec8c71968.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 7 条 + 生成脚本 16 条（源重写 23 条）｜Script 0 + 1 条（源 0 条）｜MITM 6 主机
+
+[URL Rewrite]
+(?i)^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\? reject-dict
+(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets\? reject-dict
+(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs\? reject-dict
+(?i)^https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\? reject-dict
+(?i)^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\? reject-dict
+(?i)^https:\/\/m5\.amap\.com\/ws\/info_bff\/rankingCard\? reject-dict
+(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? reject-dict
+
+[Script]
+amap-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\?)|(?:(?i)^https:\/\/sns\.amap\.com\/ws\/opc\/tools\/list\?)|(?:(?i)^https:\/\/info\.amap\.com\/ws\/c3frontend\/af-search\/search\?)|(?:(?i)^https:\/\/m5-zb\.amap\.com\/ws\/boss\/car\/order\/content_info\?)|(?:(?i)^https:\/\/m5-zb\.amap\.com\/ws\/boss\/car\/order\/content_info\?)|(?:(?i)^https:\/\/m5-zb\.amap\.com\/ws\/amap\/hitch\/passenger\/content_info\?)|(?:(?i)^https:\/\/center\.amap\.com\/ws\/amc\/server\/conv\/raise_list\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\?)|(?:(?i)^https:\/\/info\.amap\.com\/ws\/shield\/search_business\/process\/middleLayer\/sug\?)|(?:(?i)^https:\/\/info\.amap\.com\/ws\/shield\/search\/poi\/detail\?)|(?:(?i)^https:\/\/info\.amap\.com\/ws\/shield\/search\/poi\/detail\?)|(?:(?i)^https:\/\/m5\.amap\.com\/ws\/smartui\/near_recommend\?),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/amap-remove-ads.js
+
+[MITM]
+hostname = %APPEND% m5.amap.com,ai.amap.com,m5-zb.amap.com,center.amap.com,sns.amap.com,info.amap.com

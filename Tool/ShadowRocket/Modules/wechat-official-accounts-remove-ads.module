@@ -1,0 +1,16 @@
+#!name=微信公众号去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 微信公众号去广告（Loon .lpx，Mac Loon 缓存 646e63808cb316f918cee2fd8c135200.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 2 条 + 生成脚本 0 条（源重写 2 条）｜Script 0 + 0 条（源 0 条）｜MITM 1 主机
+
+[Rule]
+DOMAIN-SUFFIX,wxs.qq.com,REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? reject-dict
+(?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword reject-dict
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com

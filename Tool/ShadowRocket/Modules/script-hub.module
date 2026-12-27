@@ -1,0 +1,18 @@
+#!name=Script-Hub
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: Script-Hub（Loon .lpx，Mac Loon 缓存 a23c5b78685d3b44ffe9a2db4d230c08.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 4 + 0 条（源 4 条）｜MITM 2 主机
+
+[Rule]
+DOMAIN,scripthub.vercel.app,漏网之鱼
+
+[Script]
+script-hub_01_req=type=http-request,pattern=(?i)^https?:\/\/script\.hub\/($|edit\/|reload),script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js,timeout=300
+script-hub_02_req=type=http-request,pattern=(?i)^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module),script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js,timeout=300
+script-hub_03_req=type=http-request,pattern=(?i)^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set,script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js,timeout=300
+script-hub_04_req=type=http-request,pattern=(?i)^https?:\/\/script\.hub\/convert\/,script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js,timeout=300
+
+[MITM]
+hostname = %APPEND% script.hub,*.script.hub

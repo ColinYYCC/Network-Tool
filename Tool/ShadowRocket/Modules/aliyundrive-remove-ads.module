@@ -1,0 +1,20 @@
+#!name=阿里云盘去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 阿里云盘去广告（Loon .lpx，Mac Loon 缓存 749bf26f58006065cfa1d8b7ae274ab9.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 2 条 + 生成脚本 0 条（源重写 2 条）｜Script 2 + 0 条（源 2 条）｜MITM 3 主机
+
+[Rule]
+IP-CIDR,203.107.1.1/24,REJECT,no-resolve
+
+[URL Rewrite]
+(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle reject-dict
+(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders reject-dict
+
+[Script]
+aliyundrive-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(news|widgets),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js
+aliyundrive-remove-ads_02_res=type=http-response,pattern=(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js
+
+[MITM]
+hostname = %APPEND% api.alipan.com,member.alipan.com,bizapi.alipan.com

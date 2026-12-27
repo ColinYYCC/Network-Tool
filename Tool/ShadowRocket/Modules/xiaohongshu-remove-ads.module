@@ -1,0 +1,34 @@
+#!name=小红书去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 小红书去广告（Loon .lpx，Mac Loon 缓存 30aee8ab8bc7b6fe307ac4f53dec12fd.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 5 条 + 生成脚本 4 条（源重写 9 条）｜Script 12 + 1 条（源 12 条）｜MITM 5 主机
+
+[Rule]
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark reject-img
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) reject-dict
+(?i)^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? reject-dict
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) reject-dict
+(?i)^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) reject-dict
+
+[Script]
+xiaohongshu-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_02_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system\/service\/ui\/config\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_03_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system_service\/config\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_04_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_05_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_06_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/followfeed\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_07_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_08_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_09_res=type=http-response,pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_10_res=type=http-response,pattern=(?i)^https:\/\/(?:edith|rec)\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_11_res=type=http-response,pattern=(?i)^https:\/\/(?:edith|so)\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_12_res=type=http-response,pattern=(?i)^https:\/\/(?:edith|rec|www)\.xiaohongshu\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js
+xiaohongshu-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$)|(?:(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$)|(?:(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint)|(?:(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\?),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/xiaohongshu-remove-ads.js
+
+[MITM]
+hostname = %APPEND% ci.xiaohongshu.com,edith.xiaohongshu.com,rec.xiaohongshu.com,so.xiaohongshu.com,www.xiaohongshu.com

@@ -1,0 +1,26 @@
+#!name=哔哩哔哩漫画去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 哔哩哔哩漫画去广告（Loon .lpx，Mac Loon 缓存 4bb18440dd1eff24ff44ba9fbfa30623.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 11 条 + 生成脚本 0 条（源重写 11 条）｜Script 2 + 0 条（源 2 条）｜MITM 1 主机
+
+[URL Rewrite]
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetActivityTab reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetCommonBanner reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/SearchBanner reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/ListEmptyRecommend reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/NovelRecommend reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/AppInit reject-dict
+(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash reject-dict
+
+[Script]
+bilibili-comic-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetClassPageAllTabs,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js
+bilibili-comic-remove-ads_02_res=type=http-response,pattern=(?i)^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js
+
+[MITM]
+hostname = %APPEND% manga.bilibili.com

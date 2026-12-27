@@ -1,0 +1,22 @@
+#!name=爱企查去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 爱企查去广告（Loon .lpx，Mac Loon 缓存 14140898addaf3a7ab186ef5af4712bc.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 11 条 + 生成脚本 0 条（源重写 11 条）｜Script 0 + 0 条（源 0 条）｜MITM 1 主机
+
+[URL Rewrite]
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/bannerPicAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getPopConfigAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getHotTopicAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getNewsReportAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getExpertVideoAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHotRecommendV2Ajax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/m\/getLoginWordsAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getAppPopSettingAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/app\/commonstatusAjax reject
+(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHomeMonitorDataAjax reject-dict
+(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/searchRecommendAjax reject-dict
+
+[MITM]
+hostname = %APPEND% aiqicha.baidu.com

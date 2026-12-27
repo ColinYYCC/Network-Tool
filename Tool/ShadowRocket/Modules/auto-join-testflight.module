@@ -1,0 +1,16 @@
+#!name=自动加入TestFlight
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 自动加入TestFlight（Loon .lpx，Mac Loon 缓存 de2f39b103f9d4594f1f93a629a9eb5c.lpx）
+# 插件主页: https://hub.kelee.one
+# 未迁移脚本: CaptureAccountToken.js (获取账号令牌): enable=${CaptureAccountToken} 默认为 false，未迁移
+# 未迁移脚本: AutoJoinTF.js (cron): enable=${RunTask} 默认 false，未迁移
+# 换算说明: AutoJoinTF.js: 6-field cron converted (seconds dropped, dow ? -> *); step normalized 0/2 * * * * -> */2 * * * * (0 0/2 * * * ? -> */2 * * * *)
+# 换算说明: AutoMonitorTF.js: 6-field cron converted (seconds dropped, dow ? -> *) (0 * * * * ? -> * * * * *)
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 1 + 0 条（源 3 条）｜MITM 0 主机
+
+[Rule]
+DOMAIN,testflight.apple.com,🎲 自动选择
+
+[Script]
+auto-join-testflight_03_cron=type=cron,cronexpr="* * * * *",script-path=https://kelee.one/Resource/JavaScript/TestFlight/AutoMonitorTF.js,timeout=30

@@ -1,0 +1,12 @@
+#!name=百度网页去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 百度网页去广告（Loon .lpx，Mac Loon 缓存 4be412d0ad5637bbcae6f685b9750388.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 1 + 0 条（源 1 条）｜MITM 2 主机
+
+[Script]
+baidu-web-remove-ads_01_res=type=http-response,pattern=(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8}w?),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/BaiduSearch/BaiduSearchHomePage_remove_ads.js
+
+[MITM]
+hostname = %APPEND% m.baidu.com,www.baidu.com

@@ -1,0 +1,16 @@
+#!name=12306去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 12306去广告（Loon .lpx，Mac Loon 缓存 d4e41ad4beaaaed0dddcdc7b45d0f2c1.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 0 条 + 生成脚本 1 条（源重写 1 条）｜Script 1 + 1 条（源 1 条）｜MITM 2 主机
+
+[Rule]
+DOMAIN,ad.12306.cn,DIRECT
+
+[Script]
+rm12306-remove-ads_01_req=type=http-request,pattern=(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$,script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js
+rm12306-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/rm12306-remove-ads.js
+
+[MITM]
+hostname = %APPEND% ad.12306.cn,mobile.12306.cn

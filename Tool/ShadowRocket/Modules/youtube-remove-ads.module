@@ -1,0 +1,17 @@
+#!name=YouTube去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: YouTube去广告（Loon .lpx，Mac Loon 缓存 2e8a8b54652585c5666365cd1cfd0f4b.lpx）
+# 插件主页: https://hub.kelee.one
+# 换算说明: 参数未传入 YouTube_remove_ads_response.js: Loon 默认参数为 {"blockUpload":false,"blockShorts":false,"blockImmersive":false,"captionLang":"zh-Hans","debug":false}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 换算说明: 参数未传入 YouTube_remove_ads_request.js: Loon 默认参数为 {"captionLang":"zh-Hans"}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 换算说明: 参数未传入 YouTube_remove_ads_request.js: Loon 默认参数为 {"blockUpload":false,"blockShorts":false,"blockImmersive":false,"captionLang":"zh-Hans","debug":false}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 3 + 0 条（源 3 条）｜MITM 2 主机
+
+[Script]
+youtube-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js
+youtube-remove-ads_02_req=type=http-request,pattern=(?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js
+youtube-remove-ads_03_req=type=http-request,pattern=(?i)^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com,youtubei.googleapis.com

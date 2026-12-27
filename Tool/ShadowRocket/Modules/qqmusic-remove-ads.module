@@ -1,0 +1,19 @@
+#!name=QQ音乐去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: QQ音乐去广告（Loon .lpx，Mac Loon 缓存 460fd3df512aee87b677cdb0cf42a56f.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 11 条（源 11 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 0 + 0 条（源 0 条）｜MITM 0 主机
+
+[Rule]
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,mc.tencentmusic.com,REJECT
+DOMAIN,monitor.music.qq.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadquic.y.qq.com,REJECT

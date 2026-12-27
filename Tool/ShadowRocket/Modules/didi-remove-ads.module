@@ -1,0 +1,28 @@
+#!name=滴滴去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 滴滴去广告（Loon .lpx，Mac Loon 缓存 ffa79eaa976bfa1e247aff0675d36d72.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 3 条（源 3 行）｜URL Rewrite 9 条 + 生成脚本 18 条（源重写 27 条）｜Script 0 + 1 条（源 0 条）｜MITM 10 主机
+
+[Rule]
+DOMAIN,gwp.xiaojukeji.com,REJECT
+DOMAIN,gwpgz.diditaxi.com.cn,REJECT
+DOMAIN,adtrack.xiaojukeji.com,REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget\? reject-dict
+(?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget$ reject-dict
+(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.delivery\.batch reject-dict
+(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery reject-dict
+(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.c\.p\.queryLevelAndRightsStatus reject-dict
+(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.p\.popup reject-dict
+(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/pSFCHomePage\? reject-dict
+(?i)^https:\/\/htwkop-st\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery\.batch reject-dict
+(?i)^https:\/\/freight\.xiaojukeji\.com\/gateway\?api=freight\.d\.core\.multiDisplayV\d reject-dict
+
+[Script]
+didi-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\?)|(?:(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\?)|(?:(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\?)|(?:(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\?)|(?:(?i)^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout)|(?:(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\?)|(?:(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?)|(?:(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?)|(?:(?i)^https:\/\/api\.udache\.com\/intercity\/ticket\/api\/v\d\/core\/getFullPageInfoLayout\?)|(?:(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloConfig)|(?:(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloToggle)|(?:(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bronze\/pinchengle_homepage_layout$)|(?:(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/SFCHomeTab\?)|(?:(?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary)|(?:(?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter)|(?:(?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/startinfo\?api_version)|(?:(?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/poiinfo\?product_id)|(?:(?i)^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\?),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/didi-remove-ads.js
+
+[MITM]
+hostname = %APPEND% as.xiaojukeji.com,conf.diditaxi.com.cn,common.diditaxi.com.cn,res.xiaojukeji.com,api.udache.com,daijia.kuaidadi.com,htwkop-st.xiaojukeji.com,htwkop.xiaojukeji.com,freight.xiaojukeji.com,poi.map.xiaojukeji.com

@@ -1,0 +1,32 @@
+#!name=哔哩哔哩去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 哔哩哔哩去广告（Loon .lpx，Mac Loon 缓存 d8a59c6088ab51a73445448f2a9cc92f.lpx）
+# 插件主页: https://hub.kelee.one
+# 未迁移脚本: Bilibili_proto_request_kokoryh.js (空降助手): enable=${sponsorBlock} 默认为 false，未迁移
+# 换算说明: 参数未传入 Bilibili_proto_request_kokoryh.js: Loon 默认参数为 {"purifyComment":true,"logLevel":"off"}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 换算说明: 参数未传入 Bilibili_proto_response_kokoryh.js: Loon 默认参数为 {"displayUpList":"show","purifyComment":true,"sponsorBlock":false,"logLevel":"off"}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 内容: Rule 8 条（源 6 行）｜URL Rewrite 2 条 + 生成脚本 18 条（源重写 20 条）｜Script 3 + 1 条（源 4 条）｜MITM 5 主机
+
+[Rule]
+DOMAIN,bsbsb.top,PROXY
+DOMAIN,api.biliapi.com,REJECT
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,api.biliapi.net,REJECT
+DOMAIN,app.biliapi.net,REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(DOMAIN-KEYWORD,stun)),REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(DOMAIN-KEYWORD,tracker)),REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(DOMAIN-KEYWORD,p2p)),REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? reject-dict
+(?i)^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? reject-dict
+
+[Script]
+bilibili-remove-ads_02_req=type=http-request,pattern=(?i)^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js,timeout=10
+bilibili-remove-ads_03_res=type=http-response,pattern=(?i)^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js
+bilibili-remove-ads_04_res=type=http-response,pattern=(?i)^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js
+bilibili-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/api\.bilibili\.com\/x\/pd-proxy\/tracker\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(show|event\/list2)\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?)|(?:(?i)^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\?)|(?:(?i)^https:\/\/api\.bilibili\.com\/pgc\/view\/v2\/app\/season\?)|(?:(?i)^https:\/\/api\.bilibili\.com\/pgc\/page\/channel\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\?)|(?:(?i)^https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\?)|(?:(?i)^https:\/\/api\.live\.bilibili\.com\/xlive\/open-interface\/v2\/tracker\/conf\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(\/ipad)?\?)|(?:(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?)|(?:(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$)|(?:(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$)|(?:(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$)|(?:(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/DefaultWords)|view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/bilibili-remove-ads.js
+
+[MITM]
+hostname = %APPEND% grpc.biliapi.net,app.bilibili.com,api.bilibili.com,api.live.bilibili.com,line3-h5-mobile-api.biligame.com

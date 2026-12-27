@@ -1,0 +1,28 @@
+#!name=爱奇艺去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 爱奇艺去广告（Loon .lpx，Mac Loon 缓存 91f76428acb7c5db4a823750d78b6ecb.lpx）
+# 插件主页: https://hub.kelee.one
+# 注: jq("") on ^https:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/lo 视为无操作（jq 对空程序报错）
+# 内容: Rule 6 条（源 6 行）｜URL Rewrite 5 条 + 生成脚本 16 条（源重写 22 条）｜Script 0 + 1 条（源 0 条）｜MITM 2 主机
+
+[Rule]
+IP-CIDR,103.44.59.54/32,REJECT,no-resolve
+IP-CIDR,111.63.147.158/32,REJECT,no-resolve
+IP-CIDR,116.211.198.237/32,REJECT,no-resolve
+DOMAIN-SUFFIX,cupid.iqiyi.com,DIRECT
+DOMAIN,api.iqiyi.com,REJECT
+DOMAIN,access.if.iqiyi.com,REJECT
+
+[URL Rewrite]
+(?i)^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\? reject-dict
+(?i)^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\? reject-dict
+(?i)^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? reject-dict
+(?i)^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? reject-dict
+(?i)^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? reject-dict
+
+[Script]
+iqiyi-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_category\/3\.0\/category_home\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/waterfall(-plt)?\/3\.0\/feed\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?)|(?:(?i)^https:\/\/cards\.iqiyi\.com\/views_search\/3\.0\/hot_query_search\?)|(?:(?i)^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/home_top_menu\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?)|(?:(?i)^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?)|(?:(?i)^https?:\/\/search\.video\.iqiyi\.com\/q\?)|(?:(?i)^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/iqiyi-remove-ads.js
+
+[MITM]
+hostname = %APPEND% -i.vip.iqiyi.com,*.iqiyi.com

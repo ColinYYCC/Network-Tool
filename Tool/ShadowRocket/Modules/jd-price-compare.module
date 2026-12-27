@@ -1,0 +1,13 @@
+#!name=京东比价
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 京东比价（Loon .lpx，Mac Loon 缓存 84feae79dab4134572ef6333d248100e.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 2 + 0 条（源 2 条）｜MITM 2 主机
+
+[Script]
+jd-price-compare_01_req=type=http-request,pattern=(?i)^https?:\/\/apapia-sqk-weblogic\.manmanbuy\.com\/baoliao\/center\/menu$,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/JD/JD_Price.js,timeout=10
+jd-price-compare_02_res=type=http-response,pattern=(?i)^https?:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/JD/JD_Price.js,timeout=10
+
+[MITM]
+hostname = %APPEND% in.m.jd.com,apapia-sqk-weblogic.manmanbuy.com

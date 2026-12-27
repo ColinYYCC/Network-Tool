@@ -1,0 +1,33 @@
+#!name=腾讯视频去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 腾讯视频去广告（Loon .lpx，Mac Loon 缓存 7c41a8d298d5f147efbac73c9f95d4e0.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 16 条（源 16 行）｜URL Rewrite 1 条 + 生成脚本 0 条（源重写 1 条）｜Script 1 + 0 条（源 1 条）｜MITM 1 主机
+
+[Rule]
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,info4.video.qq.com,REJECT
+DOMAIN,info6.video.qq.com,REJECT
+DOMAIN,ios.video.mpush.qq.com,REJECT
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,tpns.qq.com,REJECT
+DOMAIN,vv6.video.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,l.qq.com,REJECT
+DOMAIN-KEYWORD,trace.qq.com,REJECT
+DOMAIN-KEYWORD,trace.video.qq.com,REJECT
+IP-CIDR,47.110.187.87/32,REJECT,no-resolve
+URL-REGEX,^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+,REJECT
+URL-REGEX,^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+,REJECT
+URL-REGEX,^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+,REJECT
+
+[URL Rewrite]
+(?i)^https?:\/\/vv\.video\.qq\.com\/(diff|get)vmind reject-dict
+
+[Script]
+tencent-video-remove-ads_01_req=type=http-request,pattern=(?i)^https?:\/\/vv\.video\.qq\.com\/getvinfo,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js,argument=&sppreviewtype=\d(.*)&spsrt=\d->&sppreviewtype=0$1&spsrt=0
+
+[MITM]
+hostname = %APPEND% vv.video.qq.com

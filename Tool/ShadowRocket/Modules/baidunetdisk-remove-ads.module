@@ -1,0 +1,21 @@
+#!name=百度网盘去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 百度网盘去广告（Loon .lpx，Mac Loon 缓存 9cb1d00f903b1274622006826076d83c.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 7 条 + 生成脚本 1 条（源重写 8 条）｜Script 0 + 1 条（源 0 条）｜MITM 1 主机
+
+[URL Rewrite]
+(?i)^https:\/\/pan\.baidu\.com\/api\/getconfig\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/act\/api\/activityentry\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? reject-dict
+(?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? reject-dict
+
+[Script]
+baidunetdisk-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/baidunetdisk-remove-ads.js
+
+[MITM]
+hostname = %APPEND% pan.baidu.com

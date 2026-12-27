@@ -1,0 +1,20 @@
+#!name=Spotify去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: Spotify去广告（Loon .lpx，Mac Loon 缓存 bcf48200410129381f9270ef219509e5.lpx）
+# 插件主页: https://hub.kelee.one
+# 换算说明: 参数未传入 Spotify_remove_ads.js: Loon 默认参数为 {"tab":false,"useractivity":true}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 1 条 + 生成脚本 1 条（源重写 2 条）｜Script 1 + 1 条（源 1 条）｜MITM 2 主机
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ reject-dict
+
+[Script]
+spotify-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service),requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_remove_ads.js,timeout=5
+spotify-remove-ads_gen_req=type=http-request,pattern=(?:(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone),script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/spotify-remove-ads.js
+
+[MITM]
+hostname = %APPEND% *-spclient.spotify.com,spclient.wg.spotify.com

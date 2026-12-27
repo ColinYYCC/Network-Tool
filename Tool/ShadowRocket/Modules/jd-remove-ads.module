@@ -1,0 +1,19 @@
+#!name=京东去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 京东去广告（Loon .lpx，Mac Loon 缓存 1969f8e32a9190a75ae7fb874b024584.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 1 条（源 1 行）｜URL Rewrite 1 条 + 生成脚本 1 条（源重写 2 条）｜Script 1 + 1 条（源 1 条）｜MITM 1 主机
+
+[Rule]
+URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) reject-dict
+
+[Script]
+jd-remove-ads_01_res=type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),requires-body=1,script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js
+jd-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/jd-remove-ads.js
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

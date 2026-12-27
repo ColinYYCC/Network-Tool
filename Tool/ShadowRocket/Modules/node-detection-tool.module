@@ -1,0 +1,9 @@
+#!name=节点检测工具
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 节点检测工具（Loon .lpx，Mac Loon 缓存 1eca567c64ebbc73f32a0f203db33a01.lpx）
+# 插件主页: https://hub.kelee.one
+# 未迁移脚本: generic 脚本「NetworkEntryAndExitQueries.js」在 Shadowrocket 无对应触发类型，未迁移
+# 未迁移脚本: generic 脚本「LocationDetection.js」在 Shadowrocket 无对应触发类型，未迁移
+# 未迁移脚本: generic 脚本「NodeUnlockDetection.js」在 Shadowrocket 无对应触发类型，未迁移
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 0 + 0 条（源 3 条）｜MITM 0 主机

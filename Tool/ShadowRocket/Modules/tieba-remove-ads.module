@@ -1,0 +1,25 @@
+#!name=百度贴吧去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 百度贴吧去广告（Loon .lpx，Mac Loon 缓存 7b8c05d21098c0ba75432cb8614e658c.lpx）
+# 插件主页: https://hub.kelee.one
+# 换算说明: 参数未传入 tieba-proto.js: Loon 默认参数为 {"per_filter_video_thread":"true"}（Shadowrocket argument= 传 JSON 的写法未核实, 脚本按内置默认值运行）
+# 内容: Rule 2 条（源 2 行）｜URL Rewrite 5 条 + 生成脚本 11 条（源重写 16 条）｜Script 1 + 1 条（源 1 条）｜MITM 2 主机
+
+[Rule]
+DOMAIN,180.76.76.200,REJECT
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+
+[URL Rewrite]
+(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ reject-dict
+(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ reject-dict
+(?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ reject-dict
+(?i)^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/getForumAlbum$ reject-dict
+(?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ reject-dict
+
+[Script]
+tieba-remove-ads_01_res=type=http-response,pattern=(?i)^https?:\/\/tieba(?:c)?\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/generalTabList)\?cmd=\d+&format=protobuf,requires-body=1,binary-body-mode=1,script-path=https://kelee.one/Resource/JavaScript/Tieba/tieba-proto.js,timeout=10
+tieba-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$)|(?:(?i)^https?:\/\/tieba\.baidu\.com\/mo\/q\/search\/startPage\?)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$)|(?:(?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/forum\/forumGuide$)|(?:(?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom\?)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/frs\/frsBottom$)|(?:(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/tieba-remove-ads.js
+
+[MITM]
+hostname = %APPEND% tiebac.baidu.com,tieba.baidu.com

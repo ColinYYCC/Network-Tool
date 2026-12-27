@@ -1,0 +1,29 @@
+#!name=知乎去广告
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 知乎去广告（Loon .lpx，Mac Loon 缓存 b6b062d6c7e56cfc1e1912836098926d.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 15 条 + 生成脚本 15 条（源重写 30 条）｜Script 0 + 1 条（源 0 条）｜MITM 5 主机
+
+[URL Rewrite]
+(?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request$ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/banners_v\d\/app_float_corner\? reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v\d$ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/search\/preset_words\? reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/search\/related_queries\/question\/\d+$ reject-dict
+(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ reject-dict
+(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ reject-dict
+(?i)^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card\/v\d\? reject-dict
+
+[Script]
+zhihu-remove-ads_gen_res=type=http-response,pattern=(?:(?i)^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/root\/tab\/v\d(?:\?.+)?$)|(?:(?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\?)|(?:(?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$)|(?:(?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$)|(?:(?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$)|(?:(?i)^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$)|(?:(?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v\d\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/search_v\d\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/search\/tabs\?)|(?:(?i)^https:\/\/api\.zhihu\.com\/people\/self$),requires-body=1,script-path=https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/scripts/zhihu-remove-ads.js
+
+[MITM]
+hostname = %APPEND% m-cloud.zhihu.com,api.zhihu.com,www.zhihu.com,page-info.zhihu.com,zhida.zhihu.com

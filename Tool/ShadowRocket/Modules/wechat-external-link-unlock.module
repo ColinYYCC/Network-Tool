@@ -1,0 +1,12 @@
+#!name=微信外部链接解锁
+#!desc=移植自 Loon 插件（kelee.one）｜生成 2026-12-27｜规则/重写/脚本由 gen_shadowrocket_modules 转换，不依赖 Loon 插件机制
+#
+# 源插件: 微信外部链接解锁（Loon .lpx，Mac Loon 缓存 fb737b601f2dd0d5f14ebf27e67f1e43.lpx）
+# 插件主页: https://hub.kelee.one
+# 内容: Rule 0 条（源 0 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 1 + 0 条（源 1 条）｜MITM 2 主机
+
+[Script]
+wechat-external-link-unlock_01_res=type=http-response,pattern=(?i)^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?,requires-body=1,script-path=https://kelee.one/Resource/JavaScript/Weixin/Weixin_external_links_unlock.js
+
+[MITM]
+hostname = %APPEND% weixin110.qq.com,security.wechat.com
