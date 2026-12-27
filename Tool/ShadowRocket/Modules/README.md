@@ -24,7 +24,7 @@ Shadowrocket 不能加载 Loon 的 `.lpx`，这里把每个插件的 `[Rule]` / 
 | 6 | YouTube去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/youtube-remove-ads.module | 0 | 0 | 0 | 3/0 | 2 |
 | 7 | 小红书去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/xiaohongshu-remove-ads.module | 1 | 5 | 4 | 12/1 | 5 |
 | 8 | 优酷视频去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/youku-remove-ads.module | 22 | 0 | 2 | 0/1 | 2 |
-| 9 | 番茄小说去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/fanqie-novel-remove-ads.module | 34 | 0 | 0 | 0/0 | 0 |
+| 9 | 番茄小说去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/fanqie-novel-remove-ads.module | 36 | 0 | 0 | 0/0 | 0 |
 | 10 | 菜鸟去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/cainiao-remove-ads.module | 0 | 4 | 4 | 0/1 | 5 |
 | 11 | QQ音乐去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/qqmusic-remove-ads.module | 11 | 0 | 0 | 0/0 | 0 |
 | 12 | 哔哩哔哩漫画去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/bilibili-comic-remove-ads.module | 0 | 11 | 0 | 2/0 | 1 |
@@ -60,11 +60,12 @@ Shadowrocket 不能加载 Loon 的 `.lpx`，这里把每个插件的 `[Rule]` / 
 | 42 | 微信外部链接解锁 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/wechat-external-link-unlock.module | 0 | 0 | 0 | 1/0 | 2 |
 | 43 | 滴滴去广告 | https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/ShadowRocket/Modules/didi-remove-ads.module | 3 | 9 | 18 | 0/1 | 10 |
 
-合计：Rule 700 条，URL Rewrite 原生 301 条，JS 改写 158 条（覆盖 460 条源重写），脚本 82 条（21 个生成脚本入口），MITM 214 主机。
+合计：Rule 702 条（含 2026-12-27 番茄小说模块本地增补的红果短剧广告 2 条），URL Rewrite 原生 301 条，JS 改写 158 条（覆盖 460 条源重写），脚本 82 条（21 个生成脚本入口），MITM 214 主机。
 
 说明：
 - 「改写(JS 脚本)」是 Loon `[Rewrite]` 中 Shadowrocket 原生动作无法表达的部分（`response.json.jq*` / `json.delete` / `json.replace` / `body.mock` / `header.add` / `url.replace`），由本目录 `scripts/<slug>.js` 实现，脚本内按 Loon 原顺序应用同一 URL 命中的所有改写。
 - 每个插件的生成脚本只有 1 个 http-request 或 http-response 入口（pattern 为各条正则的并集），避免依赖「多条脚本重复命中同一 URL」的行为。
+- 番茄小说去广告（`fanqie-novel-remove-ads.module`）在转换结果基础上增补了红果短剧广告 2 条：`DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT`（广告视频 CDN）、`DOMAIN,vas-lf-x.snssdk.com,REJECT`（广告播放信息），与 Loon 插件镜像 `Tool/Loon/Plugins/DragonRead_remove_ads.lpx` 同步；重新运行生成器会覆盖掉这 2 条，需重新追加。
 
 ## 与 Loon 的差异 / 未迁移项
 

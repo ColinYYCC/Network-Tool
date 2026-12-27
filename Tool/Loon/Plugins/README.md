@@ -1,13 +1,23 @@
 # MyLoon Loon 插件镜像（43 个）
 
 生成日期：2026-12-27。来源：`Tool/Loon/MyLoon` 的 `[Plugin]` 段启用的 43 个插件，
-文件原样取自 Mac Loon 缓存 `/Library/Application Support/com.loon.Loon/remotePlugin/<md5(插件URL)>.lpx`
-（缓存时间 2026-12-26 23:30），与 Loon 实际在用的插件逐字节一致（sha256 见下表）。
+文件取自 Mac Loon 缓存 `/Library/Application Support/com.loon.Loon/remotePlugin/<md5(插件URL)>.lpx`
+（缓存时间 2026-12-26 23:30）；除下方「本地增补」列出的文件外，与 Loon 缓存逐字节一致（sha256 见下表）。
 
 > 上游 `kelee.one` 2026-12-27 对脚本请求返回 HTTP 403（Cloudflare 人机验证；curl 直连与经 Loon 代理均 403），
-> 本次无法与上游重新比对，目录内是 Loon 运行期已缓存、正在使用的版本。
+> 本次无法与上游重新比对，目录内是基于 Loon 运行期缓存的版本。
 
 同一批插件转换出的 Shadowrocket 模块见 [`../../ShadowRocket/Modules/`](../../ShadowRocket/Modules/)。
+
+## 本地增补
+
+在缓存版本之上追加的规则（非上游原样，上游同名文件不含这些行）：
+
+| # | 插件 | 文件 | 增补内容 | 依据 |
+|---|---|---|---|---|
+| 25 | 番茄小说去广告 | `DragonRead_remove_ads.lpx` | 增补 2 条红果短剧广告规则（广告视频 CDN reading-ad.qznovelvod.com + 广告播放信息 vas-lf-x.snssdk.com） | 2026-12-27 iOS 抓包/日志（`vas-lf-x` 返回 `video_info` 广告视频、`*-reading-ad.qznovelvod.com` 广告 CDN） |
+
+对应 Shadowrocket 模块 `Tool/ShadowRocket/Modules/fanqie-novel-remove-ads.module` 已同步追加同样规则。
 
 ## 用法
 
@@ -51,7 +61,7 @@
 | 22 | QQ音乐去广告 | [QQMusic_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/QQMusic_remove_ads.lpx) | 830 | `588b8039afa3` | kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx |
 | 23 | 网易云音乐去广告 | [NeteaseCloudMusic_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/NeteaseCloudMusic_remove_ads.lpx) | 5478 | `37cc24f6ccc3` | kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx |
 | 24 | 知乎去广告 | [Zhihu_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Zhihu_remove_ads.lpx) | 6586 | `030f88a78fbb` | kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx |
-| 25 | 番茄小说去广告 | [DragonRead_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/DragonRead_remove_ads.lpx) | 1882 | `c34402d8dea1` | kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx |
+| 25 | 番茄小说去广告（含本地增补） | [DragonRead_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/DragonRead_remove_ads.lpx) | 2179 | `af2ea460a15e` | kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx |
 | 26 | 喜马拉雅去广告 | [Himalaya_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Himalaya_remove_ads.lpx) | 5129 | `a626005f0e88` | kelee.one/Tool/Loon/Lpx/Himalaya_remove_ads.lpx |
 | 27 | 哔哩哔哩漫画去广告 | [BiliComic_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BiliComic_remove_ads.lpx) | 2977 | `df932d54c155` | kelee.one/Tool/Loon/Lpx/BiliComic_remove_ads.lpx |
 | 28 | 爱企查去广告 | [Aiinquiry_remove_ads.lpx](https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Aiinquiry_remove_ads.lpx) | 2033 | `01a25a90daf7` | kelee.one/Tool/Loon/Lpx/Aiinquiry_remove_ads.lpx |

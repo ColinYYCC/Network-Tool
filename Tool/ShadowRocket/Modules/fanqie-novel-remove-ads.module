@@ -3,9 +3,14 @@
 #
 # 源插件: 番茄小说去广告（Loon .lpx，Mac Loon 缓存 32c1a3e55c32d0300dcd8129401b3496.lpx）
 # 插件主页: https://hub.kelee.one
-# 内容: Rule 34 条（源 34 行）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 0 + 0 条（源 0 条）｜MITM 0 主机
+# 内容: Rule 36 条（源 34 行 + 本地增补红果短剧广告 2 条）｜URL Rewrite 0 条 + 生成脚本 0 条（源重写 0 条）｜Script 0 + 0 条（源 0 条）｜MITM 0 主机
+# 增补 2026-12-27: 红果短剧广告（与 Loon 插件镜像 Tool/Loon/Plugins/DragonRead_remove_ads.lpx 同步）
 
 [Rule]
+# 红果短剧广告（与番茄同属字节系广告，2026-12-27 实测补充；正片 *-reading-video 不受影响）
+DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
+# 红果短剧广告视频播放信息（video_info；vas.snssdk.com 的 -lf-x 线路）
+DOMAIN,vas-lf-x.snssdk.com,REJECT
 DOMAIN,zlink.ugsdk.cn,REJECT
 DOMAIN,mon.toutiaocloud.net,REJECT
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT

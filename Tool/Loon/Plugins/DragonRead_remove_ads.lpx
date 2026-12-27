@@ -11,6 +11,10 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# 红果短剧广告（与番茄同属字节系广告，2026-12-27 实测补充；正片 *-reading-video 不受影响）
+DOMAIN-KEYWORD, -reading-ad.qznovelvod.com, REJECT
+# 红果短剧广告视频播放信息（video_info；vas.snssdk.com 的 -lf-x 线路）
+DOMAIN, vas-lf-x.snssdk.com, REJECT
 DOMAIN, zlink.ugsdk.cn, REJECT
 DOMAIN, mon.toutiaocloud.net, REJECT
 DOMAIN, lf-normal-gr-sourcecdn.bytegecko.com, REJECT
