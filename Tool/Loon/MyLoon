@@ -142,6 +142,8 @@ Emby=select, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节�
 # ------
 
 [Rule]
+# 开屏广告（注意：会连带影响抖音商城售后页跳转）
+DOMAIN-SUFFIX, splash.click, REJECT
 # --- CUSTOM RULES ---
 # 自定义规则
 ## 您可以在此处插入自定义规则
