@@ -16,7 +16,7 @@ proxy-providers: {}
 # ---(核心)---
 mode: rule
 mixed-port: 7893
-allow-lan: false
+allow-lan: true
 ipv6: true
 unified-delay: true
 tcp-concurrent: true
@@ -59,7 +59,7 @@ geox-url:
 # ---(DNS)---
 # 直连/节点解析走 360 + AliDNS；经代理域名用境外 DoH（respect-rules）
 # fake-ip-filter 为黑名单通配（不使用 fake-ip-filter-mode: rule，兼容 Sparkle 接管 DNS）
-# 共 49 条：Loon real-ip 57 条中 2 条含 ? 省略，8 条 sslip/nip 合并为 2 条
+# 47 条直接 + rule-set:FakeIPWild（10 条）= Loon real-ip 57 条全覆盖
 dns:
   enable: true
   ipv6: true
@@ -114,8 +114,7 @@ dns:
     - '+.apple.com'
     - 'icloud.com'
     - '+.icloud.com'
-    - '+.sslip.io'
-    - '+.nip.io'
+    - 'rule-set:FakeIPWild'
   default-nameserver:
     - "https://223.5.5.5/dns-query"
     - "https://101.226.4.6/dns-query"
@@ -130,7 +129,7 @@ dns:
     - "https://dns.cloudflare.com/dns-query"
     - "https://dns.quad9.net/dns-query"
     - "https://dns.google/dns-query"
-# 按域名指定 DNS：对齐 MyLoon [Host] 的 server: 映射（196 条中可表达 186 条，含 ? 的 10 条省略）
+# 按域名指定 DNS：对齐 MyLoon [Host] 的 196 条 server: 映射（186 条直接 + 6 个 rule-set 覆盖 10 条含 ? 模式）
   nameserver-policy:
     "blog.google": "119.29.29.29"
     "googletraveladservices.com": "119.29.29.29"
@@ -318,6 +317,12 @@ dns:
     "+.tw": "https://dns.twnic.tw/dns-query"
     "+.taipei": "https://dns.twnic.tw/dns-query"
     "+.he.net": "https://ordns.he.net/dns-query"
+    "rule-set:DNSPolicyWildSystem": "system"
+    "rule-set:DNSPolicyWildAliDNS": "https://dns.alidns.com/dns-query"
+    "rule-set:DNSPolicyWild360": "https://doh.360.cn/dns-query"
+    "rule-set:DNSPolicyWildByteDance": "180.184.1.1"
+    "rule-set:DNSPolicyWildDNSPod": "https://doh.pub/dns-query"
+    "rule-set:DNSPolicyWildBaidu": "180.76.76.76"
 
 # ---(Hosts)---
 # 对齐 MyLoon [Host] 的 29 条字面 IP 映射；server: 映射见 dns.nameserver-policy
@@ -600,3 +605,53 @@ rule-providers:
   LanIP: {<<: *ClassicalT, url: "https://ruleset.skk.moe/Clash/ip/lan.txt"}
   StreamIP: {<<: *ClassicalT, url: "https://ruleset.skk.moe/Clash/ip/stream.txt"}
   ChinaIP: {<<: *ipcidr, url: "https://ruleset.skk.moe/Clash/ip/china_ip.txt"}
+
+# DNS 通配（仅被 dns.nameserver-policy / fake-ip-filter 引用）
+  FakeIPWild:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,ntp?.*.com'
+      - 'DOMAIN-WILDCARD,time?.*.com'
+      - 'DOMAIN-WILDCARD,127.*.*.*.sslip.io'
+      - 'DOMAIN-WILDCARD,127-*-*-*.sslip.io'
+      - 'DOMAIN-WILDCARD,*.127.*.*.*.sslip.io'
+      - 'DOMAIN-WILDCARD,*-127-*-*-*.sslip.io'
+      - 'DOMAIN-WILDCARD,127.*.*.*.nip.io'
+      - 'DOMAIN-WILDCARD,127-*-*-*.nip.io'
+      - 'DOMAIN-WILDCARD,*.127.*.*.*.nip.io'
+      - 'DOMAIN-WILDCARD,*-127-*-*-*.nip.io'
+  DNSPolicyWildSystem:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,stun?.l.google.com'
+  DNSPolicyWildAliDNS:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,*.aliyunddos????.com'
+      - 'DOMAIN-WILDCARD,upos-sz-mirrorali?.bilivideo.com'
+      - 'DOMAIN-WILDCARD,upos-sz-mirrorali??.bilivideo.com'
+  DNSPolicyWild360:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,*.qhimgs?.com'
+      - 'DOMAIN-WILDCARD,*.qhres?.com'
+  DNSPolicyWildByteDance:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,*.toutiao???.???'
+  DNSPolicyWildDNSPod:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,upos-sz-mirrorcos?.bilivideo.com'
+      - 'DOMAIN-WILDCARD,upos-sz-mirrorcos??.bilivideo.com'
+  DNSPolicyWildBaidu:
+    type: inline
+    behavior: classical
+    payload:
+      - 'DOMAIN-WILDCARD,upos-sz-upcdnbd??.bilivideo.com'

@@ -337,6 +337,12 @@ http:
   url-rewrite:
     - '^https?://(.*?[.])?(?:g|google).cn https://$1google.com 302'
     - '^(http|https):\/\/(ditu|maps).google\.cn https://maps.google.com 302'
+    - '^http:\/\/t\.cn http://sinaurl.cn 302'
+    - '^(http|https):\/\/nga\.178\.com https://ngabbs.com 302'
+    - '^(http|https):\/\/bbs\.nga\.cn https://ngabbs.com 302'
+    - '^https:\/\/zh.(m.)?wikipedia.org/zh(-\w*)?(?=/) https://www.wikiwand.com/zh$2 302'
+    - '^https:\/\/(\w*).(m.)?wikipedia.org/wiki https://www.wikiwand.com/$1 302'
+    - '^https?://union.click.jd.com/jda? http://union.click.jd.com/jda?adblock= transparent'
 
 ### 策略组
 proxy-groups:

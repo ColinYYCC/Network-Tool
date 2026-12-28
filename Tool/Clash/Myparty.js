@@ -20,7 +20,7 @@ function main (params) {
 function overwriteBasicOptions (params) {
     const otherOptions = {
         "mixed-port": 7897,
-        "allow-lan": false,
+        "allow-lan": true,
         mode: "rule",
         "log-level": "warning",
         ipv6: true,
@@ -68,7 +68,7 @@ function overwriteDns (params) {
     };
 }
 
-// fake-ip 例外：黑名单通配（49 条，不使用 fake-ip-filter-mode: rule）
+// fake-ip 例外：黑名单通配（47 条 + FakeIPWild rule-set，覆盖 Loon 57 条；不使用 fake-ip-filter-mode: rule）
 function overwriteFakeIpFilter (params) {
     params.dns["fake-ip-filter"] = [
         "+.lan",
@@ -118,12 +118,11 @@ function overwriteFakeIpFilter (params) {
         "+.apple.com",
         "icloud.com",
         "+.icloud.com",
-        "+.sslip.io",
-        "+.nip.io",
+        "rule-set:FakeIPWild",
     ];
 }
 
-// 按域名指定 DNS（对齐 MyLoon [Host]；含 ? 的 10 条无法表达，已省略）
+// 按域名指定 DNS（对齐 MyLoon [Host] 全部 196 条：186 条直接 + 6 个 rule-set 覆盖 10 条含 ? 模式）
 function overwriteNameserverPolicy (params) {
     const nameserverPolicy = {
 
@@ -329,6 +328,13 @@ function overwriteNameserverPolicy (params) {
         "+.taipei": "https://dns.twnic.tw/dns-query",
 
         "+.he.net": "https://ordns.he.net/dns-query",
+
+        "rule-set:DNSPolicyWildSystem": "system",
+        "rule-set:DNSPolicyWildAliDNS": "https://dns.alidns.com/dns-query",
+        "rule-set:DNSPolicyWild360": "https://doh.360.cn/dns-query",
+        "rule-set:DNSPolicyWildByteDance": "180.184.1.1",
+        "rule-set:DNSPolicyWildDNSPod": "https://doh.pub/dns-query",
+        "rule-set:DNSPolicyWildBaidu": "180.76.76.76",
     };
     params.dns["nameserver-policy"] = nameserverPolicy;
 }
@@ -767,6 +773,25 @@ function overwriteRules (params) {
 
         stream_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/ip/stream.txt", "./rule_set/sukkaw_ruleset/stream_ip.txt"),
         china_ip: ruleProvider("ipcidr", "https://ruleset.skk.moe/Clash/ip/china_ip.txt", "./rule_set/sukkaw_ruleset/china_ip.txt"),
+
+        FakeIPWild: {type: "inline", behavior: "classical", payload: [
+            "DOMAIN-WILDCARD,ntp?.*.com",
+            "DOMAIN-WILDCARD,time?.*.com",
+            "DOMAIN-WILDCARD,127.*.*.*.sslip.io",
+            "DOMAIN-WILDCARD,127-*-*-*.sslip.io",
+            "DOMAIN-WILDCARD,*.127.*.*.*.sslip.io",
+            "DOMAIN-WILDCARD,*-127-*-*-*.sslip.io",
+            "DOMAIN-WILDCARD,127.*.*.*.nip.io",
+            "DOMAIN-WILDCARD,127-*-*-*.nip.io",
+            "DOMAIN-WILDCARD,*.127.*.*.*.nip.io",
+            "DOMAIN-WILDCARD,*-127-*-*-*.nip.io",
+        ]},
+        DNSPolicyWildSystem: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,stun?.l.google.com"]},
+        DNSPolicyWildAliDNS: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.aliyunddos????.com", "DOMAIN-WILDCARD,upos-sz-mirrorali?.bilivideo.com", "DOMAIN-WILDCARD,upos-sz-mirrorali??.bilivideo.com"]},
+        DNSPolicyWild360: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.qhimgs?.com", "DOMAIN-WILDCARD,*.qhres?.com"]},
+        DNSPolicyWildByteDance: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.toutiao???.???"]},
+        DNSPolicyWildDNSPod: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,upos-sz-mirrorcos?.bilivideo.com", "DOMAIN-WILDCARD,upos-sz-mirrorcos??.bilivideo.com"]},
+        DNSPolicyWildBaidu: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,upos-sz-upcdnbd??.bilivideo.com"]},
     };
 
     for (const [key, name] of gameSets) {
@@ -863,7 +888,7 @@ const config = {
 
   mode: "rule",
   "mixed-port": 7897,
-  "allow-lan": false,
+  "allow-lan": true,
   ipv6: true,
   "unified-delay": true,
   "tcp-concurrent": true,
@@ -877,6 +902,7 @@ const config = {
     "quic-go-disable-gso": true
   },
 
+  // 安全提示：本文件位于公开仓库，凭据不具保密性；管理接口仅监听本机，按需在本地替换为强密码
   authentication: ["mihomo:colinyycc"],
   "skip-auth-prefixes": [
     "192.168.1.0/24",
@@ -887,7 +913,7 @@ const config = {
 
   "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
   "external-ui": "ui",
-  "external-controller": "0.0.0.0:9988",
+  "external-controller": "127.0.0.1:9988",
   secret: "colinyycc",
 
   profile: {
