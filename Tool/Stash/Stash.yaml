@@ -1,87 +1,50 @@
 # Stash 配置
 # 配置作者：Colin(@ColinYYCC)
-# 以 ';' 或 '#' 或 '//' 开头的配置文件行为注释行（Stash YAML 语法；内容对齐 origin/main 的 MyLoon，写法风格对齐 MyMihomo.yaml）
-# 最近修订：2026-12-27
+# 由 Loon 配置 MyLoon 转写，写法风格对齐 MyMihomo.yaml
+# 以 ';' 或 '#' 或 '//' 开头的配置文件行为注释行
 
 ### 节点配置
 # Loon 的 [Proxy] / [Remote Proxy] 为空，节点来自 App 内订阅，请把 url 换成你自己的订阅链接
 proxy-providers:
-  LoonNodes: {interval: 3600, url: 'https://example.com/your-subscription-url', benchmark-url: 'http://www.gstatic.com/generate_204', benchmark-timeout: 5}
+  LoonNodes: {interval: 3600, url: 'https://example.com/your-subscription-url', benchmark-url: http://networkcheck.kde.org, benchmark-timeout: 3}
 # 需要多个订阅时复制上一行并改名，再把各策略组的 use 改成对应名字
-# 测速 URL / 超时对齐 MyLoon: proxy-test-url=http://www.gstatic.com/generate_204, test-timeout=5；Stash 的测速参数写在 proxy-providers 的 benchmark-url / benchmark-timeout（秒）
-# Loon [Remote Filter] 的 8 条命名过滤器（All、HK、TW、JP、KR、SG、US、Game）已下放到各策略组的 filter 字段；Game 另建为隐藏策略组
+# Loon [Remote Filter] 的 7 条命名过滤器已下放到各策略组的 filter 字段
 
 ### 通用配置
 mode: rule
 log-level: info
-allow-lan: false              # Loon: allow-wifi-access = false；Stash 用 allow-lan 控制是否向局域网共享代理
+allow-lan: true               # Loon: allow-wifi-access = true（HTTP/SOCKS 端口固定 7890）
 
 ### DNS 配置
-# 全局上游对齐 MyLoon：明文 360 + AliDNS、DoH 360 + AliDNS、DoQ 223.6.6.6:853；不再使用 Quad9 / DNSPod 全局上游（按域名的 Host 映射仍保留在 nameserver-policy）。
-# 与 MyLoon 的 dns-server / doh-server / doq-server 等价；Stash 的 DNS 查询默认直连（未开启 follow-rule），全部由国内 360+AliDNS 解析（加密/明文上游并发）。
-# Stash 会并发请求所有 nameserver 并采用最快响应；DoH / DoQ 域名由下面 default-nameserver 的 IP 引导（Stash 要求 default-nameserver 仅填 IP）。
+# Loon 的 dns-server / doh-server / doq-server 在 Stash 中合并为 nameserver
 dns:
   fake-ip-range: 198.18.0.1/16
+  # 加密 DNS 的 bootstrap 服务器（Loon 未配置，Stash 解析 DoH/DoQ 域名时需要）
   default-nameserver:
-    - 101.226.4.6                        # 360 公共 DNS（bootstrap）
-    - 223.6.6.6                          # AliDNS（bootstrap）
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
-    - 101.226.4.6                        # 360 明文 DNS（Loon dns-server）
-    - 223.6.6.6                          # AliDNS 明文（Loon dns-server）
-    - https://doh.360.cn/dns-query       # 360 DoH（Loon doh-server）
-    - https://dns.alidns.com/dns-query   # AliDNS DoH（Loon doh-server）
-    - quic://223.6.6.6:853               # AliDNS DoQ（Loon doq-server）
-  # 不分配 fake-ip 的域名：与 MyLoon real-ip 逐条等价的 57 条模式（Stash 通配域名支持 * 与 ?）
+    - 9.9.9.9                            # Quad9
+    - 2620:fe::fe                        # Quad9 IPv6
+    - 223.5.5.5                          # AliDNS
+    - 119.29.29.29                       # DNSPod
+    - https://dns.quad9.net/dns-query    # Quad9 DoH
+    - https://dns.alidns.com/dns-query   # AliDNS DoH
+    - https://dns.pub/dns-query          # DNSPod DoH
+    - quic://223.5.5.5:853               # AliDNS DoQ
+    - quic://223.6.6.6:853               # AliDNS DoQ
+  # 不分配 fake-ip 的域名（Loon: real-ip）
   fake-ip-filter:
-    - '*.lan'
-    - '*.local'
-    - 'localhost'
-    - 'cable.auth.com'
-    - 'captive.apple.com'
-    - 'e.crashlytics.com'
-    - '*.msftconnecttest.com'
-    - '*.msftncsi.com'
-    - 'network-test.debian.org'
-    - 'detectportal.firefox.com'
-    - 'resolver1.opendns.com'
-    - 'stun.*'
-    - 'stun.syncthing.net'
+    - 'dns.msftncsi.com'
     - '*.srv.nintendo.net'
     - '*.stun.playstation.net'
     - 'xbox.*.microsoft.com'
     - '*.xboxlive.com'
-    - '*.stun.twilio.com'
     - '*.turn.twilio.com'
-    - 'pool.ntp.org'
-    - '*.pool.ntp.org'
-    - '*.ntp.org.cn'
-    - 'ntp.*.com'
-    - 'ntp?.*.com'
-    - 'ntp.*.cn'
-    - 'ntp.*.org'
-    - 'ntp.*.gov'
-    - 'time.*.com'
-    - 'time?.*.com'
-    - 'time.*.apple.com'
-    - 'time.*.cn'
-    - 'time.*.gov'
-    - 'localhost.*.qq.com'
-    - 'localhost.*.weixin.qq.com'
-    - '*.cmpassport.com'
-    - 'id6.me'
-    - 'open.e.189.cn'
-    - 'opencloud.wostore.cn'
-    - 'mdn.open.wo.cn'
-    - '*.wosms.cn'
-    - '*.jegotrip.com.cn'
-    - '*.icitymobile.mobi'
-    - 'PDC._msDCS.*.*'
-    - 'DC._msDCS.*.*'
-    - 'GC._msDCS.*.*'
-    - 'apple.com'
-    - '*.apple.com'
-    - 'icloud.com'
-    - '*.icloud.com'
+    - '*.stun.twilio.com'
+    - 'stun.syncthing.net'
+    - 'stun.*'
+    # > 本地回环域名（sslip.io / nip.io）
     - '127.*.*.*.sslip.io'
     - '127-*-*-*.sslip.io'
     - '*.127.*.*.*.sslip.io'
@@ -90,7 +53,7 @@ dns:
     - '127-*-*-*.nip.io'
     - '*.127.*.*.*.nip.io'
     - '*-127-*-*-*.nip.io'
-  # 指定域名使用指定 DNS 服务器：逐条等于 MyLoon [Host] 的 196 条 server: 映射（按域名使用 Apple DoH、阿里/腾讯/百度/字节/360/119.29.29.29/台湾/HE 等指定解析器）
+  # 指定域名使用指定 DNS 服务器（Loon [Host] 中 server: 形式的 196 条）
   nameserver-policy:
     # > Modify Contents
     "blog.google": "119.29.29.29"                              # Google CDN
@@ -315,7 +278,7 @@ dns:
     "*.he.net": "https://ordns.he.net/dns-query"               # Hurricane Electric
 
 ### 主机名映射
-# 固定 IP 映射：等于 MyLoon [Host] 的 29 条非 server: 条目；其余 196 条 server: 域名解析映射在上面的 nameserver-policy（196 + 29 = 225 条）
+# Loon [Host] 中的 IP 映射（29 条）
 hosts:
   # > IPv6
   "ip6-localhost": "::1"
@@ -352,16 +315,13 @@ hosts:
 
 ### HTTP 引擎
 http:
-  # MitM 主机名（官方 MitM 文档）：- 前缀表示排除且优先于包含规则；当前为 4 条排除 + 4 条包含（www.google.cn / google.cn / *.google.cn / g.cn）
+  # MitM 主机名：- 前缀表示排除；仅含排除项时表示其余域名全部开启 MitM
   mitm:
     - '-gateway.icloud.com'
     - '-weather-data.apple.com'
     - '-buy.itunes.apple.com'
     - '-pan.baidu.com'
     - 'www.google.cn'
-    - 'google.cn'
-    - '*.google.cn'
-    - 'g.cn'
   # URL 重写：Stash 的顺序是「正则 目标 策略」，与 Loon 的「正则 策略 目标」相反
   url-rewrite:
     # Redirect Google Search Service
@@ -382,46 +342,41 @@ http:
     - '^https?://union.click.jd.com/jda? http://union.click.jd.com/jda?adblock= transparent'
 
 ### 策略组
-# 名称 / 候选顺序 / 图标对齐 MyLoon；分组顺序：主要节点 → 分流组 → 媒体组 → 游戏 → 漏网之鱼 → 自动组 → 地区组 → Game
-# filter 正则逐字取自 MyLoon [Remote Filter]（含 ?< 边界断言）；All 用于自动选择 / 故障转移 / 负载均衡，各地区用 HK/TW/JP/KR/SG/US 过滤器，Game 供「游戏」组调用
-# 测速：Stash 官方仅支持在代理 / proxy-providers 上设置 benchmark-url / benchmark-timeout（秒），策略组无 url / timeout 字段；统一由 LoonNodes 的 benchmark-url（gstatic generate_204）/ benchmark-timeout=5 生效，所有组共享节点测速结果
-# url-test interval=300 tolerance=100（毫秒）；fallback/load-balance interval=300；load-balance 用 strategy: consistent-hashing（等价 Loon PCC）；Loon 组级 max-timeout=3000 在 Stash 无对应组字段，统一用 provider benchmark-timeout=5（对齐 Loon test-timeout=5）
 proxy-groups:
-# > 主要节点
+# 主要节点
+  - {name: 🎲 自动选择, type: url-test, use: [LoonNodes], filter: '^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$', interval: 600, tolerance: 50, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png}
+  - {name: 🔯 故障转移, type: fallback, use: [LoonNodes], filter: '^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$', interval: 600, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png}
+  - {name: 🔮 负载均衡, type: load-balance, use: [LoonNodes], filter: '^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$', interval: 600, strategy: consistent-hashing, icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png}
   - {name: 🥡 节点选择, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png}
-# > 分流策略组
+# 兜底
+  - {name: 漏网之鱼, type: select, proxies: [🔯 故障转移, 🎲 自动选择, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png}
+# 分流策略组
   - {name: 国外网站, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png}
   - {name: Telegram, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png}
   - {name: Apple Service, type: select, proxies: [DIRECT, 🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png}
-  - {name: AI, type: select, proxies: [美国节点, 日本节点, 狮城节点, 韩国节点, 台湾节点, 香港节点], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png}
-# > 媒体策略组
+  - {name: AI, type: select, proxies: [韩国节点, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png}
+# 媒体策略组
   - {name: Netflix, type: select, proxies: [狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png}
   - {name: YouTube, type: select, proxies: [香港节点, 台湾节点, 狮城节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png}
-  - {name: Disney+, type: select, proxies: [狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png}
+  - {name: Disney+, type: select, proxies: [狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: http://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png}
   - {name: Spotify, type: select, proxies: [香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/spotify.png}
   - {name: Emby, type: select, proxies: [香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/emby.png}
-# > 游戏
-  - {name: 游戏, type: select, proxies: [DIRECT, Game, 🎲 自动选择, 🔯 故障转移, 🔮 负载均衡], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png}
-# > 白名单模式 PROXY, 黑名单模式 DIRECT（兜底）
-  - {name: 漏网之鱼, type: select, proxies: [🎲 自动选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png}
-# > 自动策略组
-  - {name: 🎲 自动选择, type: url-test, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png}
-  - {name: 🔯 故障转移, type: fallback, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png}
-  - {name: 🔮 负载均衡, type: load-balance, use: [LoonNodes], filter: '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$', interval: 300, strategy: consistent-hashing, icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png}
-# > 地区节点
-  - {name: 香港节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png}
-  - {name: 美国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png}
-  - {name: 狮城节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png}
-  - {name: 日本节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png}
-  - {name: 韩国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png}
-  - {name: 台湾节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$', interval: 300, tolerance: 100, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png}
-# > 游戏节点（Loon 的 Remote Filter「Game」在 Stash 无独立过滤器，这里建成隐藏 url-test 组供「游戏」组引用；MyLoon 的 Game 过滤器无图标）
-  - {name: Game, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$', interval: 300, tolerance: 100, hidden: true}
+# 游戏
+  - {name: 游戏, type: select, proxies: [DIRECT, 🎲 自动选择, 🔯 故障转移, 🔮 负载均衡], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png}
+# 地区节点
+  - {name: 香港节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇭🇰|香港|(\b(HK|Hong)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png}
+  - {name: 美国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|United States)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png}
+  - {name: 狮城节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png}
+  - {name: 日本节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|Japan)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png}
+  - {name: 韩国节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|Korea)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png}
+  - {name: 台湾节点, type: url-test, use: [LoonNodes], filter: '^(?=.*((?i)🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$', interval: 600, icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png}
 
 # 分流规则
 rules:
-# 自定义规则（对齐 MyLoon [Rule]；海外 QUIC 拦截已由 MyLoon 于 2026-12-25 移除，Stash 同样不写 QUIC REJECT，避免误伤 Apple/Hotmail 等）
-  # Loon: disable-stun = true —— Stash 无 disable-stun 键，用 PROTOCOL,STUN 规则等效
+# 自定义规则（对齐 Loon）
+  # 阻止海外 QUIC
+  - AND,((NOT,((GEOIP,CN))),(NETWORK,UDP),(DST-PORT,443)),REJECT
+  # Loon: disable-stun = true —— 用 PROTOCOL,STUN 规则等效
   - PROTOCOL,STUN,REJECT
   # 邮件服务默认端口
   - OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT
@@ -435,6 +390,8 @@ rules:
   - DOMAIN-KEYWORD,anyviewer,DIRECT
   # 环球慧思
   - DOMAIN-SUFFIX,globalwits.cn,DIRECT
+  # 招商银行
+  - DOMAIN-SUFFIX,cmbchina.com,DIRECT
   # Surge Web Controller
   - DOMAIN,yasd.royli.dev,DIRECT
   # Clash Web Controller
@@ -447,39 +404,38 @@ rules:
   - DOMAIN,boxjs.net,DIRECT
   # Sub-Store
   - DOMAIN-SUFFIX,vercel.app,国外网站
-  # 保留地址兜底：skk.moe ip/lan.conf 未收录的 3 段（根据 MyLoon [Rule] 单独列出）
-  - IP-CIDR,198.19.0.0/24,DIRECT,no-resolve
-  - IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
-  - IP-CIDR6,100::/64,DIRECT,no-resolve
-  # TestFlight：插件「自动加入TestFlight」未指定 PROXY 时会回落全局首节点，本地规则优先接管
-  - DOMAIN,testflight.apple.com,🎲 自动选择
-# 广告 / 钓鱼 / 追踪拦截（ADs）
+  # 保护丢包，防止应用循环请求
+  - IP-CIDR,0.0.0.0/32,REJECT
+### 拦截规则
   - RULE-SET,秋风广告规则,REJECT
-  - RULE-SET,广告/钓鱼拦截,REJECT
+  - RULE-SET,Phiishing 拦截,REJECT
   - RULE-SET,防止PCDN,REJECT
   - RULE-SET,Adobe 系列软件内部的跟踪,REJECT-DROP
-  - RULE-SET,Sukka 广告 URL 规则,REJECT
-# CDN 静态资源
-  - RULE-SET,SukkaW 静态 CDN 规则,国外网站
-# Apple CN 域名
+  # LinkedIn
+  - RULE-SET,LinkedIn,国外网站
+  # 国内直连
+  - GEOIP,CN,DIRECT
+### 静态 CDN
+  - RULE-SET,SukkaW静态CDN域名,国外网站
+  - RULE-SET,SukkaW静态CDN域名-2,国外网站
+  - RULE-SET,Apple 国內CDN,DIRECT
+### 苹果
   - RULE-SET,Apple CN 域名,DIRECT
-# 海外媒体
+  - RULE-SET,🍎 苹果服务,Apple Service
+### 海外媒体
   - RULE-SET,AppleTV+,国外网站
   - RULE-SET,Disney+,Disney+
   - RULE-SET,Emby,Emby
   - RULE-SET,Netflix,Netflix
   - RULE-SET,YouTube,YouTube
-  - RULE-SET,YouTube Music,YouTube
+  - RULE-SET,YouTube-2,YouTube
   - RULE-SET,Spotify,Spotify
-# Streaming 国际流媒体（域名）
   - RULE-SET,Streaming 国际流媒体,国外网站
-# AI
-  - RULE-SET,AI,AI
-# Telegram 电报
+  - RULE-SET,Streaming 国际流媒体(IP),国外网站
+### 国外网站
+  - RULE-SET,全球,🥡 节点选择
   - RULE-SET,Telegram 电报,Telegram
-# Apple 服务
-  - RULE-SET,🍎 苹果服务,Apple Service
-# 游戏
+### 游戏
   - RULE-SET,暴雪娱乐 Blizzard,游戏
   - RULE-SET,Classic,游戏
   - RULE-SET,暗黑破坏神III DiabloIII,游戏
@@ -501,56 +457,46 @@ rules:
   - RULE-SET,部落冲突 Supercell,游戏
   - RULE-SET,UBI,游戏
   - RULE-SET,Xbox,游戏
-# 社交媒体
-  - RULE-SET,LinkedIn,国外网站
-# 内网 / 局域网（域名）
-  - RULE-SET,Lan,DIRECT
-# 中国直连（域名）
+### 国内直连
   - RULE-SET,国内域名,DIRECT
   - RULE-SET,直连,DIRECT
-# 国外网站
-  - RULE-SET,全球,🥡 节点选择
-# IP 规则（全部放在非 IP 规则之后；skk.moe ip/*.conf 也是带 IP-CIDR 前缀的经典规则文本，故 behavior=classical。Stash 仅 ipcidr 类规则集文档说明支持规则行 no-resolve，这里不额外加参数；ip/stream 源内已自带 no-resolve，ip/lan 与 ip/china_ip 按 MyLoon 原样）
-  - RULE-SET,LAN IP (SukkaW),DIRECT
-  - RULE-SET,Streaming 国际流媒体(IP),国外网站
   - RULE-SET,国内IP,DIRECT
-# 兜底
+### 其他
   - MATCH,漏网之鱼
 
 ### 规则集合
-# 对齐 MyLoon [Remote Rule] 的 48 条：迁入 47 条；未迁入 Loon 专属 REGION_SPLITTER.lsr（仅一行 GEOIP, cn；按对齐要求 Stash 不用 GEOIP 规则，中国 IP 由 ip/china_ip.conf 覆盖）。
-# behavior / format 按源实际格式：
-#   - skk.moe 的 non_ip/*.conf 与 ip/*.conf 均返回带 DOMAIN-SUFFIX / IP-CIDR 等前缀的经典规则文本 -> classical + text
-#   - blackmatrix7 Loon/*.list、Repcz Emby.list、LucaLin telegram.list 同为经典规则文本 -> classical + text
-#   - AWAvenue 的 Surge RULE-SET 是 .domain 文本（Stash classical 不适用）；改用同仓库 Clash.yaml（payload 域名列表，语义等价）-> domain + yaml
-# Telegram 统一源：LucaLin233/Proxy 的 refs/heads/main（不再用 blob/?raw=true 旧 URL，format=text）
+# Loon [Remote Rule] 的 45 条，behavior/format 按远程文件实际格式选择
 rule-providers:
 # ADs
-  秋风广告规则: {behavior: domain, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml'}
-  广告/钓鱼拦截: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/reject.conf'}
+  秋风广告规则: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge.list'}
+  Phiishing 拦截: {behavior: domain, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/domainset/reject_phishing.conf'}
   防止PCDN: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf'}
   Adobe 系列软件内部的跟踪: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/reject-drop.conf'}
-  Sukka 广告 URL 规则: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/reject-url-regex.conf'}
+# LinkedIn
+  LinkedIn: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/LinkedIn/LinkedIn.list'}
 # CDN
-  SukkaW 静态 CDN 规则: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/cdn.conf'}
+  SukkaW静态CDN域名: {behavior: domain, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/domainset/cdn.conf'}
+  SukkaW静态CDN域名-2: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/cdn.conf'}
+  Apple 国內CDN: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/apple_cdn.conf'}
 # Apple CN 域名
   Apple CN 域名: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/apple_cn.conf'}
+# 苹果服务域名
+  🍎 苹果服务: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/apple_services.conf'}
 # 海外媒体
   AppleTV+: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/AppleTV/AppleTV.list'}
   Disney+: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Disney/Disney.list'}
-  Emby: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Emby.list'}
+  Emby: {behavior: classical, format: text, interval: 86400, url: 'https://github.com/Repcz/Tool/raw/X/Surge/Rules/Emby.list'}
   Netflix: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Netflix/Netflix.list'}
   YouTube: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list'}
-  YouTube Music: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTubeMusic/YouTubeMusic.list'}
+  YouTube-2: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTubeMusic/YouTubeMusic.list'}
   Spotify: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list'}
   Streaming 国际流媒体: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/stream.conf'}
-# AI
-  AI: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/ai.conf'}
+  Streaming 国际流媒体(IP): {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/ip/stream.conf'}
+# 国外网站
+  全球: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/global.conf'}
 # Telegram
-  Telegram 电报: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/LucaLin233/Proxy/refs/heads/main/surge/rules/telegram.list'}
-# Apple 服务
-  🍎 苹果服务: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/apple_services.conf'}
-# 游戏（不仅限于 UDP，包括相关 CDN）
+  Telegram 电报: {behavior: classical, format: text, interval: 86400, url: 'https://github.com/LucaLin233/Proxy/blob/main/surge/rules/telegram.list?raw=true'}
+# 👾Game 游戏(不仅限于UDP, 包括相关CDN)
   暴雪娱乐 Blizzard: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Blizzard/Blizzard.list'}
   Classic: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Classic/Classic.list'}
   暗黑破坏神III DiabloIII: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/DiabloIII/DiabloIII.list'}
@@ -572,25 +518,15 @@ rule-providers:
   部落冲突 Supercell: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Supercell/Supercell.list'}
   UBI: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/UBI/UBI.list'}
   Xbox: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Xbox/Xbox.list'}
-# 社交
-  LinkedIn: {behavior: classical, format: text, interval: 86400, url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/LinkedIn/LinkedIn.list'}
-# 内网 / 局域网
-  Lan: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/lan.conf'}
 # 中国直连
   国内域名: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/domestic.conf'}
   直连: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/direct.conf'}
-# 国外网站
-  全球: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/non_ip/global.conf'}
-# IP 规则
-  LAN IP (SukkaW): {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/ip/lan.conf'}
-  Streaming 国际流媒体(IP): {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/ip/stream.conf'}
   国内IP: {behavior: classical, format: text, interval: 86400, url: 'https://ruleset.skk.moe/List/ip/china_ip.conf'}
 
 ### 定时任务
-# MyLoon [Script] 的 cron 为 6 段 "7 7 7 * * *"（秒 分 时 日 月 周）= 每天 07:07:07；Stash 支持 6 段表达式，原样保留（旧注释误写为 "7 7 7 ? * *"，旧值 5 段 "7 7 * * *" 仅到 07:07，已修正）
-# script-providers 只声明脚本来源；cron.script 按同名引用，argument='重庆'、timeout=10 对齐 MyLoon
+# Loon 的 6 段 Quartz 表达式 "7 7 7 ? * *" 等价为每天 07:07
 script-providers:
   油价提醒: {interval: 86400, url: 'https://raw.githubusercontent.com/deezertidal/private/main/oil.js'}
 cron:
   script:
-    - {name: '油价提醒', cron: '7 7 7 * * *', timeout: 10, argument: '重庆'}
+    - {name: '油价提醒', cron: '7 7 * * *', timeout: 10, argument: '重庆'}

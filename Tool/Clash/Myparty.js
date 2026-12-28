@@ -1,11 +1,5 @@
-// Mihomo Party / Clash Verge Rev 覆写脚本（JavaScript）
-// 配置作者：Colin(@ColinYYCC)
-// 注释语法：JavaScript 注释（// 或 /* */）；main(params) 为覆写入口，文件末尾 module.exports 为可直接使用的完整配置
-// 最近修订：2026-12-27
-//
-// 同一个文件有两段用途相同、数据同源的配置：
-//   1. main(params)：Mihomo Party / Clash Verge Rev 的 JS 覆写脚本，按 MyLoon 蓝本覆写传入的 params；
-//   2. module.exports：直接导入的完整 Mihomo 配置，DNS / hosts / 策略组 / 规则复用 main() 同款函数生成，避免两套数据漂移。
+// Mihomo Party 覆写 / Clash Verge Rev 扩展脚本
+// 参考 yy（@yyhhyyyyyy）&SakkuW（@SukkaW）的配置
 
 function main (params) {
     if (!params.proxies) return params;
@@ -35,7 +29,7 @@ function overwriteBasicOptions (params) {
         },
         "unified-delay": true,
         "tcp-concurrent": true,
-        // 注：mihomo 已移除 global-client-fingerprint，client-fingerprint 只能按节点单独设置
+        "global-client-fingerprint": "chrome",
         sniffer: {
             enable: true,
             sniff: {
@@ -58,91 +52,107 @@ function overwriteBasicOptions (params) {
     });
 }
 
-// 覆写DNS（对齐 MyLoon：只使用 360 + AliDNS；respect-rules 保留）
+// 覆写DNS
 function overwriteDns (params) {
+    const dnsList = [
+        "https://dns11.quad9.net/dns-query",
+        "https://doh.pub/dns-query",
+    ];
+
+    const proxyDnsList = [
+        "https://dns11.quad9.net/dns-query",
+        "https://doh.pub/dns-query",
+    ];
+
     const dnsOptions = {
         enable: true,
-        ipv6: true,
-        // 官方 respect-rules 文档“强烈不建议和 prefer-h3 一起使用”，故不启用 prefer-h3
+        "prefer-h3": true,
+        ipv6: false,
         "enhanced-mode": "fake-ip",
         "fake-ip-range": "198.18.0.1/16",
-        // DNS 服务器自身的连接遵循分流规则；必须同时配置 proxy-server-nameserver
         "respect-rules": true,
-        // 用于引导解析下面 DoH 服务器的域名，只能写 IP
-        "default-nameserver": ["223.5.5.5", "101.226.4.6"],
-        // 只使用 360 + AliDNS（MyLoon 的明文 101.226.4.6 / 223.6.6.6、DoQ quic://223.6.6.6:853 同源，这里统一用 DoH）
-        nameserver: ["https://doh.360.cn/dns-query", "https://dns.alidns.com/dns-query"],
-        // 解析节点服务器域名必须直连，使用 360 + AliDNS
-        "proxy-server-nameserver": ["https://dns.alidns.com/dns-query", "https://doh.360.cn/dns-query"],
+        nameserver: dnsList,
+        "proxy-server-nameserver": proxyDnsList,
     };
     params.dns = { ...dnsOptions };
 }
 
-// 覆写DNS.Fake IP Filter（对齐 MyLoon real-ip 的完整域名集合：去掉银行域名，补 *.lan / *.local / localhost / captive.apple.com 等）
+// 覆写DNS.Fake IP Filter
 function overwriteFakeIpFilter (params) {
-    // fake-ip 例外：完整对齐 MyLoon real-ip 的 57 条模式。
-    // mihomo 默认 blacklist 模式只认 `+.` 与整个标签的 `*`（且只匹配一级），无法表达 Loon 的 glob；
-    // 这里与 MyMihomo.yaml 一致，改用 fake-ip-filter-mode: rule + DOMAIN-WILDCARD（`*` 可跨点、`?` 匹配一个字符）。
-    params.dns["fake-ip-filter-mode"] = "rule";
-    params.dns["fake-ip-filter"] = [
-        "DOMAIN-WILDCARD,*.lan,real-ip",
-        "DOMAIN-WILDCARD,*.local,real-ip",
-        "DOMAIN-WILDCARD,localhost,real-ip",
-        "DOMAIN-WILDCARD,cable.auth.com,real-ip",
-        "DOMAIN-WILDCARD,captive.apple.com,real-ip",
-        "DOMAIN-WILDCARD,e.crashlytics.com,real-ip",
-        "DOMAIN-WILDCARD,*.msftconnecttest.com,real-ip",
-        "DOMAIN-WILDCARD,*.msftncsi.com,real-ip",
-        "DOMAIN-WILDCARD,network-test.debian.org,real-ip",
-        "DOMAIN-WILDCARD,detectportal.firefox.com,real-ip",
-        "DOMAIN-WILDCARD,resolver1.opendns.com,real-ip",
-        "DOMAIN-WILDCARD,stun.*,real-ip",
-        "DOMAIN-WILDCARD,stun.syncthing.net,real-ip",
-        "DOMAIN-WILDCARD,*.srv.nintendo.net,real-ip",
-        "DOMAIN-WILDCARD,*.stun.playstation.net,real-ip",
-        "DOMAIN-WILDCARD,xbox.*.microsoft.com,real-ip",
-        "DOMAIN-WILDCARD,*.xboxlive.com,real-ip",
-        "DOMAIN-WILDCARD,*.stun.twilio.com,real-ip",
-        "DOMAIN-WILDCARD,*.turn.twilio.com,real-ip",
-        "DOMAIN-WILDCARD,pool.ntp.org,real-ip",
-        "DOMAIN-WILDCARD,*.pool.ntp.org,real-ip",
-        "DOMAIN-WILDCARD,*.ntp.org.cn,real-ip",
-        "DOMAIN-WILDCARD,ntp.*.com,real-ip",
-        "DOMAIN-WILDCARD,ntp?.*.com,real-ip",
-        "DOMAIN-WILDCARD,ntp.*.cn,real-ip",
-        "DOMAIN-WILDCARD,ntp.*.org,real-ip",
-        "DOMAIN-WILDCARD,ntp.*.gov,real-ip",
-        "DOMAIN-WILDCARD,time.*.com,real-ip",
-        "DOMAIN-WILDCARD,time?.*.com,real-ip",
-        "DOMAIN-WILDCARD,time.*.apple.com,real-ip",
-        "DOMAIN-WILDCARD,time.*.cn,real-ip",
-        "DOMAIN-WILDCARD,time.*.gov,real-ip",
-        "DOMAIN-WILDCARD,localhost.*.qq.com,real-ip",
-        "DOMAIN-WILDCARD,localhost.*.weixin.qq.com,real-ip",
-        "DOMAIN-WILDCARD,*.cmpassport.com,real-ip",
-        "DOMAIN-WILDCARD,id6.me,real-ip",
-        "DOMAIN-WILDCARD,open.e.189.cn,real-ip",
-        "DOMAIN-WILDCARD,opencloud.wostore.cn,real-ip",
-        "DOMAIN-WILDCARD,mdn.open.wo.cn,real-ip",
-        "DOMAIN-WILDCARD,*.wosms.cn,real-ip",
-        "DOMAIN-WILDCARD,*.jegotrip.com.cn,real-ip",
-        "DOMAIN-WILDCARD,*.icitymobile.mobi,real-ip",
-        "DOMAIN-WILDCARD,PDC._msDCS.*.*,real-ip",
-        "DOMAIN-WILDCARD,DC._msDCS.*.*,real-ip",
-        "DOMAIN-WILDCARD,GC._msDCS.*.*,real-ip",
-        "DOMAIN-WILDCARD,apple.com,real-ip",
-        "DOMAIN-WILDCARD,*.apple.com,real-ip",
-        "DOMAIN-WILDCARD,icloud.com,real-ip",
-        "DOMAIN-WILDCARD,*.icloud.com,real-ip",
-        "DOMAIN-WILDCARD,127.*.*.*.sslip.io,real-ip",
-        "DOMAIN-WILDCARD,127-*-*-*.sslip.io,real-ip",
-        "DOMAIN-WILDCARD,*.127.*.*.*.sslip.io,real-ip",
-        "DOMAIN-WILDCARD,*-127-*-*-*.sslip.io,real-ip",
-        "DOMAIN-WILDCARD,127.*.*.*.nip.io,real-ip",
-        "DOMAIN-WILDCARD,127-*-*-*.nip.io,real-ip",
-        "DOMAIN-WILDCARD,*.127.*.*.*.nip.io,real-ip",
-        "DOMAIN-WILDCARD,*-127-*-*-*.nip.io,real-ip",
+    const fakeIpFilter = [
+        "*.lan",
+        "*.direct",
+        "cable.auth.com",
+        "*.msftconnecttest.com",
+        "*.msftncsi.com",
+        "network-test.debian.org",
+        "detectportal.firefox.com",
+        "resolver1.opendns.com",
+        "*.srv.nintendo.net",
+        "*.stun.playstation.net",
+        "xbox.*.microsoft.com",
+        "*.xboxlive.com",
+        "stun.*",
+        "global.turn.twilio.com",
+        "global.stun.twilio.com",
+        "app.yinxiang.com",
+        "injections.adguard.org",
+        "local.adguard.org",
+        "cable.auth.com",
+        "localhost.*.qq.com",
+        "localhost.*.weixin.qq.com",
+        "*.logon.battlenet.com.cn",
+        "*.logon.battle.net",
+        "*.blzstatic.cn",
+        "music.163.com",
+        "*.music.163.com",
+        "*.126.net",
+        "musicapi.taihe.com",
+        "music.taihe.com",
+        "songsearch.kugou.com",
+        "trackercdn.kugou.com",
+        "*.kuwo.cn",
+        "api-jooxtt.sanook.com",
+        "api.joox.com",
+        "joox.com",
+        "y.qq.com",
+        "*.y.qq.com",
+        "streamoc.music.tc.qq.com",
+        "mobileoc.music.tc.qq.com",
+        "isure.stream.qqmusic.qq.com",
+        "dl.stream.qqmusic.qq.com",
+        "aqqmusic.tc.qq.com",
+        "amobile.music.tc.qq.com",
+        "*.xiami.com",
+        "*.music.migu.cn",
+        "music.migu.cn",
+        "proxy.golang.org",
+        "*.mcdn.bilivideo.cn",
+        "*.cmpassport.com",
+        "id6.me",
+        "open.e.189.cn",
+        "mdn.open.wo.cn",
+        "opencloud.wostore.cn",
+        "auth.wosms.cn",
+        "*.jegotrip.com.cn",
+        "*.icitymobile.mobi",
+        "*.pingan.com.cn",
+        "*.cmbchina.com",
+        "*.10099.com.cn",
+        "pool.ntp.org",
+        "*.pool.ntp.org",
+        "ntp.*.com",
+        "time.*.com",
+        "ntp?.*.com",
+        "time?.*.com",
+        "time.*.gov",
+        "time.*.edu.cn",
+        "*.ntp.org.cn",
+        "PDC._msDCS.*.*",
+        "DC._msDCS.*.*",
+        "GC._msDCS.*.*"
     ];
+    params.dns["fake-ip-filter"] = fakeIpFilter;
 }
 
 // 覆写DNS.Nameserver Policy
@@ -158,46 +168,47 @@ function overwriteNameserverPolicy (params) {
         "translate.googleapis.com": "119.29.29.29",
         "fonts.googleapis.com": "119.29.29.29",
         "fonts.gstatic.com": "119.29.29.29",
-        "stun.l.google.com": "system",
+        "stun.l.google.com": ['system://', 'system', 'dhcp://system'],
+        "stun?.l.google.com": ['system://', 'system', 'dhcp://system'],
 
         // > Router Admin Panel
-        "+.id.ui.direct": "system",
-        // "unifi.ui.com": "system",
-        "unifi.local": "system",
-        // "network.unifi.ui.com": "system",
-        "amplifi.lan": "system",
-        "router.synology.com": "system",
-        "sila.razer.com": "system",
-        "router.asus.com": "system",
-        "routerlogin.net": "system",
-        "orbilogin.com": "system",
-        "www.LinksysSmartWiFi.com": "system",
-        "LinksysSmartWiFi.com": "system",
-        "myrouter.local": "system",
-        "instant.arubanetworks.com": "system",
-        "setmeup.arubanetworks.com": "system",
-        "www.miwifi.com": "system",
-        "miwifi.com": "system",
-        "mediarouter.home": "system",
-        "tplogin.cn": "system",
-        "tplinklogin.net": "system",
-        "tplinkwifi.net": "system",
-        "melogin.cn": "system",
-        "falogin.cn": "system",
-        "tendawifi.com": "system",
-        "leike.cc": "system",
-        "zte.home": "system",
-        "p.to": "system",
-        "phicomm.me": "system",
-        "hiwifi.com": "system",
-        "peiluyou.com": "system",
-        "_hotspot_.m2m": "system",
-        "hotspot.cslwifi.com": "system",
+        // "+.id.ui.direct": ['system://', 'system', 'dhcp://system'], 
+        // "unifi.ui.com": ['system://', 'system', 'dhcp://system'], 
+        "unifi.local": ['system://', 'system', 'dhcp://system'], 
+        // "network.unifi.ui.com": ['system://', 'system', 'dhcp://system'], 
+        "amplifi.lan": ['system://', 'system', 'dhcp://system'], 
+        "router.synology.com": ['system://', 'system', 'dhcp://system'], 
+        "sila.razer.com": ['system://', 'system', 'dhcp://system'], 
+        "router.asus.com": ['system://', 'system', 'dhcp://system'], 
+        "routerlogin.net": ['system://', 'system', 'dhcp://system'], 
+        "orbilogin.com": ['system://', 'system', 'dhcp://system'], 
+        "www.LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'], 
+        "LinksysSmartWiFi.com": ['system://', 'system', 'dhcp://system'], 
+        "myrouter.local": ['system://', 'system', 'dhcp://system'], 
+        "instant.arubanetworks.com": ['system://', 'system', 'dhcp://system'], 
+        "setmeup.arubanetworks.com": ['system://', 'system', 'dhcp://system'], 
+        "www.miwifi.com": ['system://', 'system', 'dhcp://system'], 
+        "miwifi.com": ['system://', 'system', 'dhcp://system'], 
+        "mediarouter.home": ['system://', 'system', 'dhcp://system'], 
+        "tplogin.cn": ['system://', 'system', 'dhcp://system'], 
+        "tplinklogin.net": ['system://', 'system', 'dhcp://system'], 
+        "tplinkwifi.net": ['system://', 'system', 'dhcp://system'], 
+        "melogin.cn": ['system://', 'system', 'dhcp://system'], 
+        "falogin.cn": ['system://', 'system', 'dhcp://system'], 
+        "tendawifi.com": ['system://', 'system', 'dhcp://system'], 
+        "leike.cc": ['system://', 'system', 'dhcp://system'], 
+        "zte.home": ['system://', 'system', 'dhcp://system'], 
+        "p.to": ['system://', 'system', 'dhcp://system'], 
+        "phicomm.me": ['system://', 'system', 'dhcp://system'], 
+        "hiwifi.com": ['system://', 'system', 'dhcp://system'], 
+        "peiluyou.com": ['system://', 'system', 'dhcp://system'], 
+        "_hotspot_.m2m": ['system://', 'system', 'dhcp://system'], 
+        "hotspot.cslwifi.com": ['system://', 'system', 'dhcp://system'], 
 
         // > Apple
         // refer: https://support.apple.com/zh-cn/HT210060
         "networking.apple": "https://doh.dns.apple.com/dns-query",
-        // "+.apple.com": "https://doh.dns.apple.com/dns-query", // MyLoon 已注释，保持一致
+        "+.apple.com": "https://doh.dns.apple.com/dns-query",
         "+.icloud.com": "https://doh.dns.apple.com/dns-query",
 
         // > Alphabet
@@ -256,9 +267,10 @@ function overwriteNameserverPolicy (params) {
         "tb.cn": "https://dns.alidns.com/dns-query",
 
         // > 阿里云
-        "+.aliyun.*": "https://dns.alidns.com/dns-query",
-        "+.aliyuncdn.*": "https://dns.alidns.com/dns-query",
+        "+.aliyun.+": "https://dns.alidns.com/dns-query",
+        "+.aliyuncdn.+": "https://dns.alidns.com/dns-query",
         "+.aliyuncs.com": "https://dns.alidns.com/dns-query",
+        "+.aliyunddos????.com": "https://dns.alidns.com/dns-query",
         "+.aliyundrive.com": "https://dns.alidns.com/dns-query",
         "+.aliyundun.com": "https://dns.alidns.com/dns-query",
         "+.aliyundunwaf.com": "https://dns.alidns.com/dns-query",
@@ -313,25 +325,25 @@ function overwriteNameserverPolicy (params) {
 
         // > 百度
         // refer: https://dudns.baidu.com/support/localdns/Address/index.html
-        "+.baidu": "180.76.76.76",
-        "+.baidu.com": "180.76.76.76",
-        "+.bdimg.com": "180.76.76.76",
-        "+.bdstatic.com": "180.76.76.76",
-        "+.baidupcs.*": "180.76.76.76",
-        "+.baiduyuncdn.*": "180.76.76.76",
-        "+.baiduyundns.*": "180.76.76.76",
-        "+.bdydns.*": "180.76.76.76",
-        "+.bdycdn.*": "180.76.76.76",
-        "+.bdysite.com": "180.76.76.76",
-        "+.bdysites.com": "180.76.76.76",
-        "+.baidubce.*": "180.76.76.76",
-        "+.bcedns.*": "180.76.76.76",
-        "+.bcebos.com": "180.76.76.76",
-        "+.bcevod.com": "180.76.76.76",
-        "+.bceimg.com": "180.76.76.76",
-        "+.bcehost.com": "180.76.76.76",
-        "+.bcehosts.com": "180.76.76.76",
-        "dwz.cn": "180.76.76.76",
+        "+.baidu": ['180.76.76.76', '2400:da00::6666'],
+        "+.baidu.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdimg.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdstatic.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.baidupcs.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.baiduyuncdn.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.baiduyundns.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdydns.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdycdn.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdysite.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bdysites.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.baidubce.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.bcedns.*": ['180.76.76.76', '2400:da00::6666'],
+        "+.bcebos.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bcevod.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bceimg.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bcehost.com": ['180.76.76.76', '2400:da00::6666'],
+        "+.bcehosts.com": ['180.76.76.76', '2400:da00::6666'],
+        "dwz.cn": ['180.76.76.76', '2400:da00::6666'],
 
         // >360
         // refer: https://sdns.360.net/dnsPublic.html
@@ -343,8 +355,10 @@ function overwriteNameserverPolicy (params) {
         "+.qihuapi.com": "https://doh.360.cn/dns-query",
         "+.qhimg.com": "https://doh.360.cn/dns-query",
         "+.qhimgs.com": "https://doh.360.cn/dns-query",
+        "+.qhimgs?.com": "https://doh.360.cn/dns-query",
         "+.qhmsg.com": "https://doh.360.cn/dns-query",
         "+.qhres.com": "https://doh.360.cn/dns-query",
+        "+.qhres?.com": "https://doh.360.cn/dns-query",
         "+.dhrest.com": "https://doh.360.cn/dns-query",
         "+.qhupdate.com": "https://doh.360.cn/dns-query",
         "+.yunpan.cn": "https://doh.360.cn/dns-query",
@@ -383,6 +397,7 @@ function overwriteNameserverPolicy (params) {
         "+.snssdk.com": "180.184.1.1",
         "+.toutiao.com": "180.184.1.1",
         "+.toutiao13.com": "180.184.1.1",
+        "+.toutiao???.???": "180.184.1.1",
         "+.toutiaocloud.cn": "180.184.1.1",
         "+.toutiaocloud.com": "180.184.1.1",
         "+.toutiaopage.com": "180.184.1.1",
@@ -394,8 +409,13 @@ function overwriteNameserverPolicy (params) {
 
         // > BiliBili
         "upos-sz-mirrorali.bilivideo.com": "https://dns.alidns.com/dns-query",
-        "upos-sz-mirrorbos.bilivideo.com": "180.76.76.76",
+        "upos-sz-mirrorali?.bilivideo.com": "https://dns.alidns.com/dns-query",
+        "upos-sz-mirrorali??.bilivideo.com": "https://dns.alidns.com/dns-query",
+        "upos-sz-mirrorbos.bilivideo.com": ['180.76.76.76', '2400:da00::6666'],
         "upos-sz-mirrorcos.bilivideo.com": "https://doh.pub/dns-query",
+        "upos-sz-mirrorcos?.bilivideo.com": "https://doh.pub/dns-query",
+        "upos-sz-mirrorcos??.bilivideo.com": "https://doh.pub/dns-query",
+        "upos-sz-upcdnbd??.bilivideo.com": ['180.76.76.76', '2400:da00::6666'],
         "upos-sz-upcdntx.bilivideo.com": "https://doh.pub/dns-query",
 
         // > 🇨🇳 CHN
@@ -424,7 +444,7 @@ function overwriteNameserverPolicy (params) {
 
         // > 🇹🇼 TWN
         // 中华电信
-        "+.cht.com.tw": "https://dns.hinet.net/dns-query",
+        "+.cht.com.tw ": "https://dns.hinet.net/dns-query",
         "+.hinet.net": "https://dns.hinet.net/dns-query",
         "+.emome.net": "https://dns.hinet.net/dns-query",
         // So-net
@@ -436,20 +456,12 @@ function overwriteNameserverPolicy (params) {
 
         // > 🇺🇸 USA
         // Hurricane Electric
-        "+.he.net": "https://ordns.he.net/dns-query",
-
-        // > DNS 策略通配（mihomo 域名 trie 不支持 ? / 段内 *；改用内联 rule-set + DOMAIN-WILDCARD 精确表达，同 MyMihomo）
-        "rule-set:DNSPolicyWildSystem": "system",
-        "rule-set:DNSPolicyWildAliDNS": "https://dns.alidns.com/dns-query",
-        "rule-set:DNSPolicyWild360": "https://doh.360.cn/dns-query",
-        "rule-set:DNSPolicyWildByteDance": "180.184.1.1",
-        "rule-set:DNSPolicyWildDNSPod": "https://doh.pub/dns-query",
-        "rule-set:DNSPolicyWildBaidu": "180.76.76.76"
+        "+.he.net": "https://ordns.he.net/dns-query"
     };
     params.dns["nameserver-policy"] = nameserverPolicy;
 }
 
-// 覆写hosts（只放固定 IP 映射；DNS 服务器地址属于 nameserver-policy，不再错误地写进 hosts）
+// 覆写hosts
 function overwriteHosts (params) {
     const hosts = {
         // > IPv6
@@ -461,7 +473,7 @@ function overwriteHosts (params) {
         "ip6-allrouters": "ff02::2",
         "ip6-allhosts": "ff02::3",
 
-        // > Encrypted DNS（MyLoon [Host] 的固定 IP 映射）
+        // > Encrypted DNS
         "dns.google": "8.8.8.8",
         "dns64.dns.google": "2001:4860:4860::6464",
         "cloudflare-dns.com": "104.16.249.249",
@@ -476,7 +488,7 @@ function overwriteHosts (params) {
         "ordns.he.net": "74.82.42.42",
 
         // > Modify Contents
-        // Firebase Cloud Messaging
+        // "services.googleapis.cn": "74.125.193.94",
         "talk.google.com": "108.177.125.188",
         "mtalk.google.com": "108.177.125.188",
         "alt1-mtalk.google.com": "3.3.3.3",
@@ -487,9 +499,21 @@ function overwriteHosts (params) {
         "alt6-mtalk.google.com": "3.3.3.3",
         "alt7-mtalk.google.com": "74.125.200.188",
         "alt8-mtalk.google.com": "3.3.3.3",
-        // Google CDN（MyLoon 已注释，保持注释）
         // "dl.google.com": "180.163.151.161",
         // "dl.l.google.com": "180.163.151.161",
+
+        // > Modify Contents
+        "blog.google": "119.29.29.29",
+        "googletraveladservices.com": "119.29.29.29",
+        "dl.google.com": "119.29.29.29",
+        "dl.l.google.com": "119.29.29.29",
+        "clientservices.googleapis.com": "119.29.29.29",
+        "update.googleapis.com": "119.29.29.29",
+        "translate.googleapis.com": "119.29.29.29",
+        "fonts.googleapis.com": "119.29.29.29",
+        "fonts.gstatic.com": "119.29.29.29",
+        "stun.l.google.com": ['system://', 'system', 'dhcp://system'],
+        "stun?.l.google.com": ['system://', 'system', 'dhcp://system']
     };
     params.hosts = hosts;
 }
@@ -499,7 +523,7 @@ function overwriteTunnel (params) {
     const tunnelOptions = {
         enable: true,
         stack: "system",
-        // 不显式写 device：macOS 使用 utun<N>，让 mihomo 自动选择接口（官方 tun.device 文档）
+        device: "tun0",
         "dns-hijack": ["any:53", "tcp://any:53"],
         "auto-route": true,
         "auto-detect-interface": true,
@@ -510,239 +534,173 @@ function overwriteTunnel (params) {
     params.tun = { ...tunnelOptions };
 }
 
-// 覆写代理组（名称、候选顺序、测速参数、图标对齐 MyLoon；保留 Myparty 原有的英国 / 法国 / 德国节点组）
+// 覆写代理组
 function overwriteProxyGroups (params) {
-    const testUrl = "http://www.gstatic.com/generate_204";
-
-    // 节点筛选正则：直接沿用 MyLoon [Remote Filter] 的 lookbehind 边界版（mihomo 的 regexp2 支持）。
-    // 英国 / 法国 / 德国为 Myparty 客户端保留的地区组，按同样的写法补充。
-    const gameFilter = "^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$";
-    const regionFilters = {
-        HK: "^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        US: "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        SG: "^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        JP: "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        KR: "^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        TW: "^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        UK: "^(?=.*((?i)🇬🇧|英国|((?<![A-Za-z])(GBR|UK|United ?Kingdom|Great ?Britain)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        FR: "^(?=.*((?i)🇫🇷|法国|((?<![A-Za-z])(FRA|FR|France)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
-        DE: "^(?=.*((?i)🇩🇪|德国|((?<![A-Za-z])(DEU|DE|Germany)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$",
+    // 所有代理
+    const allProxies = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author)\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$";
+    // 公共的正则片段
+    const excludeTerms = "剩余|到期|主页|官网|游戏|关注|网站|地址|有效|网址|禁止|邮箱|发布|客服|订阅|节点|问题|联系";
+    // 包含条件：各个国家或地区的关键词
+    const includeTerms = {
+        HK: "(香港|HK|Hong|🇭🇰)",
+        TW: "(台湾|TW|Taiwan|Wan|🇹🇼|🇨🇳)",
+        SG: "(新加坡|狮城|SG|Singapore|🇸🇬)",
+        JP: "(日本|JP|Japan|🇯🇵)",
+        KR: "(韩国|韓|KR|Korea|🇰🇷)",
+        US: "(美国|US|United States|America|🇺🇸)",
+        UK: "(英国|UK|United Kingdom|🇬🇧)",
+        FR: "(法国|FR|France|🇫🇷)",
+        DE: "(德国|DE|Germany|🇩🇪)"
     };
+    // 合并所有国家关键词，供"其它"条件使用
+    const allCountryTerms = Object.values(includeTerms).join("|");
+    // 自动代理组正则表达式配置
+    const autoProxyGroupRegexs = [
+        { name: "香港节点", regex: new RegExp(`^(?=.*${includeTerms.HK})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "台湾节点", regex: new RegExp(`^(?=.*${includeTerms.TW})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "狮城节点", regex: new RegExp(`^(?=.*${includeTerms.SG})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "日本节点", regex: new RegExp(`^(?=.*${includeTerms.JP})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "韩国节点", regex: new RegExp(`^(?=.*${includeTerms.KR})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "美国节点", regex: new RegExp(`^(?=.*${includeTerms.US})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "英国节点", regex: new RegExp(`^(?=.*${includeTerms.UK})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "法国节点", regex: new RegExp(`^(?=.*${includeTerms.FR})(?!.*${excludeTerms}).*$`, "i") },
+        { name: "德国节点", regex: new RegExp(`^(?=.*${includeTerms.DE})(?!.*${excludeTerms}).*$`, "i") },
+        // { name: "其它 - 自动选择", regex: new RegExp(`^(?!.*(?:${allCountryTerms}|${excludeTerms})).*$`, "i") }
 
-    const regionDefs = [
-        ["香港节点", "HK", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png"],
-        ["美国节点", "US", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png"],
-        ["狮城节点", "SG", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png"],
-        ["日本节点", "JP", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png"],
-        ["韩国节点", "KR", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png"],
-        ["台湾节点", "TW", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png"],
-        // Myparty 客户端特有地区组（MyLoon 无）
-        ["英国节点", "UK", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_Kingdom.png"],
-        ["法国节点", "FR", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/France.png"],
-        ["德国节点", "DE", "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Germany.png"],
     ];
-    const allRegionNames = regionDefs.map(([name]) => name);
-    const sixRegionNames = allRegionNames.slice(0, 6);
+        
+    const autoProxyGroups = autoProxyGroupRegexs
+        .map ((item) => ({
+            name: item.name,
+            type: "url-test",
+            url: "http://latency-test.skk.moe/endpoint",
+            interval: 300,
+            tolerance: 50,
+            proxies: getProxiesByRegex (params, item.regex),
+            hidden: true,
+        }))
+        .filter ((item) => item.proxies.length > 0);
 
     const groups = [
-        // > 配置分流
         {
-            name: "🥡 节点选择",
+            name: "手动切换",
             type: "select",
-            icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
-        },
-        // > 分流策略组
-        {
-            name: "国外网站",
-            type: "select",
-            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
-        },
-        {
-            name: "Telegram",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
+            url: "http://latency-test.skk.moe/endpoint",
+            icon: "https://github.com/chen08209/FlClash/raw/main/assets/images/icon.png",
+            proxies: [
+                "🛰️ 自动选择", 
+                "香港节点", 
+                "美国节点", 
+                "韩国节点", 
+                "狮城节点", 
+                "日本节点", 
+                "台湾节点", 
+                "🔯 故障转移", 
+                "🔮 负载均衡", 
+                "DIRECT"
+            ],
         },
         {
-            name: "Apple Service",
-            type: "select",
-            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png",
-            proxies: ["DIRECT", "🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...sixRegionNames],
-        },
-        {
-            name: "AI",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png",
-            proxies: ["美国节点", "日本节点", "狮城节点", "韩国节点", "台湾节点", "香港节点"],
-        },
-        {
-            // MyLoon 无微软专属组；Myparty 原有，保留为客户端特有组，候选顺序与 Apple Service 一致
-            name: "Microsoft Service",
-            type: "select",
-            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Universal/Microsoft.png",
-            proxies: ["DIRECT", "🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...sixRegionNames],
-        },
-        // > 媒体策略组
-        {
-            name: "Netflix",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png",
-            proxies: ["狮城节点", "香港节点", "台湾节点", "日本节点", "美国节点", "韩国节点", "DIRECT"],
-        },
-        {
-            name: "YouTube",
-            type: "select",
-            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png",
-            proxies: ["香港节点", "台湾节点", "狮城节点", "日本节点", "美国节点", "韩国节点", "DIRECT"],
-        },
-        {
-            name: "Disney+",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png",
-            proxies: ["狮城节点", "香港节点", "台湾节点", "日本节点", "美国节点", "韩国节点", "DIRECT"],
-        },
-        {
-            name: "Spotify",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/spotify.png",
-            proxies: ["香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "DIRECT"],
-        },
-        {
-            name: "Emby",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/emby.png",
-            proxies: ["香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "DIRECT"],
-        },
-        {
-            name: "游戏",
-            type: "select",
-            icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png",
-            proxies: ["DIRECT", "Game", "🎲 自动选择", "🔯 故障转移", "🔮 负载均衡"],
-        },
-        // > 白名单模式 PROXY, 黑名单模式 DIRECT
-        {
-            name: "漏网之鱼",
-            type: "select",
-            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
-        },
-        // > 自动选择（隐藏组；include-all + MyLoon 的 All 正则，等价于旧版的「全部节点」）
-        {
-            name: "🎲 自动选择",
+            name: "🛰️ 自动选择",
             type: "url-test",
-            "include-all": true,
-            filter: ALL_PROXIES_FILTER,
-            url: testUrl,
+            url: "http://latency-test.skk.moe/endpoint",
             interval: 300,
-            tolerance: 100,
+            tolerance: 50,
             hidden: true,
-            icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png",
+            icon: "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/quanqiu(3).png",
+            proxies: allProxies,
         },
+
         {
             name: "🔯 故障转移",
             type: "fallback",
-            "include-all": true,
-            filter: ALL_PROXIES_FILTER,
-            url: testUrl,
+            url: "http://latency-test.skk.moe/endpoint",
             interval: 300,
-            timeout: 3000,
+            lazy: true,
             hidden: true,
             icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png",
+            proxies: allProxies,
         },
         {
             name: "🔮 负载均衡",
             type: "load-balance",
-            "include-all": true,
-            filter: ALL_PROXIES_FILTER,
-            url: testUrl,
+            url: "http://latency-test.skk.moe/endpoint",
             interval: 300,
-            timeout: 3000,
-            strategy: "consistent-hashing",
+            lazy: true,
             hidden: true,
             icon: "https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png",
+            proxies: allProxies,
         },
+        {
+            name: "✈️ 电报信息",
+            type: "select",
+            proxies: ["手动切换", "香港节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "英国节点", "法国节点", "德国节点", "台湾节点"],
+            // "include-all": true,
+            icon: "https://github.com/tugepaopao/Image-Storage/raw/master/hand-painted/36.png"
+        },
+        {
+            name: "🤖 AIGC",
+            type: "select",
+            proxies: ["美国节点", "手动切换", "香港节点", "日本节点", "韩国节点", "狮城节点", "英国节点", "法国节点", "德国节点", "台湾节点"],
+            // "include-all": true,
+            icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png"
+        },
+        {
+            name: "🍎 苹果服务",
+            type: "select",
+            proxies: ["DIRECT", "手动切换", "香港节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "英国节点", "法国节点", "德国节点", "台湾节点"],
+            // "include-all": true,
+            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png"
+        },
+        {
+            name: "Ⓜ️ 微软服务",
+            type: "select",
+            proxies: ["DIRECT", "手动切换", "香港节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "英国节点", "法国节点", "德国节点", "台湾节点"],
+            // "include-all": true,
+            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Universal/Microsoft.png"
+        },
+  {
+            name: "漏网之鱼",
+            type: "select",
+            proxies: ["🔯 故障转移", "🔮 负载均衡", "手动切换", "DIRECT", "香港节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "英国节点", "法国节点", "德国节点", "台湾节点"],
+            // "include-all": true,
+            icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png"
+        },
+
     ];
 
-    // > 地区策略组（隐藏；url-test 300s / tolerance 100，对齐 MyLoon）
-    for (const [name, key, icon] of regionDefs) {
-        groups.push({
-            name,
-            type: "url-test",
-            "include-all": true,
-            filter: regionFilters[key],
-            url: testUrl,
-            interval: 300,
-            tolerance: 100,
-            hidden: true,
-            icon,
-        });
-    }
-
-    // > 游戏节点（MyLoon [Remote Filter] Game；供「游戏」组候选 Game 使用）
-    groups.push({
-        name: "Game",
-        type: "url-test",
-        "include-all": true,
-        filter: gameFilter,
-        url: testUrl,
-        interval: 300,
-        tolerance: 100,
-        hidden: true,
-    });
-
+    autoProxyGroups.length &&
+        groups [2].proxies.unshift (...autoProxyGroups.map ((item) => item.name));
+    groups.push (...autoProxyGroups);
+    groups.push (...manualProxyGroupsConfig);
     params ["proxy-groups"] = groups;
 }
 
-// 覆写规则（顺序对齐 MyLoon：自定义 → ADs → CDN → Apple CN → 海外媒体 → Streaming → AI → Telegram → Apple 服务 → 游戏 → 社交 → 内网 → 中国直连 → 国外网站 → IP 规则 → MATCH）
+// 覆写规则
 function overwriteRules (params) {
-    // ---- 1. 自定义规则（本地规则优先，对应 MyLoon [Rule]）----
-    const customRules = [
-        // 邮件服务默认端口
-        "DST-PORT,25,DIRECT",
-        "DST-PORT,110,DIRECT",
-        "DST-PORT,143,DIRECT",
-        "DST-PORT,465,DIRECT",
-        "DST-PORT,587,DIRECT",
-        // NTP 服务默认端口
-        "AND,((DOMAIN,time-ios.apple.com),(DST-PORT,123)),DIRECT",
-        "AND,((DOMAIN,time.apple.com),(DST-PORT,123)),DIRECT",
-        // Zoom
-        "DOMAIN-SUFFIX,zoom.us,国外网站",
-        // Todesk
-        "DOMAIN-KEYWORD,todesk,DIRECT",
-        // AnyViewer
-        "DOMAIN-KEYWORD,anyviewer,DIRECT",
-        // 环球慧思
-        "DOMAIN-SUFFIX,globalwits.cn,DIRECT",
-        // Web Controller 网页控制器规则
-        // > Surge
-        "DOMAIN,yasd.royli.dev,DIRECT",
-        // > Clash
-        "DOMAIN,clash.razord.top,DIRECT",
-        "DOMAIN,yacd.haishan.me,DIRECT",
-        // > BoxJs
-        "DOMAIN,boxjs.com,DIRECT",
-        "DOMAIN,boxjs.net,DIRECT",
-        // > Sub-Store
-        "DOMAIN-SUFFIX,vercel.app,国外网站",
-        // 保留地址兜底：LAN / 组播 / 本机段已由远程规则 lan_ip → DIRECT 覆盖，以下 3 条 Sukka 未收录
-        "IP-CIDR,198.19.0.0/24,DIRECT,no-resolve",
-        "IP-CIDR,240.0.0.0/4,DIRECT,no-resolve",
-        "IP-CIDR6,100::/64,DIRECT,no-resolve",
-        // TestFlight：插件「自动加入TestFlight」的 PROXY 未指定会回落全局首节点，本地规则优先接管
-        "DOMAIN,testflight.apple.com,🎲 自动选择",
+    const adNonipRules = [
+        "RULE-SET,reject_non_ip,REJECT",
+        "RULE-SET,reject_domainset,REJECT",
+        "RULE-SET,reject_non_ip_drop,REJECT-DROP",
+        "RULE-SET,reject_non_ip_no_drop,REJECT"
+    ];
 
-        // ---- 以下为 Myparty 原有的本地规则（保留）----
+    const customRules = [
+        // 在此添加自定义规则，优先级次于ad。例子：
+        // "DOMAIN,baidu.com,DIRECT",
+  // Process 程序规则
+  // Zoom
+        "DOMAIN-SUFFIX,Zoom.us,手动切换",
         "DOMAIN-SUFFIX,deepl.com,DIRECT",
-        // AdGuard
+  // AdGuard
         "DOMAIN,injections.adguard.org,DIRECT",
         "DOMAIN,local.adguard.org,DIRECT",
-        // Client / Proxy（进程名含 * 须用 PROCESS-NAME-WILDCARD：mihomo 的 PROCESS-NAME 只做精确匹配）
-        "PROCESS-NAME-WILDCARD,*Clash*,DIRECT",
-        "PROCESS-NAME-WILDCARD,*clash*,DIRECT",
-        "PROCESS-NAME-WILDCARD,Surge*,DIRECT",
+  
+  // Client
+  // Proxy
+        "PROCESS-NAME,*Clash*,DIRECT",
+        "PROCESS-NAME,*clash*,DIRECT",
+        "PROCESS-NAME,Surge*,DIRECT",
         "PROCESS-NAME,v2ray,DIRECT",
         "PROCESS-NAME,xray,DIRECT",
         "PROCESS-NAME,naive,DIRECT",
@@ -753,13 +711,14 @@ function overwriteRules (params) {
         "PROCESS-NAME,privoxy,DIRECT",
         "PROCESS-NAME,leaf,DIRECT",
         "PROCESS-NAME,UUBooster,DIRECT",
-        // Downloader
+
+  // Downloader
         "PROCESS-NAME,BaiduNetdisk,DIRECT",
-        "PROCESS-NAME-WILDCARD,*Folx*,DIRECT",
-        "PROCESS-NAME-WILDCARD,*Thunder*,DIRECT",
-        "PROCESS-NAME-WILDCARD,*DownloadService*,DIRECT",
-        "PROCESS-NAME-WILDCARD,*Soda*,DIRECT",
-        "PROCESS-NAME-WILDCARD,*p4pclient*,DIRECT",
+        "PROCESS-NAME,*Folx*,DIRECT",
+        "PROCESS-NAME,*Thunder*,DIRECT",
+        "PROCESS-NAME,*DownloadService*,DIRECT",
+        "PROCESS-NAME,*Soda*,DIRECT",
+        "PROCESS-NAME,*p4pclient*,DIRECT",
         "PROCESS-NAME,aria2c,DIRECT",
         "PROCESS-NAME,fdm,DIRECT",
         "PROCESS-NAME,Folx,DIRECT",
@@ -768,20 +727,25 @@ function overwriteRules (params) {
         "PROCESS-NAME,Motrix.app,DIRECT",
         "DOMAIN-SUFFIX,smtp,DIRECT",
         "DOMAIN-KEYWORD,aria2,DIRECT",
-        // Xunlei
+
+  // Xunlei
         "PROCESS-NAME,Thunder,DIRECT",
         "PROCESS-NAME,ThunderVIP,DIRECT",
         "DOMAIN-SUFFIX,xunlei.com,DIRECT",
-        // tailscale
+
+  // tailscale
         "PROCESS-NAME,tailscaled,DIRECT",
-        // Parsec
+  // Parsec
         "PROCESS-NAME,parsecd,DIRECT",
-        // 向日葵远程
+  // 向日葵远程
         "PROCESS-NAME,SunloginClient_Desktop,DIRECT",
         "PROCESS-NAME,SunloginClient_Helper,DIRECT",
-        // 百度网盘
+  // Todesk
+        "DOMAIN-KEYWORD,todesk,DIRECT",
+  // 百度网盘
         "PROCESS-NAME,BaiduNetdisk_mac,DIRECT",
-        // BT
+
+  // BT
         "PROCESS-NAME,BitComet,DIRECT",
         "PROCESS-NAME,DownloadService,DIRECT",
         "PROCESS-NAME,qBittorrent,DIRECT",
@@ -795,180 +759,55 @@ function overwriteRules (params) {
         "DOMAIN-KEYWORD,announce,DIRECT",
         "DOMAIN-KEYWORD,torrent,DIRECT",
         "DOMAIN-KEYWORD,tracker,DIRECT",
-    ];
 
-    // ---- 规则集与规则 ----
-    // 规则集统一通过 🥡 节点选择 下载（原「手动切换」改名）；拉取失败时可在面板切换该组
-    const ruleProvider = (behavior, url, path, format) => ({
-        type: "http",
-        behavior,
-        url,
-        path,
-        interval: 43200,
-        format: format || "text",
-        proxy: "🥡 节点选择",
-    });
+  // Web Controller 网页控制器规则
+  // Surge
+        "DOMAIN,yasd.royli.dev,DIRECT",
+  // Clash
+        "DOMAIN,clash.razord.top,DIRECT",
+        "DOMAIN,yacd.haishan.me,DIRECT",
+  // BoxJs
+        "DOMAIN,boxjs.com,DIRECT",
+        "DOMAIN,boxjs.net,DIRECT",
+  // Sub-Store
+        "DOMAIN-SUFFIX,vercel.app,手动切换",
 
-    const gameSets = [
-        ["blizzard", "Blizzard"],
-        ["classic", "Classic"],
-        ["diablo3", "DiabloIII"],
-        ["hearthstone", "Hearthstone"],
-        ["heroes_storm", "HeroesoftheStorm"],
-        ["rockstar", "Rockstar"],
-        ["overwatch", "Overwatch"],
-        ["starcraft2", "StarCraftII"],
-        ["wild_rift", "WildRift"],
-        ["wow", "WorldofWarcraft"],
-        ["discord", "Discord"],
-        ["ea", "EA"],
-        ["epic", "Epic"],
-        ["hoyoverse", "HoYoverse"],
-        ["nintendo", "Nintendo"],
-        ["origin", "Origin"],
-        ["playstation", "PlayStation"],
-        ["steam", "Steam"],
-        ["supercell", "Supercell"],
-        ["ubi", "UBI"],
-        ["xbox", "Xbox"],
-    ];
+      ];
 
-    const ruleProviders = {
-        // > ADs
-        awa_ads: ruleProvider("domain", "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.yaml", "./rule_set/awa_ads.yaml", "yaml"),
-        reject_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/reject.txt", "./rule_set/sukkaw_ruleset/reject_non_ip.txt"),
-        reject_non_ip_no_drop: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt", "./rule_set/sukkaw_ruleset/reject_non_ip_no_drop.txt"),
-        reject_non_ip_drop: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt", "./rule_set/sukkaw_ruleset/reject_non_ip_drop.txt"),
-        reject_url_regex: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/reject-url-regex.txt", "./rule_set/sukkaw_ruleset/reject_url_regex.txt"),
-        reject_domainset: ruleProvider("domain", "https://ruleset.skk.moe/Clash/domainset/reject.txt", "./rule_set/sukkaw_ruleset/reject_domainset.txt"),
-        reject_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/ip/reject.txt", "./rule_set/sukkaw_ruleset/reject_ip.txt"),
-
-        // > CDN 静态资源
-        cdn_domainset: ruleProvider("domain", "https://ruleset.skk.moe/Clash/domainset/cdn.txt", "./rule_set/sukkaw_ruleset/cdn_domainset.txt"),
-        cdn_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/cdn.txt", "./rule_set/sukkaw_ruleset/cdn_non_ip.txt"),
-
-        // > 软件更新 / 操作系统下载（Myparty 原有分类）
-        download_domainset: ruleProvider("domain", "https://ruleset.skk.moe/Clash/domainset/download.txt", "./rule_set/sukkaw_ruleset/download_domainset.txt"),
-        download_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/download.txt", "./rule_set/sukkaw_ruleset/download_non_ip.txt"),
-
-        // > Apple CN 域名
-        apple_cdn: ruleProvider("domain", "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt", "./rule_set/sukkaw_ruleset/apple_cdn.txt"),
-        apple_cn_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt", "./rule_set/sukkaw_ruleset/apple_cn_non_ip.txt"),
-
-        // > 海外媒体
-        apple_tv: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.list", "./rule_set/blackmatrix7/apple_tv.list"),
-        disney: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.list", "./rule_set/blackmatrix7/disney.list"),
-        emby: ruleProvider("classical", "https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Emby.list", "./rule_set/emby.list"),
-        netflix: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.list", "./rule_set/blackmatrix7/netflix.list"),
-        youtube: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list", "./rule_set/blackmatrix7/youtube.list"),
-        youtube_music: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTubeMusic/YouTubeMusic.list", "./rule_set/blackmatrix7/youtube_music.list"),
-        spotify: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list", "./rule_set/blackmatrix7/spotify.list"),
-
-        // > Streaming 国际流媒体
-        stream_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/stream.txt", "./rule_set/sukkaw_ruleset/stream_non_ip.txt"),
-
-        // > AI
-        ai_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/ai.txt", "./rule_set/sukkaw_ruleset/ai_non_ip.txt"),
-
-        // > Telegram（LucaLin233 新源，TEXT 格式；文件内已包含 IP / IP-ASN / PROCESS-NAME 规则，旧 telegram_ip 已删除）
-        telegram: ruleProvider("classical", "https://raw.githubusercontent.com/LucaLin233/Proxy/refs/heads/main/surge/rules/telegram.list", "./rule_set/telegram.list"),
-
-        // > Apple 服务
-        apple_services: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt", "./rule_set/sukkaw_ruleset/apple_services.txt"),
-
-        // > 微软服务（Myparty 原有分类）
-        microsoft_cdn_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt", "./rule_set/sukkaw_ruleset/microsoft_cdn_non_ip.txt"),
-        microsoft_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt", "./rule_set/sukkaw_ruleset/microsoft_non_ip.txt"),
-
-        // > 社交
-        linkedin: ruleProvider("classical", "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/LinkedIn/LinkedIn.list", "./rule_set/blackmatrix7/linkedin.list"),
-
-        // > 内网 / 局域网
-        lan_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/lan.txt", "./rule_set/sukkaw_ruleset/lan_non_ip.txt"),
-        lan_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/ip/lan.txt", "./rule_set/sukkaw_ruleset/lan_ip.txt"),
-
-        // > 中国直连
-        domestic_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/domestic.txt", "./rule_set/sukkaw_ruleset/domestic_non_ip.txt"),
-        direct_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/direct.txt", "./rule_set/sukkaw_ruleset/direct_non_ip.txt"),
-        domestic_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/ip/domestic.txt", "./rule_set/sukkaw_ruleset/domestic_ip.txt"),
-
-        // > 国外网站
-        global_non_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/non_ip/global.txt", "./rule_set/sukkaw_ruleset/global_non_ip.txt"),
-
-        // > IP 规则
-        stream_ip: ruleProvider("classical", "https://ruleset.skk.moe/Clash/ip/stream.txt", "./rule_set/sukkaw_ruleset/stream_ip.txt"),
-        china_ip: ruleProvider("ipcidr", "https://ruleset.skk.moe/Clash/ip/china_ip.txt", "./rule_set/sukkaw_ruleset/china_ip.txt"),
-
-        // > DNS 策略通配（仅被 nameserver-policy 的 rule-set: 引用，不进入路由 rules；同 MyMihomo）
-        DNSPolicyWildSystem: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,stun?.l.google.com"]},
-        DNSPolicyWildAliDNS: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.aliyunddos????.com", "DOMAIN-WILDCARD,upos-sz-mirrorali?.bilivideo.com", "DOMAIN-WILDCARD,upos-sz-mirrorali??.bilivideo.com"]},
-        DNSPolicyWild360: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.qhimgs?.com", "DOMAIN-WILDCARD,*.qhres?.com"]},
-        DNSPolicyWildByteDance: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.toutiao???.???"]},
-        DNSPolicyWildDNSPod: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,upos-sz-mirrorcos?.bilivideo.com", "DOMAIN-WILDCARD,upos-sz-mirrorcos??.bilivideo.com"]},
-        DNSPolicyWildBaidu: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,upos-sz-upcdnbd??.bilivideo.com"]},
-    };
-
-    for (const [key, name] of gameSets) {
-        ruleProviders[key] = ruleProvider("classical", `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/${name}/${name}.list`, `./rule_set/blackmatrix7/${key}.list`);
-    }
-
-    const rules = [
-        // ---- 自定义规则 ----
-        ...customRules,
-
-        // ---- ADs（不再保留 QUIC 拦截：改由节点参数 block-quic 处理）----
-        "RULE-SET,awa_ads,REJECT",
-        "RULE-SET,reject_non_ip,REJECT",
-        "RULE-SET,reject_non_ip_no_drop,REJECT",
-        "RULE-SET,reject_non_ip_drop,REJECT-DROP",
-        "RULE-SET,reject_url_regex,REJECT",
-        "RULE-SET,reject_domainset,REJECT",
-
-        // ---- CDN ----
-        "RULE-SET,cdn_domainset,国外网站",
-        "RULE-SET,cdn_non_ip,国外网站",
-
-        // ---- 软件更新 / 系统下载 ----
-        "RULE-SET,download_domainset,🥡 节点选择",
-        "RULE-SET,download_non_ip,🥡 节点选择",
-
-        // ---- Apple CN ----
+    const nonipRules = [
+        "RULE-SET,cdn_domainset,手动切换",
+        "RULE-SET,cdn_non_ip,手动切换",
+        "RULE-SET,stream_non_ip,美国节点",
+        "RULE-SET,telegram,✈️ 电报信息",
         "RULE-SET,apple_cdn,DIRECT",
-        "RULE-SET,apple_cn_non_ip,DIRECT",
-
-        // ---- 海外媒体 ----
-        "RULE-SET,apple_tv,国外网站",
-        "RULE-SET,disney,Disney+",
-        "RULE-SET,emby,Emby",
-        "RULE-SET,netflix,Netflix",
-        "RULE-SET,youtube,YouTube",
-        "RULE-SET,youtube_music,YouTube",
-        "RULE-SET,spotify,Spotify",
-
-        // ---- Streaming 国际流媒体 ----
-        "RULE-SET,stream_non_ip,国外网站",
-
-        // ---- AI ----
-        "RULE-SET,ai_non_ip,AI",
-
-        // ---- Telegram ----
-        "RULE-SET,telegram,Telegram",
-
-        // ---- Apple 服务 ----
-        "RULE-SET,apple_services,Apple Service",
-
-        // ---- 微软服务（Myparty 原有）----
+        "RULE-SET,download_domainset,手动切换",
+        "RULE-SET,download_non_ip,手动切换",
         "RULE-SET,microsoft_cdn_non_ip,DIRECT",
-        "RULE-SET,microsoft_non_ip,Microsoft Service",
+        "RULE-SET,apple_cn_non_ip,DIRECT",
+        "RULE-SET,apple_services,🍎 苹果服务",
+        "RULE-SET,microsoft_non_ip,Ⓜ️ 微软服务",
+        "RULE-SET,ai_non_ip,🤖 AIGC",
+        "RULE-SET,global_non_ip,手动切换",
+        "RULE-SET,domestic_non_ip,DIRECT",
+        "RULE-SET,direct_non_ip,DIRECT",
+        "RULE-SET,lan_non_ip,DIRECT"
+    ];
 
-        // ---- 游戏 ----
-        ...gameSets.map(([key]) => `RULE-SET,${key},游戏`),
+    const allNonipRules = [
+        ...adNonipRules,
+        ...customRules,
+        ...nonipRules
+    ];
 
-        // ---- 社交 ----
-        "RULE-SET,linkedin,国外网站",
+    const ipRules = [
+        "RULE-SET,reject_ip,REJECT",
+        "RULE-SET,telegram_ip,✈️ 电报信息",
+        "RULE-SET,stream_ip,美国节点",
+        "RULE-SET,lan_ip,DIRECT",
+        "RULE-SET,domestic_ip,DIRECT",
+        "RULE-SET,china_ip,DIRECT",
+        "IP-CIDR,0.0.0.0/32,REJECT,no-resolve", // 自动 REJECT 保护丢包，防止应用循环请求
 
-        // ---- 内网 / 局域网（非 IP 部分）----
-        "RULE-SET,lan_non_ip,DIRECT",
         "DOMAIN-SUFFIX,direct,DIRECT",
         "DOMAIN-SUFFIX,wpad,DIRECT",
         "DOMAIN-SUFFIX,localhost,DIRECT",
@@ -981,46 +820,297 @@ function overwriteRules (params) {
         "DOMAIN-SUFFIX,private,DIRECT",
         "DOMAIN-SUFFIX,home,DIRECT",
         "DOMAIN-SUFFIX,corp,DIRECT",
-
-        // ---- 中国直连 ----
-        "RULE-SET,domestic_non_ip,DIRECT",
-        "RULE-SET,direct_non_ip,DIRECT",
-
-        // ---- 国外网站 ----
-        "RULE-SET,global_non_ip,🥡 节点选择",
-
-        // ---- IP 规则（全部排在非 IP 规则之后）----
-        "RULE-SET,reject_ip,REJECT,no-resolve",
-        "RULE-SET,lan_ip,DIRECT,no-resolve",
-        "RULE-SET,stream_ip,国外网站,no-resolve",
-        "RULE-SET,domestic_ip,DIRECT,no-resolve",
-        "RULE-SET,china_ip,DIRECT,no-resolve",
-        // 保留地址兜底（MyLoon 的 198.19.0.0/24、240.0.0.0/4、100::/64 已放在自定义规则；以下沿用 Myparty 原有）
-        "IP-CIDR,192.0.2.0/24,DIRECT,no-resolve",
-        "IP-CIDR,198.51.100.0/24,DIRECT,no-resolve",
-        "IP-CIDR,203.0.113.0/24,DIRECT,no-resolve",
-        "IP-CIDR,255.255.255.255/32,DIRECT,no-resolve",
-        "IP-CIDR6,fd00::/8,DIRECT,no-resolve",
-        "IP-CIDR6,ff00::/8,DIRECT,no-resolve",
-        "IP-CIDR6,2001:db8::/32,DIRECT,no-resolve",
-        "IP-CIDR6,2002::/16,DIRECT,no-resolve",
-
-        // ---- FINAL ----
-        "MATCH,漏网之鱼",
+        "IP-CIDR,169.254.0.0/16,DIRECT",
+        "IP-CIDR,224.0.0.0/4,DIRECT",
+        "IP-CIDR,240.0.0.0/4,DIRECT",
+        "IP-CIDR,255.255.255.255/32,DIRECT",
+        "IP-CIDR6,fc00::/7,DIRECT",
+        "IP-CIDR6,fd00::/8,DIRECT",
+        "IP-CIDR6,ff00::/8,DIRECT",
+        "IP-CIDR6,ff01::/16,DIRECT",
+        "IP-CIDR6,ff02::/16,DIRECT",
+        "IP-CIDR6,ff03::/16,DIRECT",
+        "IP-CIDR6,ff04::/16,DIRECT",
+        "IP-CIDR6,ff05::/16,DIRECT",
+        "IP-CIDR6,2001:db8::/32,DIRECT",
+        "IP-CIDR6,2002::/16,DIRECT",
+        
+        "GEOIP,CN,DIRECT",
+        "MATCH,漏网之鱼"
     ];
 
+    const rules = [
+        // 非ip类规则
+        ...allNonipRules,
+        // ip类规则
+        ...ipRules
+    ];
+
+    const ruleProviders = {
+        // 去广告
+        reject_non_ip_no_drop: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt",
+            path: "./rule_set/sukkaw_ruleset/reject_non_ip_no_drop.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        reject_non_ip_drop: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt",
+            path: "./rule_set/sukkaw_ruleset/reject_non_ip_drop.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        reject_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/reject.txt",
+            path: "./rule_set/sukkaw_ruleset/reject_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        reject_domainset: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/domainset/reject.txt",
+            path: "./rule_set/sukkaw_ruleset/reject_domainset.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        reject_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/ip/reject.txt",
+            path: "./rule_set/sukkaw_ruleset/reject_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // 静态cdn
+        cdn_domainset: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/domainset/cdn.txt",
+            path: "./rule_set/sukkaw_ruleset/cdn_domainset.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        cdn_non_ip: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/non_ip/cdn.txt",
+            path: "./rule_set/sukkaw_ruleset/cdn_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // 流媒体
+        stream_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/stream.txt",
+            path: "./rule_set/sukkaw_ruleset/stream_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        stream_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/ip/stream.txt",
+            path: "./rule_set/sukkaw_ruleset/stream_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // AIGC
+        ai_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/ai.txt",
+            path: "./rule_set/sukkaw_ruleset/ai_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // telegram
+        telegram: {
+            type: "http",
+            behavior: "classical",
+            url: "https://github.com/LucaLin233/Luca_Conf/raw/main/Surge/Rule/Telegram.list?raw=true",
+            path: "./rules/Telegram.list",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        telegram_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/ip/telegram.txt",
+            path: "./rule_set/sukkaw_ruleset/telegram_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // apple
+        apple_cdn: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt",
+            path: "./rule_set/sukkaw_ruleset/apple_cdn.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        apple_services: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt",
+            path: "./rule_set/sukkaw_ruleset/apple_services.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        apple_cn_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt",
+            path: "./rule_set/sukkaw_ruleset/apple_cn_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // microsoft
+        microsoft_cdn_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt",
+            path: "./rule_set/sukkaw_ruleset/microsoft_cdn_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        microsoft_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt",
+            path: "./rule_set/sukkaw_ruleset/microsoft_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // 软件更新、操作系统等大文件下载
+        download_domainset: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/domainset/download.txt",
+            path: "./rule_set/sukkaw_ruleset/download_domainset.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        download_non_ip: {
+            type: "http",
+            behavior: "domain",
+            url: "https://ruleset.skk.moe/Clash/non_ip/download.txt",
+            path: "./rule_set/sukkaw_ruleset/download_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        // 内网域名和局域网 IP
+        lan_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/lan.txt",
+            path: "./rule_set/sukkaw_ruleset/lan_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        lan_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/ip/lan.txt",
+            path: "./rule_set/sukkaw_ruleset/lan_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        domestic_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/domestic.txt",
+            path: "./rule_set/sukkaw_ruleset/domestic_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        direct_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/direct.txt",
+            path: "./rule_set/sukkaw_ruleset/direct_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        global_non_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/non_ip/global.txt",
+            path: "./rule_set/sukkaw_ruleset/global_non_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        domestic_ip: {
+            type: "http",
+            behavior: "classical",
+            url: "https://ruleset.skk.moe/Clash/ip/domestic.txt",
+            path: "./rule_set/sukkaw_ruleset/domestic_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        },
+        china_ip: {
+            type: "http",
+            behavior: "ipcidr",
+            url: "https://ruleset.skk.moe/Clash/ip/china_ip.txt",
+            path: "./rule_set/sukkaw_ruleset/china_ip.txt",
+            interval: 43200,
+            format: "text",
+            proxy: "手动切换"
+        }
+    };
+    
     params ["rule-providers"] = ruleProviders;
     params ["rules"] = rules;
 }
 
-/**
- * 以下是可直接导入的完整 Mihomo 配置（module.exports）
- * 由旧版「YAML 配置转换」而来；DNS / hosts / 策略组 / 规则改为复用 main() 的同一套覆写函数生成，
- * 因此与 JS 覆写脚本保持同源。订阅链接等个人信息仍需自行替换。
- */
+function getProxiesByRegex (params, regex) {
+    const matchedProxies = params.proxies.filter ((e) => regex.test (e.name)).map ((e) => e.name);
+    return matchedProxies.length > 0 ? matchedProxies : ["COMPATIBLE"];
+}
 
-// 节点筛选：MyLoon [Remote Filter] 的 All 正则（lookbehind 版，mihomo regexp2 支持）
-const ALL_PROXIES_FILTER = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\\d+)?\\b|(\\d{4}-\\d{2}-\\d{2}|\\dG)))).*$";
+function getManualProxiesByRegex (params, regex) {
+    const matchedProxies = params.proxies.filter ((e) => regex.test (e.name)).map ((e) => e.name);
+    return matchedProxies.length > 0 ? matchedProxies : ["COMPATIBLE"];
+}
+
+/**
+ * MyMihomo.js
+ * 由 YAML 配置转换而来
+ * 适用版本：Mihomo (Clash Meta) 核心
+ */
 
 const config = {
   // 核心配置
@@ -1032,7 +1122,8 @@ const config = {
   "tcp-concurrent": true,
   "log-level": "warning",
   "bind-address": "*",
-  "find-process-mode": "strict",
+  "find-process-mode": "always",
+  "global-client-fingerprint": "chrome",
   "keep-alive-interval": 15,
   "keep-alive-idle": 600,
 
@@ -1071,8 +1162,49 @@ const config = {
     asn: "https://github.com/xream/geoip/releases/latest/download/ipinfo.asn.mmdb"
   },
 
-  // DNS / hosts：由下方复用的 overwriteDns / overwriteFakeIpFilter / overwriteNameserverPolicy / overwriteHosts 填充
-  dns: {},
+  // DNS配置
+  dns: {
+    enable: true,
+    ipv6: true,
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "198.18.0.1/16",
+    "default-nameserver": ["119.29.29.29", "180.184.1.1", "223.5.5.5"],
+    nameserver: [
+      "https://dns.quad9.net/dns-query",
+      "https://doh.pub/dns-query",
+      "https://dns.alidns.com"
+    ],
+    "fake-ip-filter": [
+      "*.127.*.*.*.nip.io",
+      "*.127.*.*.*.sslip.io",
+      "*.srv.nintendo.net",
+      "*.stun.playstation.net",
+      "*.stun.twilio.com",
+      "*.turn.twilio.com",
+      "*.xboxlive.com",
+      "*-127-*-*-*.nip.io",
+      "*-127-*-*-*.sslip.io",
+      "+.bogon",
+      "+.internal",
+      "+.lan",
+      "+.local",
+      "+.localdomain",
+      "+.m2m",
+      "127-*-*-*.nip.io",
+      "127-*-*-*.sslip.io",
+      "127.*.*.*.nip.io",
+      "127.*.*.*.sslip.io",
+      "127.0.0.1.sslip.io",
+      "127.atlas.skk.moe",
+      "dns.msftncsi.com",
+      "home.arpa",
+      "injections.adguard.org",
+      "local.adguard.org",
+      "stun.*",
+      "stun.syncthing.net",
+      "xbox.*.microsoft.com"
+    ]
+  },
 
   // 域名嗅探
   sniffer: {
@@ -1104,7 +1236,7 @@ const config = {
     mtu: 1500
   },
 
-  // 节点订阅（请把 url 换成自己的订阅链接）
+  // 节点订阅
   "proxy-providers": {
     MyMihomo: {
       type: "http",
@@ -1113,25 +1245,114 @@ const config = {
       url: "替换订阅链接", // 请在此处替换你的订阅链接
       "health-check": {
         enable: true,
-        url: "http://www.gstatic.com/generate_204",
+        url: "www.v2ex.com/generate_204",
         interval: 300
       },
-      filter: ALL_PROXIES_FILTER
+      filter: "^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\\b(?:USE|USED|COM|TOTAL|EXPIRE|EMAIL|Panel)\\b)|[\\p{Han}]\\.com)).*$"
     }
   },
 
-  // 以下四块由 main() 同款覆写函数填充，见文件末尾
-  "proxy-groups": [],
-  "rule-providers": {},
-  rules: []
-};
+  // 策略组
+  "proxy-groups": [
+    // 主要节点
+    { name: "🛰️ 自动选择", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, "max-failed-times": 3, filter: "^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\\b)|[\\p{Han}]\\.com)).*$", icon: "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/quanqiu(3).png" },
+    { name: "🔯 故障转移", type: "fallback", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, "max-failed-times": 2, filter: "^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\\b)|[\\p{Han}]\\.com)).*$", icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png" },
+    { name: "🔮 负载均衡", type: "load-balance", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, strategy: "consistent-hashing", timeout: 2000, "max-failed-times": 2, filter: "^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\\b)|[\\p{Han}]\\.com)).*$", icon: "https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png" },
+    { name: "手动切换", type: "select", proxies: ["🛰️ 自动选择", "🔮 负载均衡", "🔯 故障转移", "香港节点", "台湾节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "DIRECT"], icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png" },
+    { name: "漏网之鱼", type: "select", proxies: ["🔯 故障转移", "🛰️ 自动选择", "🔮 负载均衡", "香港节点", "台湾节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "DIRECT"], icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png" },
+    
+    // 分流策略组
+    { name: "国外网站", type: "select", proxies: ["🛰️ 自动选择", "🔮 负载均衡", "🔯 故障转移", "香港节点", "台湾节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "DIRECT"], icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png" },
+    { name: "Telegram", type: "select", proxies: ["🛰️ 自动选择", "🔮 负载均衡", "🔯 故障转移", "香港节点", "台湾节点", "日本节点", "韩国节点", "狮城节点", "美国节点", "DIRECT"], icon: "https://raw.githubusercontent.com/ColinYYCC/Network-Tool/refs/heads/main/Resource/Logo/SVG/telegram.svg" },
+    { name: "Apple Service", type: "select", proxies: ["DIRECT", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡", "香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点"], icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png" },
+    { name: "AI", type: "select", proxies: ["美国节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "狮城节点", "🛰️ 自动选择", "🔮 负载均衡", "🔯 故障转移", "DIRECT"], icon: "https://raw.githubusercontent.com/ColinYYCC/Network-Tool/refs/heads/main/Resource/Logo/SVG/qwen-color.svg" },
+    
+    // 媒体策略组
+    { name: "Netflix", type: "select", proxies: ["狮城节点", "香港节点", "日本节点", "美国节点", "韩国节点", "台湾节点", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡"], icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/SVG/netflix.svg" },
+    { name: "YouTube", type: "select", proxies: ["香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡"], icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png" },
+    { name: "Disney+", type: "select", proxies: ["狮城节点", "香港节点", "日本节点", "美国节点", "韩国节点", "台湾节点", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡"], icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/SVG/disney-plus.svg" },
+    { name: "Spotify", type: "select", proxies: ["香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡"], icon: "https://github.com/tugepaopao/Image-Storage/raw/master/cartoon/Cute/spotify.png" },
+    { name: "Emby", type: "select", proxies: ["香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "🛰️ 自动选择", "🔯 故障转移", "🔮 负载均衡"], icon: "https://raw.githubusercontent.com/ColinYYCC/Network-Tool/refs/heads/main/Resource/Logo/SVG/emby.svg" },
+    
+    // 游戏
+    { name: "游戏", type: "select", proxies: ["DIRECT", "🛰️ 自动选择", "🔯 故障转移"], icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/SVG/steam.svg" },
+    
+    // 自动选择（隐藏节点组）
+    { name: "香港节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(香港|HK|Hong|🇭🇰))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png" },
+    { name: "日本节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(日本|JP|Japan|🇯🇵))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png" },
+    { name: "韩国节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(韩国|韓|KR|Korea|🇰🇷))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png" },
+    { name: "狮城节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(新加坡|狮城|SG|Singapore|🇸🇬))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png" },
+    { name: "美国节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(美国|US|United States|America|🇺🇸))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png" },
+    { name: "英国节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(英国|UK|United Kingdom|🇬🇧))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_Kingdom.png" },
+    { name: "法国节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(法国|FR|France|🇫🇷))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/France.png" },
+    { name: "德国节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(德国|DE|Germany|🇩🇪))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Germany.png" },
+    { name: "台湾节点", type: "url-test", "include-all": true, url: "www.v2ex.com/generate_204", interval: 300, lazy: true, tolerance: 50, timeout: 2000, hidden: true, filter: "^(?=.*(台湾|TW|Taiwan|Wan|🇹🇼|🇨🇳))^(?!.*(网站|地址|剩余|过期|时间|有效|网址|禁止|邮箱|发布|客服|订阅|节点)).*$", icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png" }
+  ],
 
-// 与 main(params) 复用同一套覆写逻辑，保证导出配置与 JS 覆写脚本一致
-overwriteDns (config);
-overwriteFakeIpFilter (config);
-overwriteNameserverPolicy (config);
-overwriteHosts (config);
-overwriteProxyGroups (config);
-overwriteRules (config);
+  // 分流规则
+  rules: [
+    "DOMAIN-SUFFIX,zoom.us,国外网站",
+    "DOMAIN-KEYWORD,todesk,DIRECT",
+    "DOMAIN-KEYWORD,AnyViewer,DIRECT",
+    "DOMAIN-KEYWORD,DeepL,DIRECT",
+    "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT",
+    "RULE-SET,sogouinput,REJECT",
+    "RULE-SET,AWAvenue-Ads-Rule,REJECT",
+    "RULE-SET,Adobe跟踪&SDK打点,REJECT-DROP",
+    "RULE-SET,视频QUIC&PCDN,REJECT",
+    "RULE-SET,内网非IP,DIRECT",
+    "RULE-SET,国内域名非IP,DIRECT",
+    "RULE-SET,直连非IP,DIRECT",
+    "RULE-SET,苹果CDN域名集,DIRECT",
+    "RULE-SET,苹果中国非IP,DIRECT",
+    "RULE-SET,微软CDN非IP,DIRECT",
+    "RULE-SET,微软服务非IP,DIRECT",
+    "RULE-SET,苹果服务非IP,Apple Service",
+    "RULE-SET,常见静态CDN域名集,手动切换",
+    "RULE-SET,常见静态CDN非IP,手动切换",
+    "RULE-SET,Netflix,Netflix",
+    "RULE-SET,流媒体非IP,美国节点",
+    "RULE-SET,Telegram,Telegram",
+    "RULE-SET,下载域名集,手动切换",
+    "RULE-SET,下载非IP,手动切换",
+    "RULE-SET,人工智能非IP,AI",
+    "RULE-SET,全球非IP,国外网站",
+    "RULE-SET,内网IP,DIRECT",
+    "RULE-SET,国内IP,DIRECT",
+    "RULE-SET,中国IP段,DIRECT",
+    "RULE-SET,流媒体IP,美国节点",
+    "GEOIP,CN,DIRECT",
+    "MATCH,漏网之鱼"
+  ],
+
+  // 规则集订阅
+  "rule-providers": {
+    sogouinput: { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/sogouinput.txt", path: "./Rules/sukkaw_ruleset/sogouinput.txt" },
+    "AWAvenue-Ads-Rule": { type: "http", behavior: "domain", interval: 43200, format: "yaml", url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml", path: "./Rules/AWAvenue-Ads-Rule/AWAvenue-Ads-Rule-Clash.yaml" },
+    "Adobe跟踪&SDK打点": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt", path: "./Rules/sukkaw_ruleset/reject_non_ip_drop.txt" },
+    "视频QUIC&PCDN": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt", path: "./Rules/sukkaw_ruleset/reject_non_ip_no_drop.txt" },
+    "常见静态CDN域名集": { type: "http", behavior: "domain", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/domainset/cdn.txt", path: "./Rules/sukkaw_ruleset/cdn_domainset.txt" },
+    "常见静态CDN非IP": { type: "http", behavior: "domain", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/cdn.txt", path: "./Rules/sukkaw_ruleset/cdn_non_ip.txt" },
+    Netflix: { type: "http", behavior: "classical", interval: 43200, format: "yaml", url: "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Media/Netflix.yaml", path: "./Rules/Netflix.yaml" },
+    "流媒体非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/stream.txt", path: "./Rules/sukkaw_ruleset/stream_non_ip.txt" },
+    Telegram: { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://github.com/LucaLin233/Luca_Conf/raw/main/Surge/Rule/Telegram.list", path: "./Rules/Telegram.txt" },
+    "人工智能非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/ai.txt", path: "./Rules/sukkaw_ruleset/ai_non_ip.txt" },
+    "苹果CDN域名集": { type: "http", behavior: "domain", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt", path: "./Rules/sukkaw_ruleset/apple_cdn.txt" },
+    "苹果服务非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt", path: "./Rules/sukkaw_ruleset/apple_services.txt" },
+    "苹果中国非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt", path: "./Rules/sukkaw_ruleset/apple_cn_non_ip.txt" },
+    "微软CDN非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt", path: "./Rules/sukkaw_ruleset/microsoft_cdn_non_ip.txt" },
+    "微软服务非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt", path: "./Rules/sukkaw_ruleset/microsoft_non_ip.txt" },
+    "下载域名集": { type: "http", behavior: "domain", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/domainset/download.txt", path: "./Rules/sukkaw_ruleset/download_domainset.txt" },
+    "下载非IP": { type: "http", behavior: "domain", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/download.txt", path: "./Rules/sukkaw_ruleset/download_non_ip.txt" },
+    "内网非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/lan.txt", path: "./Rules/sukkaw_ruleset/lan_non_ip.txt" },
+    "国内域名非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/domestic.txt", path: "./Rules/sukkaw_ruleset/domestic_non_ip.txt" },
+    "直连非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/direct.txt", path: "./Rules/sukkaw_ruleset/direct_non_ip.txt" },
+    "全球非IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/non_ip/global.txt", path: "./Rules/sukkaw_ruleset/global_non_ip.txt" },
+    "流媒体IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/ip/stream.txt", path: "./Rules/sukkaw_ruleset/stream_ip.txt" },
+    "内网IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/ip/lan.txt", path: "./Rules/sukkaw_ruleset/lan_ip.txt" },
+    "国内IP": { type: "http", behavior: "classical", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/ip/domestic.txt", path: "./Rules/sukkaw_ruleset/domestic_ip.txt" },
+    "中国IP段": { type: "http", behavior: "ipcidr", interval: 43200, format: "text", url: "https://ruleset.skk.moe/Clash/ip/china_ip.txt", path: "./Rules/sukkaw_ruleset/china_ip.txt" }
+  }
+};
 
 module.exports = config;
