@@ -1,47 +1,56 @@
+# Surge 配置
+# 配置作者：Colin(@ColinYYCC)
+# 以 '#' 或 '//' 开头的配置行是注释（Surge 语法）
+# 最近修订：2026-12-28
+
 [General]
-skip-proxy = localhost, *.local, e.crashlytics.com, *.gov.cn, *.12306.cn, *.psbc.com, *.bankofchina.com, *.icbc.com.cn, *.ccb.com, *.cmbchina.com, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
-tun-excluded-routes = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255/32
-always-real-ip = dns.msftncsi.com, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.turn.twilio.com, *.stun.twilio.com, stun.syncthing.net, stun.*, 127.*.*.*.sslip.io, 127-*-*-*.sslip.io, *.127.*.*.*.sslip.io, *-127-*-*-*.sslip.io, 127.*.*.*.nip.io, 127-*-*-*.nip.io, *.127.*.*.*.nip.io, *-127-*-*-*.nip.io
-dns-server = 223.5.5.5, 101.226.4.6
-encrypted-dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query, quic://223.5.5.5:853, quic://223.6.6.6:853
+skip-proxy = localhost, *.local, captive.apple.com, e.crashlytics.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
+tun-excluded-routes = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
+always-real-ip = *.lan, *.local, localhost, cable.auth.com, captive.apple.com, e.crashlytics.com, *.msftconnecttest.com, *.msftncsi.com, network-test.debian.org, detectportal.firefox.com, resolver1.opendns.com, stun.*, stun.syncthing.net, *.srv.nintendo.net, *.stun.playstation.net, xbox.*.microsoft.com, *.xboxlive.com, *.stun.twilio.com, *.turn.twilio.com, pool.ntp.org, *.pool.ntp.org, *.ntp.org.cn, ntp.*.com, ntp?.*.com, ntp.*.cn, ntp.*.org, ntp.*.gov, time.*.com, time?.*.com, time.*.apple.com, time.*.cn, time.*.gov, localhost.*.qq.com, localhost.*.weixin.qq.com, *.cmpassport.com, id6.me, open.e.189.cn, opencloud.wostore.cn, mdn.open.wo.cn, *.wosms.cn, *.jegotrip.com.cn, *.icitymobile.mobi, PDC._msDCS.*.*, DC._msDCS.*.*, GC._msDCS.*.*, apple.com, *.apple.com, icloud.com, *.icloud.com, 127.*.*.*.sslip.io, 127-*-*-*.sslip.io, *.127.*.*.*.sslip.io, *-127-*-*-*.sslip.io, 127.*.*.*.nip.io, 127-*-*-*.nip.io, *.127.*.*.*.nip.io, *-127-*-*-*.nip.io
+dns-server = 101.226.4.6, 223.6.6.6
+encrypted-dns-server = https://doh.360.cn/dns-query, https://dns.alidns.com/dns-query, quic://223.6.6.6:853
 ipv6 = true
 ipv6-vif = auto
-allow-wifi-access = true
+allow-wifi-access = false
 wifi-access-http-port = 7222
 wifi-access-socks5-port = 7221
-hijack-dns = *:53
-udp-policy-not-supported-behaviour = REJECT
+proxy-test-url = http://www.gstatic.com/generate_204
 internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
-proxy-test-url = http://networkcheck.kde.org
 test-timeout = 5
+hijack-dns = 8.8.8.8:53, 8.8.4.4:53
+udp-policy-not-supported-behaviour = REJECT
 geoip-maxmind-url = https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-Country.mmdb?inline=false
 
 [Proxy Group]
-机场订阅 = select, policy-path=[输入你的机场订阅链接], update-interval=10800, no-alert=0, hidden=true, include-all-proxies=0
-🥡 节点选择 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png
-国外网站 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png
-Telegram = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png
-Apple Service = select,DIRECT,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png
-AI = select,美国节点,日本节点,狮城节点,韩国节点,台湾节点,香港节点,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png
-Netflix = select,狮城节点,香港节点,台湾节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png
-YouTube = select,香港节点,台湾节点,狮城节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png
-Disney+ = select,狮城节点,香港节点,台湾节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png
-Spotify = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/spotify.png
-Emby = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/emby.png
-游戏 = select,DIRECT,Game,🎲 自动选择,🔯 故障转移,🔮 负载均衡,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png
-漏网之鱼 = select,🔯 故障转移,🎲 自动选择,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=0,hidden=0,include-all-proxies=0,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
-🎲 自动选择 = url-test,policy-regex-filter=^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,tolerance=50,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
-🔯 故障转移 = fallback,policy-regex-filter=^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
-🔮 负载均衡 = load-balance,policy-regex-filter=^(?!.*(?:(?:群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持)|(?i:\b(?:USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b)|[\p{Han}]\.com)).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png
-香港节点 = url-test,policy-regex-filter=^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png
-美国节点 = url-test,policy-regex-filter=^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png
-狮城节点 = url-test,policy-regex-filter=^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png
-日本节点 = url-test,policy-regex-filter=^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png
-韩国节点 = url-test,policy-regex-filter=^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png
-台湾节点 = url-test,policy-regex-filter=^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png
-Game = url-test,policy-regex-filter=^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$,include-other-group=机场订阅,include-all-proxies=0,no-alert=0,hidden=0,url=http://networkcheck.kde.org,interval=600
+机场订阅 = select, policy-path=[输入你的机场订阅链接], update-interval=10800, no-alert=false, hidden=true, include-all-proxies=false
+🥡 节点选择 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png
+国外网站 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png
+Telegram = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png
+Apple Service = select,DIRECT,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png
+AI = select,美国节点,日本节点,狮城节点,韩国节点,台湾节点,香港节点,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png
+Netflix = select,狮城节点,香港节点,台湾节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png
+YouTube = select,香港节点,台湾节点,狮城节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png
+Disney+ = select,狮城节点,香港节点,台湾节点,日本节点,美国节点,韩国节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png
+Spotify = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/spotify.png
+Emby = select,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/emby.png
+游戏 = select,DIRECT,Game,🎲 自动选择,🔯 故障转移,🔮 负载均衡,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png
+漏网之鱼 = select,🎲 自动选择,🔯 故障转移,🔮 负载均衡,香港节点,美国节点,狮城节点,日本节点,韩国节点,台湾节点,DIRECT,no-alert=false,hidden=false,include-all-proxies=false,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png
+🎲 自动选择 = url-test,policy-regex-filter=^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png
+🔯 故障转移 = fallback,policy-regex-filter=^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,timeout=3,icon-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png
+🔮 负载均衡 = load-balance,policy-regex-filter=^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,timeout=3,persistent=true,icon-url=https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/loadbalance.png
+香港节点 = url-test,policy-regex-filter=^(?=.*((?i)🇭🇰|香港|((?<![A-Za-z])(HKG|HK|Hong ?Kong|HongKong|Hong)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Hong_Kong.png
+美国节点 = url-test,policy-regex-filter=^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((?<![A-Za-z])(USA|US|United ?States)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/United_States.png
+狮城节点 = url-test,policy-regex-filter=^(?=.*((?i)🇸🇬|新加坡|狮|((?<![A-Za-z])(SGP|SG|Singapore)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Singapore.png
+日本节点 = url-test,policy-regex-filter=^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((?<![A-Za-z])(JPN|JP|Japan)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Japan.png
+韩国节点 = url-test,policy-regex-filter=^(?=.*((?i)🇰🇷|韩国|韓|首尔|((?<![A-Za-z])(KOR|KR|Korea)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/South_Korea.png
+台湾节点 = url-test,policy-regex-filter=^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Taiwan|Tai)(?![A-Za-z]))))(?!.*((?i)回国|校园|游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z])))).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=false,interval=300,tolerance=100,icon-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Rounded_Rectangle/Taiwan.png
+Game = url-test,policy-regex-filter=^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$,include-other-group=机场订阅,include-all-proxies=false,no-alert=false,hidden=true,interval=300,tolerance=100
 
 [Rule]
+# 自定义规则
+PROTOCOL,STUN,REJECT
+OR,((DEST-PORT,25),(DEST-PORT,110),(DEST-PORT,143),(DEST-PORT,465),(DEST-PORT,587)),DIRECT
+AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com))),(DEST-PORT,123)),DIRECT
 DOMAIN-SUFFIX,zoom.us,国外网站
 DOMAIN-KEYWORD,todesk,DIRECT
 DOMAIN-KEYWORD,anyviewer,DIRECT
@@ -52,11 +61,18 @@ DOMAIN,yacd.haishan.me,DIRECT
 DOMAIN,boxjs.com,DIRECT
 DOMAIN,boxjs.net,DIRECT
 DOMAIN-SUFFIX,vercel.app,国外网站
+IP-CIDR,198.19.0.0/24,DIRECT,no-resolve
+IP-CIDR,240.0.0.0/4,DIRECT,no-resolve
+IP-CIDR6,100::/64,DIRECT,no-resolve
+DOMAIN,testflight.apple.com,🎲 自动选择
+
+# 规则集
 RULE-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list,REJECT
 RULE-SET,https://ruleset.skk.moe/List/non_ip/reject.conf,REJECT
 RULE-SET,https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf,REJECT
 RULE-SET,https://ruleset.skk.moe/List/non_ip/reject-drop.conf,REJECT-DROP
 RULE-SET,https://ruleset.skk.moe/List/non_ip/reject-url-regex.conf,REJECT
+RULE-SET,https://ruleset.skk.moe/List/non_ip/cdn.conf,国外网站
 RULE-SET,https://ruleset.skk.moe/List/non_ip/apple_cn.conf,DIRECT
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AppleTV/AppleTV.list,国外网站
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list,Disney+
@@ -66,9 +82,8 @@ RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/r
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTubeMusic/YouTubeMusic.list,YouTube
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Spotify/Spotify.list,Spotify
 RULE-SET,https://ruleset.skk.moe/List/non_ip/stream.conf,国外网站
-RULE-SET,https://ruleset.skk.moe/List/ip/stream.conf,国外网站
 RULE-SET,https://ruleset.skk.moe/List/non_ip/ai.conf,AI
-RULE-SET,https://raw.githubusercontent.com/LucaLin233/Proxy/main/surge/rules/telegram.list,Telegram
+RULE-SET,https://raw.githubusercontent.com/LucaLin233/Proxy/refs/heads/main/surge/rules/telegram.list,Telegram
 RULE-SET,https://ruleset.skk.moe/List/non_ip/apple_services.conf,Apple Service
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Blizzard/Blizzard.list,游戏
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Classic/Classic.list,游戏
@@ -92,18 +107,21 @@ RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/r
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/UBI/UBI.list,游戏
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Xbox/Xbox.list,游戏
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/LinkedIn/LinkedIn.list,国外网站
+RULE-SET,https://ruleset.skk.moe/List/non_ip/lan.conf,DIRECT
 RULE-SET,https://ruleset.skk.moe/List/non_ip/domestic.conf,DIRECT
 RULE-SET,https://ruleset.skk.moe/List/non_ip/direct.conf,DIRECT
-RULE-SET,https://ruleset.skk.moe/List/ip/china_ip.conf,DIRECT
-RULE-SET,https://ruleset.skk.moe/List/non_ip/cdn.conf,国外网站
 RULE-SET,https://ruleset.skk.moe/List/non_ip/global.conf,🥡 节点选择
-AND,((PROTOCOL,QUIC),(NOT,((GEOIP,CN)))),REJECT
-OR,((DEST-PORT,25),(DEST-PORT,110),(DEST-PORT,143),(DEST-PORT,465),(DEST-PORT,587)),DIRECT
-AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com))),(DEST-PORT,123)),DIRECT
-GEOIP,CN,DIRECT
+
+# IP 规则
+RULE-SET,https://ruleset.skk.moe/List/ip/lan.conf,DIRECT
+RULE-SET,https://ruleset.skk.moe/List/ip/stream.conf,国外网站
+RULE-SET,https://ruleset.skk.moe/List/ip/china_ip.conf,DIRECT
+
+# 兜底
 FINAL,漏网之鱼
 
 [Host]
+# 与 MyLoon [Host] 225 条一致
 ip6-localhost = ::1
 ip6-loopback = ::1
 ip6-localnet = fe00::0
@@ -119,7 +137,20 @@ one.one.one.one = 1.1.1.1
 dns.alidns.com = 223.5.5.5
 doh.pub = 1.12.12.12
 dot.pub = 1.12.12.12
-ordns.he.net = 46.82.174.68
+doh.360.cn = 23.6.48.18
+dot.360.cn = 101.198.198.198
+dns.twnic.tw = 101.101.101.101
+ordns.he.net = 74.82.42.42
+talk.google.com = 108.177.125.188
+mtalk.google.com = 108.177.125.188
+alt1-mtalk.google.com = 3.3.3.3
+alt2-mtalk.google.com = 3.3.3.3
+alt3-mtalk.google.com = 74.125.200.188
+alt4-mtalk.google.com = 74.125.200.188
+alt5-mtalk.google.com = 3.3.3.3
+alt6-mtalk.google.com = 3.3.3.3
+alt7-mtalk.google.com = 74.125.200.188
+alt8-mtalk.google.com = 3.3.3.3
 blog.google = server:119.29.29.29
 googletraveladservices.com = server:119.29.29.29
 dl.google.com = server:119.29.29.29
@@ -302,11 +333,19 @@ urlqh.cn = server:https://doh.360.cn/dns-query
 *.zjbyte.com = server:180.184.1.1
 *.zjcdn.com = server:180.184.1.1
 upos-sz-mirrorali.bilivideo.com = server:https://dns.alidns.com/dns-query
+upos-sz-mirrorali?.bilivideo.com = server:https://dns.alidns.com/dns-query
+upos-sz-mirrorali??.bilivideo.com = server:https://dns.alidns.com/dns-query
 upos-sz-mirrorbos.bilivideo.com = server:180.76.76.76
 upos-sz-mirrorcos.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-mirrorcos?.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-mirrorcos??.bilivideo.com = server:https://doh.pub/dns-query
+upos-sz-upcdnbd??.bilivideo.com = server:180.76.76.76
+upos-sz-upcdntx.bilivideo.com = server:https://doh.pub/dns-query
 *.cht.com.tw = server:https://dns.hinet.net/dns-query
 *.hinet.net = server:https://dns.hinet.net/dns-query
 *.emome.net = server:https://dns.hinet.net/dns-query
+*.tw = server:https://dns.twnic.tw/dns-query
+*.taipei = server:https://dns.twnic.tw/dns-query
 *.he.net = server:https://ordns.he.net/dns-query
 
 [URL Rewrite]

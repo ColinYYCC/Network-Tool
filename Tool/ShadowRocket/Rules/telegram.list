@@ -1,3 +1,4 @@
+# Shadowrocket 适配：由 LucaLin233/Proxy Telegram.list 过滤 PROCESS-NAME、IP-CIDR6 改 IP-CIDR 生成（2026-12-28）
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,contest.com
@@ -29,11 +30,11 @@ IP-CIDR,149.154.172.0/22,no-resolve
 IP-CIDR,91.108.20.0/22,no-resolve
 IP-CIDR,91.105.192.0/23,no-resolve
 IP-CIDR,185.76.151.0/24,no-resolve
-IP-CIDR6,2001:b28:f23f::/48,no-resolve
-IP-CIDR6,2001:67c:4e8::/48,no-resolve
-IP-CIDR6,2001:b28:f23d::/48,no-resolve
-IP-CIDR6,2001:b28:f23c::/48,no-resolve
-IP-CIDR6,2a0a:f280:203::/48,no-resolve
+IP-CIDR,2001:b28:f23f::/48,no-resolve
+IP-CIDR,2001:67c:4e8::/48,no-resolve
+IP-CIDR,2001:b28:f23d::/48,no-resolve
+IP-CIDR,2001:b28:f23c::/48,no-resolve
+IP-CIDR,2a0a:f280:203::/48,no-resolve
 IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
 IP-ASN,59930,no-resolve
