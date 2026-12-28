@@ -85,63 +85,63 @@ dns:
   # 所以这里用 mihomo 官方的 fake-ip-filter-mode: rule + DOMAIN-WILDCARD（同样支持 * 与 ?，* 可跨点），逐条照抄 Loon 模式。
   fake-ip-filter-mode: rule
   fake-ip-filter:
-    - 'DOMAIN-WILDCARD,*.lan,real-ip'
-    - 'DOMAIN-WILDCARD,*.local,real-ip'
-    - 'DOMAIN-WILDCARD,localhost,real-ip'
-    - 'DOMAIN-WILDCARD,cable.auth.com,real-ip'
-    - 'DOMAIN-WILDCARD,captive.apple.com,real-ip'
-    - 'DOMAIN-WILDCARD,e.crashlytics.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.msftconnecttest.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.msftncsi.com,real-ip'
-    - 'DOMAIN-WILDCARD,network-test.debian.org,real-ip'
-    - 'DOMAIN-WILDCARD,detectportal.firefox.com,real-ip'
-    - 'DOMAIN-WILDCARD,resolver1.opendns.com,real-ip'
-    - 'DOMAIN-WILDCARD,stun.*,real-ip'
-    - 'DOMAIN-WILDCARD,stun.syncthing.net,real-ip'
-    - 'DOMAIN-WILDCARD,*.srv.nintendo.net,real-ip'
-    - 'DOMAIN-WILDCARD,*.stun.playstation.net,real-ip'
-    - 'DOMAIN-WILDCARD,xbox.*.microsoft.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.xboxlive.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.stun.twilio.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.turn.twilio.com,real-ip'
-    - 'DOMAIN-WILDCARD,pool.ntp.org,real-ip'
-    - 'DOMAIN-WILDCARD,*.pool.ntp.org,real-ip'
-    - 'DOMAIN-WILDCARD,*.ntp.org.cn,real-ip'
-    - 'DOMAIN-WILDCARD,ntp.*.com,real-ip'
-    - 'DOMAIN-WILDCARD,ntp?.*.com,real-ip'
-    - 'DOMAIN-WILDCARD,ntp.*.cn,real-ip'
-    - 'DOMAIN-WILDCARD,ntp.*.org,real-ip'
-    - 'DOMAIN-WILDCARD,ntp.*.gov,real-ip'
-    - 'DOMAIN-WILDCARD,time.*.com,real-ip'
-    - 'DOMAIN-WILDCARD,time?.*.com,real-ip'
-    - 'DOMAIN-WILDCARD,time.*.apple.com,real-ip'
-    - 'DOMAIN-WILDCARD,time.*.cn,real-ip'
-    - 'DOMAIN-WILDCARD,time.*.gov,real-ip'
-    - 'DOMAIN-WILDCARD,localhost.*.qq.com,real-ip'
-    - 'DOMAIN-WILDCARD,localhost.*.weixin.qq.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.cmpassport.com,real-ip'
-    - 'DOMAIN-WILDCARD,id6.me,real-ip'
-    - 'DOMAIN-WILDCARD,open.e.189.cn,real-ip'
-    - 'DOMAIN-WILDCARD,opencloud.wostore.cn,real-ip'
-    - 'DOMAIN-WILDCARD,mdn.open.wo.cn,real-ip'
-    - 'DOMAIN-WILDCARD,*.wosms.cn,real-ip'
-    - 'DOMAIN-WILDCARD,*.jegotrip.com.cn,real-ip'
-    - 'DOMAIN-WILDCARD,*.icitymobile.mobi,real-ip'
-    - 'DOMAIN-WILDCARD,PDC._msDCS.*.*,real-ip'
-    - 'DOMAIN-WILDCARD,DC._msDCS.*.*,real-ip'
-    - 'DOMAIN-WILDCARD,GC._msDCS.*.*,real-ip'
-    - 'DOMAIN-WILDCARD,apple.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.apple.com,real-ip'
-    - 'DOMAIN-WILDCARD,icloud.com,real-ip'
-    - 'DOMAIN-WILDCARD,*.icloud.com,real-ip'
-    - 'DOMAIN-WILDCARD,127.*.*.*.sslip.io,real-ip'
-    - 'DOMAIN-WILDCARD,127-*-*-*.sslip.io,real-ip'
-    - 'DOMAIN-WILDCARD,*.127.*.*.*.sslip.io,real-ip'
-    - 'DOMAIN-WILDCARD,*-127-*-*-*.sslip.io,real-ip'
-    - 'DOMAIN-WILDCARD,127.*.*.*.nip.io,real-ip'
-    - 'DOMAIN-WILDCARD,127-*-*-*.nip.io,real-ip'
-    - 'DOMAIN-WILDCARD,*.127.*.*.*.nip.io,real-ip'
-    - 'DOMAIN-WILDCARD,*-127-*-*-*.nip.io,real-ip'
+    - '*.lan,real-ip'
+    - '*.local,real-ip'
+    - 'localhost,real-ip'
+    - 'cable.auth.com,real-ip'
+    - 'captive.apple.com,real-ip'
+    - 'e.crashlytics.com,real-ip'
+    - '*.msftconnecttest.com,real-ip'
+    - '*.msftncsi.com,real-ip'
+    - 'network-test.debian.org,real-ip'
+    - 'detectportal.firefox.com,real-ip'
+    - 'resolver1.opendns.com,real-ip'
+    - 'stun.*,real-ip'
+    - 'stun.syncthing.net,real-ip'
+    - '*.srv.nintendo.net,real-ip'
+    - '*.stun.playstation.net,real-ip'
+    - 'xbox.*.microsoft.com,real-ip'
+    - '*.xboxlive.com,real-ip'
+    - '*.stun.twilio.com,real-ip'
+    - '*.turn.twilio.com,real-ip'
+    - 'pool.ntp.org,real-ip'
+    - '*.pool.ntp.org,real-ip'
+    - '*.ntp.org.cn,real-ip'
+    - 'ntp.*.com,real-ip'
+    - 'ntp?.*.com,real-ip'
+    - 'ntp.*.cn,real-ip'
+    - 'ntp.*.org,real-ip'
+    - 'ntp.*.gov,real-ip'
+    - 'time.*.com,real-ip'
+    - 'time?.*.com,real-ip'
+    - 'time.*.apple.com,real-ip'
+    - 'time.*.cn,real-ip'
+    - 'time.*.gov,real-ip'
+    - 'localhost.*.qq.com,real-ip'
+    - 'localhost.*.weixin.qq.com,real-ip'
+    - '*.cmpassport.com,real-ip'
+    - 'id6.me,real-ip'
+    - 'open.e.189.cn,real-ip'
+    - 'opencloud.wostore.cn,real-ip'
+    - 'mdn.open.wo.cn,real-ip'
+    - '*.wosms.cn,real-ip'
+    - '*.jegotrip.com.cn,real-ip'
+    - '*.icitymobile.mobi,real-ip'
+    - 'PDC._msDCS.*.*,real-ip'
+    - 'DC._msDCS.*.*,real-ip'
+    - 'GC._msDCS.*.*,real-ip'
+    - 'apple.com,real-ip'
+    - '*.apple.com,real-ip'
+    - 'icloud.com,real-ip'
+    - '*.icloud.com,real-ip'
+    - '127.*.*.*.sslip.io,real-ip'
+    - '127-*-*-*.sslip.io,real-ip'
+    - '*.127.*.*.*.sslip.io,real-ip'
+    - '*-127-*-*-*.sslip.io,real-ip'
+    - '127.*.*.*.nip.io,real-ip'
+    - '127-*-*-*.nip.io,real-ip'
+    - '*.127.*.*.*.nip.io,real-ip'
+    - '*-127-*-*-*.nip.io,real-ip'
   # 仅用于引导解析下面 DoH 服务器的域名：必须写 IP，不能写域名。
   # 这里也用加密形式：AliDNS 证书含 223.5.5.5/223.6.6.6 的 IP SAN，可直接验证通过。
   default-nameserver:
@@ -487,7 +487,7 @@ sniffer:
 
 # ---(锚点)---
 # > 节点测速（对齐 MyLoon：测速 URL 统一 gstatic generate_204；url-test interval=300 / tolerance=100；
-#             fallback interval=300、timeout=3000；load-balance interval=300、timeout=3000、consistent-hashing ≈ Loon PCC）
+# fallback interval=300、timeout=3000；load-balance interval=300、timeout=3000、consistent-hashing ≈ Loon PCC）
 # url-test 不写 timeout：沿用 mihomo 默认 5000ms，等同 Loon 全局 test-timeout=5
 UrlTest: &UrlTest {type: url-test, url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: true, tolerance: 100, disable-udp: false, max-failed-times: 3, hidden: true}
 FallBack: &FallBack {type: fallback, url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: true, timeout: 3000, disable-udp: false, max-failed-times: 3, hidden: true}
@@ -750,42 +750,4 @@ rule-providers:
   LanIP: {<<: *ClassicalT, url: "https://ruleset.skk.moe/Clash/ip/lan.txt"}
   StreamIP: {<<: *ClassicalT, url: "https://ruleset.skk.moe/Clash/ip/stream.txt"}
   ChinaIP: {<<: *ipcidr, url: "https://ruleset.skk.moe/Clash/ip/china_ip.txt"}
-
-# > DNS 策略通配（仅被 dns.nameserver-policy 的 rule-set: 引用，不进 rules）
-# MyLoon [Host] 里 10 条含 `?` 或段内 `*` 的 glob 模式，mihomo 的域名 trie 不能表达；
-# 这里用 DOMAIN-WILDCARD（`*` 可跨点、`?` 匹配一个字符，与 Loon glob 语义一致）+ 内联 rule-provider 还原。
-  DNSPolicyWildSystem:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,stun?.l.google.com'
-  DNSPolicyWildAliDNS:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,*.aliyunddos????.com'
-      - 'DOMAIN-WILDCARD,upos-sz-mirrorali?.bilivideo.com'
-      - 'DOMAIN-WILDCARD,upos-sz-mirrorali??.bilivideo.com'
-  DNSPolicyWild360:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,*.qhimgs?.com'
-      - 'DOMAIN-WILDCARD,*.qhres?.com'
-  DNSPolicyWildByteDance:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,*.toutiao???.???'
-  DNSPolicyWildDNSPod:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,upos-sz-mirrorcos?.bilivideo.com'
-      - 'DOMAIN-WILDCARD,upos-sz-mirrorcos??.bilivideo.com'
-  DNSPolicyWildBaidu:
-    type: inline
-    behavior: classical
-    payload:
-      - 'DOMAIN-WILDCARD,upos-sz-upcdnbd??.bilivideo.com'
 # ------
