@@ -142,10 +142,6 @@ Emby=select, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节�
 # ------
 
 [Rule]
-# 红果短剧内抖音直播间（2026-12-29 抓包 capture 119/117：pull-flv-lN.douyincdn.com + webcast 资源）
-AND,((USER-AGENT,*hongguo*),(DOMAIN-KEYWORD,pull-flv)),REJECT
-DOMAIN-SUFFIX,lf-webcast-sourcecdn-tos.bytegecko.com,REJECT
-DOMAIN-SUFFIX,lf1-webcastcdn-tos.douyinstatic.com,REJECT
 # 开屏广告（注意：会连带影响抖音商城售后页跳转）
 # --- CUSTOM RULES ---
 # 自定义规则
