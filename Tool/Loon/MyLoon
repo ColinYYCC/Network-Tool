@@ -142,6 +142,8 @@ Emby=select, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节�
 # ------
 
 [Rule]
+# 红果短剧内抖音直播间直播流（2026-12-29 capture 119/117；只切红果播放器 UA 的 pull-flv 流，不碰资源/登录域名）
+AND,((USER-AGENT,*hongguo*),(DOMAIN-KEYWORD,pull-flv)),REJECT
 # 开屏广告（注意：会连带影响抖音商城售后页跳转）
 # --- CUSTOM RULES ---
 # 自定义规则
