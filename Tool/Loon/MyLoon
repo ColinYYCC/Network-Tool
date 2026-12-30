@@ -178,6 +178,8 @@ IP-CIDR, 240.0.0.0/4, DIRECT, no-resolve
 IP-CIDR6, 100::/64, DIRECT, no-resolve
 # TestFlight：插件「自动加入TestFlight」的 PROXY 未指定会回落全局首节点, 本地规则优先接管
 DOMAIN, testflight.apple.com, 🎲 自动选择
+# Sub-Store Gist 同步：api.github.com 被远程规则集 AI(skk ai.conf) 分到 AI→美国节点导致 10s 超时；改走节点选择与 github.com 同路（2026-12-30 实测 23.3s→1.0s）
+DOMAIN, api.github.com, 🥡 节点选择
 
 FINAL, 漏网之鱼
 # ------
