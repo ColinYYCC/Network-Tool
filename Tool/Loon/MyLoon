@@ -5,7 +5,7 @@
 
 [General]
 # skip-proxy则和HTTP Proxy有关, 如果配置了该参数, 那么所配置的这些IP段、域名将不会转发到Loon, 而是由系统处理
-skip-proxy=localhost, *.local, captive.apple.com, e.crashlytics.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
+skip-proxy=localhost, *.local, captive.apple.com, *.gov.cn, *.12306.cn, 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.168.0.0/16, 224.0.0.0/4, ::1/128, fc00::/7, fe80::/10
 
 # bypass-tun则和TUN有关, 如果配置了该参数, 那么所配置的这些IP段、域名就会不交给Loon来处理, 系统直接处理
 bypass-tun=10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
@@ -110,9 +110,9 @@ Apple Service=select, DIRECT, 🥡 节点选择, 🔯 故障转移, 🔮 负载�
 # Ai
 AI=select, 美国节点, 日本节点, 狮城节点, 韩国节点, 台湾节点, 香港节点, img-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png
 # Netflix
-Netflix=select, 狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT, img-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png
+Netflix=select, 日本节点, 狮城节点, 台湾节点, 美国节点, 韩国节点, 香港节点, DIRECT, img-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png
 # YouTube
-YouTube=select, 香港节点, 台湾节点, 狮城节点, 日本节点, 美国节点, 韩国节点, DIRECT, img-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png
+YouTube=select, 日本节点, 台湾节点, 狮城节点, 美国节点, 韩国节点, 香港节点, DIRECT, img-url=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png
 # Disney+
 Disney+=select, 狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT, img-url=https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png
 # Spotify
