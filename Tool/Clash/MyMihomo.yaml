@@ -59,7 +59,7 @@ geox-url:
 # ---(DNS)---
 # 直连/节点解析走 360 + AliDNS；经代理域名用境外 DoH（respect-rules）
 # fake-ip-filter 为黑名单通配（不使用 fake-ip-filter-mode: rule，兼容 Sparkle 接管 DNS）
-# 47 条直接 + rule-set:FakeIPWild（10 条）= Loon real-ip 57 条全覆盖
+# 39 条直接 + rule-set:FakeIPWild（10 条）= 覆盖 Loon real-ip 51 条（+.xboxlive.com / +.cmpassport.com 已含裸域）
 dns:
   enable: true
   ipv6: true
@@ -72,14 +72,12 @@ dns:
     - 'localhost'
     - 'cable.auth.com'
     - 'captive.apple.com'
-    - 'e.crashlytics.com'
     - '+.msftconnecttest.com'
     - '+.msftncsi.com'
     - 'network-test.debian.org'
     - 'detectportal.firefox.com'
     - 'resolver1.opendns.com'
     - 'stun.*'
-    - 'stun.syncthing.net'
     - '+.srv.nintendo.net'
     - '+.stun.playstation.net'
     - 'xbox.*.microsoft.com'
@@ -92,9 +90,7 @@ dns:
     - 'ntp.*.com'
     - 'ntp.*.cn'
     - 'ntp.*.org'
-    - 'ntp.*.gov'
     - 'time.*.com'
-    - 'time.*.apple.com'
     - 'time.*.cn'
     - 'time.*.gov'
     - 'localhost.*.qq.com'
@@ -102,11 +98,7 @@ dns:
     - '+.cmpassport.com'
     - 'id6.me'
     - 'open.e.189.cn'
-    - 'opencloud.wostore.cn'
-    - 'mdn.open.wo.cn'
     - '+.wosms.cn'
-    - '+.jegotrip.com.cn'
-    - '+.icitymobile.mobi'
     - 'PDC._msDCS.*.*'
     - 'DC._msDCS.*.*'
     - 'GC._msDCS.*.*'

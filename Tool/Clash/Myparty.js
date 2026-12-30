@@ -68,7 +68,7 @@ function overwriteDns (params) {
     };
 }
 
-// fake-ip 例外：黑名单通配（47 条 + FakeIPWild rule-set，覆盖 Loon 57 条；不使用 fake-ip-filter-mode: rule）
+// fake-ip 例外：黑名单通配（39 条 + FakeIPWild rule-set，覆盖 Loon real-ip 51 条；+.xboxlive.com / +.cmpassport.com 已含裸域；不使用 fake-ip-filter-mode: rule）
 function overwriteFakeIpFilter (params) {
     params.dns["fake-ip-filter"] = [
         "+.lan",
@@ -76,14 +76,12 @@ function overwriteFakeIpFilter (params) {
         "localhost",
         "cable.auth.com",
         "captive.apple.com",
-        "e.crashlytics.com",
         "+.msftconnecttest.com",
         "+.msftncsi.com",
         "network-test.debian.org",
         "detectportal.firefox.com",
         "resolver1.opendns.com",
         "stun.*",
-        "stun.syncthing.net",
         "+.srv.nintendo.net",
         "+.stun.playstation.net",
         "xbox.*.microsoft.com",
@@ -96,9 +94,7 @@ function overwriteFakeIpFilter (params) {
         "ntp.*.com",
         "ntp.*.cn",
         "ntp.*.org",
-        "ntp.*.gov",
         "time.*.com",
-        "time.*.apple.com",
         "time.*.cn",
         "time.*.gov",
         "localhost.*.qq.com",
@@ -106,11 +102,7 @@ function overwriteFakeIpFilter (params) {
         "+.cmpassport.com",
         "id6.me",
         "open.e.189.cn",
-        "opencloud.wostore.cn",
-        "mdn.open.wo.cn",
         "+.wosms.cn",
-        "+.jegotrip.com.cn",
-        "+.icitymobile.mobi",
         "PDC._msDCS.*.*",
         "DC._msDCS.*.*",
         "GC._msDCS.*.*",
