@@ -16,7 +16,7 @@
             {"query_type": "HTTPS","action": "reject"},
             {"rule_set": ["Lan"],"action": "route","server": "local"},
             {"domain": ["localhost"],"action": "route","server": "local"},
-            {"domain":["localhost","cable.auth.com","captive.apple.com","network-test.debian.org","detectportal.firefox.com","resolver1.opendns.com","pool.ntp.org","id6.me","open.e.189.cn","apple.com","icloud.com"],"domain_suffix":["lan","local","msftconnecttest.com","msftncsi.com","srv.nintendo.net","stun.playstation.net","xboxlive.com","stun.twilio.com","turn.twilio.com","pool.ntp.org","ntp.org.cn","cmpassport.com","wosms.cn","apple.com","icloud.com"],"domain_regex":["^stun\\..*$","^xbox\\..*\\.microsoft\\.com$","^ntp\\..*\\.com$","^ntp.\\..*\\.com$","^ntp\\..*\\.cn$","^ntp\\..*\\.org$","^time\\..*\\.com$","^time.\\..*\\.com$","^time\\..*\\.cn$","^time\\..*\\.gov$","^localhost\\..*\\.qq\\.com$","^localhost\\..*\\.weixin\\.qq\\.com$","(?i)^PDC\\._msDCS\\..*\\..*$","(?i)^DC\\._msDCS\\..*\\..*$","(?i)^GC\\._msDCS\\..*\\..*$","^127\\..*\\..*\\..*\\.sslip\\.io$","^127-.*-.*-.*\\.sslip\\.io$","^.*\\.127\\..*\\..*\\..*\\.sslip\\.io$","^.*-127-.*-.*-.*\\.sslip\\.io$","^127\\..*\\..*\\..*\\.nip\\.io$","^127-.*-.*-.*\\.nip\\.io$","^.*\\.127\\..*\\..*\\..*\\.nip\\.io$","^.*-127-.*-.*-.*\\.nip\\.io$"],"action":"route","server":"ali"},
+            {"domain":["localhost","cable.auth.com","network-test.debian.org","detectportal.firefox.com","resolver1.opendns.com","id6.me","open.e.189.cn"],"domain_suffix":["lan","local","home.arpa","internal","msftconnecttest.com","msftncsi.com","srv.nintendo.net","stun.playstation.net","xboxlive.com","stun.twilio.com","turn.twilio.com","pool.ntp.org","ntp.org.cn","cmpassport.com","wosms.cn","apple.com","icloud.com","sslip.io","nip.io"],"domain_regex":["^stun\\..*$","^xbox\\..*\\.microsoft\\.com$","^ntp\\..*\\.com$","^ntp.\\..*\\.com$","^ntp\\..*\\.cn$","^ntp\\..*\\.org$","^time\\..*\\.com$","^time.\\..*\\.com$","^time\\..*\\.cn$","^time\\..*\\.gov$","^localhost\\..*\\.qq\\.com$","^localhost\\..*\\.weixin\\.qq\\.com$","(?i)^PDC\\._msDCS\\..*\\..*$","(?i)^DC\\._msDCS\\..*\\..*$","(?i)^GC\\._msDCS\\..*\\..*$"],"action":"route","server":"ali"},
             {"query_type": ["A","AAAA"],"action": "route","server": "fakeip","rewrite_ttl": 1},
             {"rule_set": ["ChinaDomain"],"action": "route","server": "dns360"}
         ],
@@ -30,8 +30,8 @@
         {"tag": "Telegram","type": "selector","outbounds": ["🥡 节点选择","🔯 故障转移","🔮 负载均衡","香港节点","美国节点","狮城节点","日本节点","韩国节点","台湾节点","direct"],"default": "🥡 节点选择","interrupt_exist_connections": true},
         {"tag": "Apple Service","type": "selector","outbounds": ["direct","🥡 节点选择","🔯 故障转移","🔮 负载均衡","香港节点","美国节点","狮城节点","日本节点","韩国节点","台湾节点"],"default": "direct","interrupt_exist_connections": true},
         {"tag": "AI","type": "selector","outbounds": ["美国节点","日本节点","狮城节点","韩国节点","台湾节点","香港节点"],"default": "美国节点","interrupt_exist_connections": true},
-        {"tag": "Netflix","type": "selector","outbounds": ["狮城节点","香港节点","台湾节点","日本节点","美国节点","韩国节点","direct"],"default": "狮城节点","interrupt_exist_connections": true},
-        {"tag": "YouTube","type": "selector","outbounds": ["香港节点","台湾节点","狮城节点","日本节点","美国节点","韩国节点","direct"],"default": "香港节点","interrupt_exist_connections": true},
+        {"tag": "Netflix","type": "selector","outbounds": ["日本节点","狮城节点","台湾节点","美国节点","韩国节点","香港节点","direct"],"default": "日本节点","interrupt_exist_connections": true},
+        {"tag": "YouTube","type": "selector","outbounds": ["日本节点","台湾节点","狮城节点","美国节点","韩国节点","香港节点","direct"],"default": "日本节点","interrupt_exist_connections": true},
         {"tag": "Disney+","type": "selector","outbounds": ["狮城节点","香港节点","台湾节点","日本节点","美国节点","韩国节点","direct"],"default": "狮城节点","interrupt_exist_connections": true},
         {"tag": "Spotify","type": "selector","outbounds": ["香港节点","美国节点","狮城节点","日本节点","韩国节点","台湾节点","direct"],"default": "香港节点","interrupt_exist_connections": true},
         {"tag": "Emby","type": "selector","outbounds": ["香港节点","美国节点","狮城节点","日本节点","韩国节点","台湾节点","direct"],"default": "香港节点","interrupt_exist_connections": true},
@@ -159,7 +159,8 @@
                 }
             },
             "stack": "mixed",
-            "auto_route": true
+            "auto_route": true,
+            "route_exclude_address": ["10.0.0.0/8","100.64.0.0/10","169.254.0.0/16","172.16.0.0/12","192.168.0.0/16","224.0.0.0/4","255.255.255.255/32"]
         }
     ]
 }

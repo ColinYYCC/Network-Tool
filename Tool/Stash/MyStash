@@ -27,8 +27,9 @@ dns:
     - '*.lan'
     - '*.local'
     - 'localhost'
+    - '*.home.arpa'
+    - '*.internal'
     - 'cable.auth.com'
-    - 'captive.apple.com'
     - '*.msftconnecttest.com'
     - '*.msftncsi.com'
     - 'network-test.debian.org'
@@ -345,8 +346,8 @@ proxy-groups:
   - {name: Telegram, type: select, proxies: [🥡 节点选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png}
   - {name: Apple Service, type: select, proxies: [DIRECT, 🥡 节点选择, 🔯 故障转移, 🔮 负载均衡, 香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png}
   - {name: AI, type: select, proxies: [美国节点, 日本节点, 狮城节点, 韩国节点, 台湾节点, 香港节点], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png}
-  - {name: Netflix, type: select, proxies: [狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png}
-  - {name: YouTube, type: select, proxies: [香港节点, 台湾节点, 狮城节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png}
+  - {name: Netflix, type: select, proxies: [日本节点, 狮城节点, 台湾节点, 美国节点, 韩国节点, 香港节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png}
+  - {name: YouTube, type: select, proxies: [日本节点, 台湾节点, 狮城节点, 美国节点, 韩国节点, 香港节点, DIRECT], icon: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png}
   - {name: Disney+, type: select, proxies: [狮城节点, 香港节点, 台湾节点, 日本节点, 美国节点, 韩国节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/disney.png}
   - {name: Spotify, type: select, proxies: [香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/spotify.png}
   - {name: Emby, type: select, proxies: [香港节点, 美国节点, 狮城节点, 日本节点, 韩国节点, 台湾节点, DIRECT], icon: https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/emby.png}

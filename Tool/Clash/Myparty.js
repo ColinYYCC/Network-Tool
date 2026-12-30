@@ -68,14 +68,15 @@ function overwriteDns (params) {
     };
 }
 
-// fake-ip 例外：黑名单通配（39 条 + FakeIPWild rule-set，覆盖 Loon real-ip 51 条；+.xboxlive.com / +.cmpassport.com 已含裸域；不使用 fake-ip-filter-mode: rule）
+// fake-ip 例外：黑名单通配（39 条 + FakeIPWild rule-set 2 条，覆盖 Loon real-ip 46 条；+.x 已含 apex；不使用 fake-ip-filter-mode: rule）
 function overwriteFakeIpFilter (params) {
     params.dns["fake-ip-filter"] = [
         "+.lan",
         "+.local",
         "localhost",
+        "+.home.arpa",
+        "+.internal",
         "cable.auth.com",
-        "captive.apple.com",
         "+.msftconnecttest.com",
         "+.msftncsi.com",
         "network-test.debian.org",
@@ -88,7 +89,6 @@ function overwriteFakeIpFilter (params) {
         "+.xboxlive.com",
         "+.stun.twilio.com",
         "+.turn.twilio.com",
-        "pool.ntp.org",
         "+.pool.ntp.org",
         "+.ntp.org.cn",
         "ntp.*.com",
@@ -106,10 +106,10 @@ function overwriteFakeIpFilter (params) {
         "PDC._msDCS.*.*",
         "DC._msDCS.*.*",
         "GC._msDCS.*.*",
-        "apple.com",
         "+.apple.com",
-        "icloud.com",
         "+.icloud.com",
+        "+.sslip.io",
+        "+.nip.io",
         "rule-set:FakeIPWild",
     ];
 }
@@ -385,15 +385,9 @@ function overwriteTunnel (params) {
         "route-exclude-address": [
             "10.0.0.0/8",
             "100.64.0.0/10",
-            "127.0.0.0/8",
             "169.254.0.0/16",
             "172.16.0.0/12",
-            "192.0.0.0/24",
-            "192.0.2.0/24",
-            "192.88.99.0/24",
             "192.168.0.0/16",
-            "198.51.100.0/24",
-            "203.0.113.0/24",
             "224.0.0.0/4",
             "255.255.255.255/32",
         ],
@@ -477,13 +471,13 @@ function overwriteProxyGroups (params) {
             name: "Netflix",
             type: "select",
             icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/netflix.png",
-            proxies: ["狮城节点", "香港节点", "台湾节点", "日本节点", "美国节点", "韩国节点", "DIRECT"],
+            proxies: ["日本节点", "狮城节点", "台湾节点", "美国节点", "韩国节点", "香港节点", "DIRECT"],
         },
         {
             name: "YouTube",
             type: "select",
             icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/YouTube.png",
-            proxies: ["香港节点", "台湾节点", "狮城节点", "日本节点", "美国节点", "韩国节点", "DIRECT"],
+            proxies: ["日本节点", "台湾节点", "狮城节点", "美国节点", "韩国节点", "香港节点", "DIRECT"],
         },
         {
             name: "Disney+",
@@ -769,14 +763,6 @@ function overwriteRules (params) {
         FakeIPWild: {type: "inline", behavior: "classical", payload: [
             "DOMAIN-WILDCARD,ntp?.*.com",
             "DOMAIN-WILDCARD,time?.*.com",
-            "DOMAIN-WILDCARD,127.*.*.*.sslip.io",
-            "DOMAIN-WILDCARD,127-*-*-*.sslip.io",
-            "DOMAIN-WILDCARD,*.127.*.*.*.sslip.io",
-            "DOMAIN-WILDCARD,*-127-*-*-*.sslip.io",
-            "DOMAIN-WILDCARD,127.*.*.*.nip.io",
-            "DOMAIN-WILDCARD,127-*-*-*.nip.io",
-            "DOMAIN-WILDCARD,*.127.*.*.*.nip.io",
-            "DOMAIN-WILDCARD,*-127-*-*-*.nip.io",
         ]},
         DNSPolicyWildSystem: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,stun?.l.google.com"]},
         DNSPolicyWildAliDNS: {type: "inline", behavior: "classical", payload: ["DOMAIN-WILDCARD,*.aliyunddos????.com", "DOMAIN-WILDCARD,upos-sz-mirrorali?.bilivideo.com", "DOMAIN-WILDCARD,upos-sz-mirrorali??.bilivideo.com"]},
