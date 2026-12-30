@@ -1,0 +1,42 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/12306_remove_ads.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  12306去广告
+desc: |-
+  过滤12306应用内广告及开屏广告
+author: |-
+  RuCu6[https://github.com/RuCu6], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png
+category: |-
+  去广告
+openUrl: |-
+  https://apps.apple.com/app/id564818797
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+rules:
+  - DOMAIN,ad.12306.cn,DIRECT
+
+http:
+
+  mitm:
+    - "ad.12306.cn"
+    - "mobile.12306.cn"
+
+  body-rewrite:
+    - >-
+      (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ response-jq delpaths([["materialsList"]])
+    - >-
+      (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ response-jq delpaths([["advertParam"]])
+
+  script:
+    - match: (?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$
+      name: "移除12306应用内广告_21"
+      type: request
+
+script-providers:
+  "移除12306应用内广告_21":
+    url: https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js
+    interval: 86400

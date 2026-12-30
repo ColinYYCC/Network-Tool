@@ -1,10 +1,11 @@
-# MyLoon [Plugin] 段（URL 指向本仓库 Tool/Loon/Plugins 镜像）
-# 生成 2026-12-27：源 MyLoon [Plugin] 43 条，顺序与 policy 等参数原样保留，仅把 URL 换成本仓库 raw 地址。
+# MyLoon [Plugin] 段（除 JD 自动价保外，URL 指向本仓库 Tool/Loon/Plugins 镜像）
+# 更新 2026-12-30：源 MyLoon [Plugin] 43 条（已移除推栏去广告/Daily_remove_ads）；JD 自动价保保留上游地址（仓库未镜像），其余 42 条 URL 换成本仓库 raw 地址，顺序与参数原样保留。
+# 各插件的客户端转换见 Tool/ShadowRocket/Modules/、Tool/Surge/Modules/、Tool/Stash/Overrides/（2026-12-30 已补齐 Surge/Stash 全量转换）
 # 用法：备份 MyLoon 后，用本文件整体替换其 [Plugin] 段（从 [Plugin] 到 # ------ 之前）。
 [Plugin]
+https://raw.githubusercontent.com/gj0134/Loon-Plugins/main/plugins/JD-Auto-Price-Protection.plugin, enabled=true
 https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Block_HTTPDNS.lpx, enabled=true
 https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BlockAdvertisers.lpx, enabled=true
-https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Daily_remove_ads.lpx, enabled=true
 https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/JD_Price.lpx, enabled=true
 https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Umetrip_remove_ads.lpx, enabled=true
 https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/iReaderDejian_remove_ads.lpx, enabled=true

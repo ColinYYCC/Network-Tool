@@ -1,0 +1,46 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Cainiao_remove_ads.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  菜鸟去广告
+desc: |-
+  过滤菜鸟广告
+author: |-
+  小白脸
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cainiao.png
+category: |-
+  去广告
+openUrl: |-
+  https://apps.apple.com/app/id951610982
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+http:
+
+  mitm:
+    - "netflow-mtop.cainiao.com"
+    - "nbcps-mtop.cainiao.com"
+    - "cn-acs.m.cainiao.com"
+    - "e2e-mtop.cainiao.com"
+    - "longquan-mtop.cainiao.com"
+
+  url-rewrite:
+    - >-
+      (?i)^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn - reject
+    - >-
+      (?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index - reject
+    - >-
+      (?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn - reject
+    - >-
+      (?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show - reject
+
+  body-rewrite:
+    - >-
+      (?i)^https:\/\/(cn-acs\.m|e2e-mtop)\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch response-jq del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)
+    - >-
+      (?i)^https:\/\/e2e-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn response-jq del(.data.data.banner, .data.data.activity, .data.data.vip)
+    - >-
+      (?i)^https:\/\/longquan-mtop\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn response-jq del(.data.result.placeContentMap["780001"].contentList)
+    - >-
+      (?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads response-jq if .data.result[0].materialId == "39017" then . else .data = {} end

@@ -1,0 +1,21 @@
+#!name=京东自动价保（每 2.5 小时）
+#!desc=定时模拟京东价保页底部“一键价保”，由京东服务端判断可价保订单；默认自动用券，并保留最近 3 次申请记录。
+#!author=gj0134
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!openUrl=https://apps.apple.com/app/id414245413
+#!category=京东,自动化
+#!homepage=https://github.com/gj0134/Loon-Plugins
+#!date=2026-07-22
+#!loon_version=3.2.1(733)
+#!arguments=jdCookie:"",useCoupon:true,showRunStatus:true
+#!arguments-desc=jdCookie: JD Cookie（可选）\n不想首次打开京东时，可在本机填写仅含 pt_key 和 pt_pin 的 Cookie；留空则插件会在首次进入价保页时自动保存。\n\nuseCoupon: 自动用券\n一键价保返回可用优惠券时，自动确认用券继续申请。\n\nshowRunStatus: 每次显示运行状态\n开启时每次真实请求都明确通知“运行正常”或“运行失败”；关闭后仍通知返款成功、登录失效和执行错误。
+
+# 来源: gj0134/Loon-Plugins；经 Script-Hub 转换（loon-plugin → shadowrocket-module，del=true&jqEnabled=true），2026-12-29
+
+[Script]
+京东价保凭证自动保存 = type=http-request, pattern=^https:\/\/api\.m\.jd\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/gj0134/Loon-Plugins/main/scripts/jd-auto-price-protection.js, timeout=10
+
+京东自动价保 = type=cron, cronexp=*/30 * * * *, script-path=https://raw.githubusercontent.com/gj0134/Loon-Plugins/main/scripts/jd-auto-price-protection.js, timeout=60, argument=jdCookie="{{{jdCookie}}}"&useCoupon="{{{useCoupon}}}"&showRunStatus="{{{showRunStatus}}}"
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

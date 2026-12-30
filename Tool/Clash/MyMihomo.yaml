@@ -420,7 +420,8 @@ FilterTW: &FilterTW '^(?=.*((?i)🇹🇼|台湾|台灣|((?<![A-Za-z])(TWN|TW|Tai
 FilterAll: &FilterAL '^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$'
 FilterGame: &FilterGame '^(?=.*((?i)游戏|🎮|((?<![A-Za-z])GAME(?![A-Za-z]))))(?!.*((?i)回国|校园)).*$'
 
-SelectUT: &SelectUT {type: select, proxies: ["🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", "香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "DIRECT"]}
+SelectUT: &SelectUT {type: select, proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", "香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "DIRECT"]}
+SelectPeer: &SelectPeer {type: select, proxies: ["🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", "香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点", "DIRECT"]}
 SelectDT: &SelectDT {type: select, proxies: ["DIRECT", "🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", "香港节点", "美国节点", "狮城节点", "日本节点", "韩国节点", "台湾节点"]}
 SelectGame: &SelectGame {type: select, proxies: ["DIRECT", "Game", "🥡 节点选择", "🔯 故障转移", "🔮 负载均衡"]}
 
@@ -428,8 +429,8 @@ SelectGame: &SelectGame {type: select, proxies: ["DIRECT", "Game", "🥡 节点�
 proxy-groups:
   - {name: "🥡 节点选择", <<: *SelectUT, icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Loon_27.png"}
 
-  - {name: "国外网站", <<: *SelectUT, icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png"}
-  - {name: "Telegram", <<: *SelectUT, icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png"}
+  - {name: "国外网站", <<: *SelectPeer, icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png"}
+  - {name: "Telegram", <<: *SelectPeer, icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png"}
   - {name: "Apple Service", <<: *SelectDT, icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png"}
   - {name: "AI", type: select, proxies: ["美国节点", "日本节点", "狮城节点", "韩国节点", "台湾节点", "香港节点"], icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/AutoClaw-108.png"}
 
@@ -441,7 +442,7 @@ proxy-groups:
 
   - {name: "游戏", <<: *SelectGame, icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png"}
 
-  - {name: "漏网之鱼", <<: *SelectUT, icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png"}
+  - {name: "漏网之鱼", <<: *SelectPeer, icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png"}
 
   - {name: "🎲 自动选择", <<: *UrlTest, include-all: true, filter: *FilterAL, icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/group/GetSomeFries.png"}
   - {name: "🔯 故障转移", <<: *FallBack, include-all: true, filter: *FilterAL, icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/select.png"}

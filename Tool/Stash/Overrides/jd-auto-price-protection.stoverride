@@ -1,0 +1,43 @@
+# 转换来源: https://raw.githubusercontent.com/gj0134/Loon-Plugins/main/plugins/JD-Auto-Price-Protection.plugin；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+# 修正: 为以 * 开头的 cron 加单引号；移除 Loon 专用元数据 (loon_version/system/system_version)
+name: |-
+  京东自动价保（每 2.5 小时）
+desc: |-
+  定时模拟京东价保页底部“一键价保”，由京东服务端判断可价保订单；默认自动用券，并保留最近 3 次申请记录。
+author: |-
+  gj0134
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+category: |-
+  京东,自动化
+openUrl: |-
+  https://apps.apple.com/app/id414245413
+homepage: |-
+  https://github.com/gj0134/Loon-Plugins
+date: |-
+  2026-07-22
+
+http:
+
+  mitm:
+    - "api.m.jd.com"
+
+  script:
+    - match: ^https:\/\/api\.m\.jd\.com\/(?:\?.*)?$
+      name: "京东价保凭证自动保存_15"
+      type: request
+      require-body: false
+      timeout: 10
+
+cron:
+  script:
+    - name: "京东价保凭证自动保存_15"
+      cron: '*/30 * * * *'
+      timeout: 60
+      argument: |-
+        ["",true,true]
+
+script-providers:
+  "京东价保凭证自动保存_15":
+    url: https://raw.githubusercontent.com/gj0134/Loon-Plugins/main/scripts/jd-auto-price-protection.js
+    interval: 86400

@@ -1,0 +1,60 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/BiliComic_remove_ads.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  哔哩哔哩漫画去广告
+desc: |-
+  移除开屏广告、应用内悬浮窗、各类横幅广告、你可能喜欢、小说推荐、首页弹窗，精简首页标签、底栏活动按钮和我的页面。
+author: |-
+  可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BiliComic.png
+category: |-
+  去广告
+openUrl: |-
+  https://apps.apple.com/app/id1426252715
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+http:
+
+  mitm:
+    - "manga.bilibili.com"
+
+  url-rewrite:
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetActivityTab - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetCommonBanner - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/SearchBanner - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/ListEmptyRecommend - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/NovelRecommend - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/AppInit - reject-dict
+    - >-
+      (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash - reject-dict
+
+  script:
+    - match: (?i)^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetClassPageAllTabs
+      name: "移除顶部标签_35"
+      type: response
+      require-body: true
+
+    - match: (?i)^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf
+      name: "移除顶部标签_35"
+      type: response
+      require-body: true
+
+script-providers:
+  "移除顶部标签_35":
+    url: https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js
+    interval: 86400

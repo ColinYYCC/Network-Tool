@@ -1,0 +1,48 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Node_detection_tool.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  节点检测工具
+desc: |-
+  适用于Loon的节点检测工具，可进行地理位置、节点解锁、入口落地等查询。请在所有节点页面选择一个节点长按，出现菜单后进行测试。
+author: |-
+  xream[https://github.com/xream], Keywos[https://github.com/Keywos], KOP-XIAO[https://github.com/KOP-XIAO], dcpengx[https://github.com/dcpengx]
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
+category: |-
+  节点检测
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+tiles:
+  - name: "入口落地查询_12"
+    interval: 3600
+    title: "入口落地查询_12"
+    icon: "globe.asia.australia.system"
+    backgroundColor: "#5d84f8"
+    timeout: 10
+
+  - name: "地理位置查询_13"
+    interval: 3600
+    title: "地理位置查询_13"
+    icon: "location.circle.system"
+    backgroundColor: "#5d84f8"
+    timeout: 10
+
+  - name: "节点解锁查询_14"
+    interval: 3600
+    title: "节点解锁查询_14"
+    icon: "play.circle.system"
+    backgroundColor: "#5d84f8"
+    timeout: 20
+
+script-providers:
+  "入口落地查询_12":
+    url: https://kelee.one/Resource/JavaScript/Node_detection_tool/NetworkEntryAndExitQueries.js
+    interval: 86400
+  "地理位置查询_13":
+    url: https://kelee.one/Resource/JavaScript/Node_detection_tool/LocationDetection.js
+    interval: 86400
+  "节点解锁查询_14":
+    url: https://kelee.one/Resource/JavaScript/Node_detection_tool/NodeUnlockDetection.js
+    interval: 86400

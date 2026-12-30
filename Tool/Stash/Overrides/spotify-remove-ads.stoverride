@@ -1,0 +1,47 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Spotify_remove_ads.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  Spotify去广告
+desc: |-
+  移除播放广告，恢复歌手和专辑列表的正常展示。修改插件自定义配置项需要重新登陆方可生效。
+author: |-
+  001ProMax[https://github.com/001ProMax]
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png
+category: |-
+  去广告
+openUrl: |-
+  https://apps.apple.com/app/id324684580
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+rules:
+  - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+
+http:
+
+  mitm:
+    - "*-spclient.spotify.com"
+    - "spclient.wg.spotify.com"
+
+  url-rewrite:
+    - >-
+      (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ - reject-dict
+    - >-
+      (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad transparent
+
+  script:
+    - match: (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service)
+      name: "Protobuf处理_22"
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 5
+      argument: |-
+        tab=false&useractivity=true
+
+script-providers:
+  "Protobuf处理_22":
+    url: https://kelee.one/Resource/JavaScript/Spotify/Spotify_remove_ads.js
+    interval: 86400

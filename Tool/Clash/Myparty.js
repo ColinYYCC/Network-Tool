@@ -453,19 +453,19 @@ function overwriteProxyGroups (params) {
             name: "国外网站",
             type: "select",
             icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Twitter.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
+            proxies: ["🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
         },
         {
             name: "Telegram",
             type: "select",
             icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/telegram.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
+            proxies: ["🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
         },
         {
             name: "Apple Service",
             type: "select",
             icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Apple.png",
-            proxies: ["DIRECT", "🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...sixRegionNames],
+            proxies: ["DIRECT", "🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", ...sixRegionNames],
         },
         {
             name: "AI",
@@ -515,14 +515,14 @@ function overwriteProxyGroups (params) {
             name: "游戏",
             type: "select",
             icon: "https://github.com/ColinYYCC/Network-Tool/raw/main/Resource/Logo/PNG/nintendoswitch.png",
-            proxies: ["DIRECT", "Game", "🎲 自动选择", "🔯 故障转移", "🔮 负载均衡"],
+            proxies: ["DIRECT", "Game", "🥡 节点选择", "🔯 故障转移", "🔮 负载均衡"],
         },
 
         {
             name: "漏网之鱼",
             type: "select",
             icon: "https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Social_Media/Snapfish.png",
-            proxies: ["🎲 自动选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
+            proxies: ["🥡 节点选择", "🔯 故障转移", "🔮 负载均衡", ...allRegionNames, "DIRECT"],
         },
 
         {

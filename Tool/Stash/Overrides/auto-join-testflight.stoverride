@@ -1,0 +1,33 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/Auto_Join_TF.lpx；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  自动加入TestFlight
+desc: |-
+  自动监控TestFlight名额，一旦有新的名额即刻加入。
+author: |-
+  奶思[https://github.com/fmz200], DecoAri[https://github.com/DecoAri], xream[https://github.com/xream]
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png
+category: |-
+  定时任务
+openUrl: |-
+  https://apps.apple.com/app/id899247664
+homepage: |-
+  https://hub.kelee.one
+date: |-
+  2026-10-02 13:57:49
+
+http:
+
+  script:
+#    - match: (?i)^https?:\/\/testflight\.apple\.com\/v3\/accounts\/.*\/apps$
+#      name: "获取账号令牌_21"
+#      type: request
+
+cron:
+  script:
+#    - name: "自动加入TF_22"
+#      cron: "0 0/2 * * * ?"
+#      timeout: 600
+#    - name: "监控TF位置_23"
+#      cron: "0 * * * * ?"
+#      timeout: 30

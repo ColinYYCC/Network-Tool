@@ -1,0 +1,33 @@
+# 转换来源: https://raw.githubusercontent.com/ColinYYCC/Network-Tool/main/Tool/Loon/Plugins/boxjs.rewrite.loon.tf.plugin；Script-Hub (loon-plugin → stash-stoverride, del=true&jqEnabled=true)，2026-12-30
+name: |-
+  BoxJs
+desc: |-
+  (TF)Data manager
+author: |-
+  chavyleung
+icon: |-
+  https://raw.githubusercontent.com/chavyleung/scripts/master/box/icons/BoxJs.png
+openUrl: |-
+  http://boxjs.net
+homepage: |-
+  https://chavyleung.gitbook.io/boxjs/
+
+http:
+
+  mitm:
+    - "boxjs.com"
+    - "boxjs.net"
+    - "*.boxjs.com"
+    - "*.boxjs.net"
+
+  script:
+    - match: ^https?:\/\/(.+\.)?boxjs\.(com|net)
+      name: "BoxJs_9"
+      type: request
+      require-body: true
+      timeout: 120
+
+script-providers:
+  "BoxJs_9":
+    url: https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js
+    interval: 86400
